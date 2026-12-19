@@ -133,7 +133,29 @@ function antwort(i){
   },900);
 }
 function weiter(t){setTimeout(()=>fertig(t),1800)}
+// ---- Ewige Bestenliste ----
+// Gemeinsame Online-Liste: URL und anon key von Supabase eintragen. Leer = Liste nur auf diesem Gerät.
+const SUPABASE={url:'https://qvppictlmadyqsjkotgb.supabase.co',key:'sb_publishable_-9JRAXzHFajyGoTYDpSU7w_OOTJUKfS'};
+const LS_KEY='wwm-bestenliste';
+const BOARD={
+  online:()=>!!(SUPABASE.url&&SUPABASE.key),
+  hdr:()=>Object.assign({apikey:SUPABASE.key,'Content-Type':'application/json'},SUPABASE.key.startsWith('eyJ')?{Authorization:'Bearer '+SUPABASE.key}:{}),
+  async add(name,gewinn){
+    const e={name:String(name).slice(0,30),gewinn,datum:new Date().toISOString()};
+    if(BOARD.online()){
+      try{await fetch(SUPABASE.url+'/rest/v1/bestenliste',{method:'POST',headers:{...BOARD.hdr(),Prefer:'return=minimal'},body:JSON.stringify(e)});return}catch(x){}
+    }
+    try{const a=JSON.parse(localStorage.getItem(LS_KEY)||'[]');a.push(e);localStorage.setItem(LS_KEY,JSON.stringify(a))}catch(x){}
+  },
+  async top(n=3){
+    if(BOARD.online()){
+      try{const r=await fetch(SUPABASE.url+'/rest/v1/bestenliste?select=name,gewinn,datum&order=gewinn.desc,datum.asc&limit='+n,{headers:BOARD.hdr()});if(r.ok)return await r.json()}catch(x){}
+    }
+    try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]').sort((a,b)=>b.gewinn-a.gewinn||a.datum.localeCompare(b.datum)).slice(0,n)}catch(x){return[]}
+  }
+};
 function fertig(t){
+  {const p=P();if(!p.saved){p.saved=true;BOARD.add(p.name,p.gewinn||0)}}
   S.phase='over'; S.msg=t; save(); lock=true;
   const last=S.cur===S.players.length-1;
   app.innerHTML=`<div class="card"><p class="q">${esc(t)}</p><button class="p" id="nx">${last?'Zum Endstand':'Nächster Spieler'}</button></div>`;
@@ -142,8 +164,13 @@ function fertig(t){
 }
 function ende(){
   const r=S.players.slice().sort((a,b)=>b.gewinn-a.gewinn);
-  app.innerHTML=`<div class="card"><p class="q">Endstand</p><table>${r.map(p=>`<tr><td>${esc(p.name)}</td><td>${eur(p.gewinn)}</td></tr>`).join('')}</table><button class="p" id="new">Neues Spiel</button></div>`;
+  app.innerHTML=`<div class="card"><p class="q">Endstand</p><table>${r.map(p=>`<tr><td>${esc(p.name)}</td><td>${eur(p.gewinn)}</td></tr>`).join('')}</table>
+  <p class="q" style="margin-top:24px">Ewige Bestenliste · Top 3</p><table id="top"><tr><td>Wird geladen …</td><td></td></tr></table>
+  <button class="p" id="new">Neues Spiel</button></div>`;
   document.getElementById('new').onclick=setup;
+  BOARD.top(3).then(t=>{const el=document.getElementById('top');if(!el)return;
+    const medal=['1.','2.','3.'];
+    el.innerHTML=t.length?t.map((e,i)=>`<tr><td>${medal[i]} ${esc(e.name)}</td><td>${eur(e.gewinn)}</td></tr>`).join(''):'<tr><td>Noch keine Einträge</td><td></td></tr>';});
 }
 addEventListener('keydown',e=>{
   if(!S||S.phase!=='play'||e.target.tagName==='INPUT')return;
