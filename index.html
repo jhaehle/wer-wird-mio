@@ -127,7 +127,7 @@ function setup(){
   n.addEventListener('input',draw); draw();
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
     const names=[...box.querySelectorAll('input')].map((i,k)=>i.value.trim()||`Spieler ${k+1}`);
-    S={players:names.map(name=>({name,qs:null,stufe:0,erreicht:0,joker:JOKER,gewinn:null})),cur:0,used:[],hidden:[],phase:'intro'};
+    S={players:names.map(name=>({name,qs:null,stufe:0,erreicht:0,joker:JOKER,gewinn:null})),cur:0,used:[],hidden:[],phase:'intro'};ZAEHL('spiel');
     S.players.forEach(p=>p.qs=ziehe());
     document.getElementById('sub').textContent='15 Fragen bis zur Million · 3 × 50:50 · ein Fehler und du bist raus';
     render();});
@@ -195,6 +195,8 @@ const BOARD={
     try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]').sort((a,b)=>b.gewinn-a.gewinn||a.datum.localeCompare(b.datum)).slice(0,n)}catch(x){return[]}
   }
 };
+const ZAEHL=art=>{if(!BOARD.online())return;try{fetch(SUPABASE.url+'/rest/v1/besuche',{method:'POST',headers:{...BOARD.hdr(),Prefer:'return=minimal'},body:JSON.stringify({art}),keepalive:true}).catch(()=>{})}catch(x){}};
+function zaehleBesuch(){ZAEHL('aufruf');try{const t=new Date().toLocaleDateString('sv');if(localStorage.getItem('wwm-besuch')!==t){localStorage.setItem('wwm-besuch',t);ZAEHL('besucher')}}catch(x){}}
 function fertig(t){
   {const p=P();if(!p.saved){p.saved=true;BOARD.add(p.name,p.gewinn||0)}}
   S.phase='over'; S.msg=t; save(); lock=true;
@@ -218,7 +220,7 @@ addEventListener('keydown',e=>{
   if(B.includes(k)&&k.length===1)antwort(B.indexOf(k));else if(k==='J')joker();else if(k==='S')stopp();
 });
 function start(){
-  FR=FRAGEN_DATEN.fragen; setup();
+  FR=FRAGEN_DATEN.fragen; setup(); zaehleBesuch();
 }
 start();
 }
