@@ -36,6 +36,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .a{background:var(--edge);border:0;padding:2px;text-align:left;border-radius:0;display:flex}
 .a .in{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 28px;background:linear-gradient(180deg,#14287a 0,#071447 100%);clip-path:polygon(17px 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,17px 100%,0 50%);font-weight:500}
 .a .in b{color:var(--gold);font-weight:900;flex:none}.a .in span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.credit #besucher:not(:empty)::after{content:" · "}
 .credit{text-align:center;margin:18px 0 0;font-size:12px;letter-spacing:.04em;color:var(--dim);opacity:.6;font-style:italic}
 html{background:var(--bg)}
 .a:hover:not(:disabled){background:var(--gold)}
@@ -119,8 +120,8 @@ function setup(){
     <div class="names" id="names"></div>
     <button class="p big" type="submit">Spiel starten</button></form></div>
    <div class="card"><h2>Ewige Bestenliste · Top 3</h2><table id="top"><tr><td>Wird geladen …</td><td></td></tr></table></div>
-  </div>${leiterHTML(-1)}</div><p class="credit">Vibe-coded by Jörg 12-2026</p>`;
-  ladeTop();
+  </div>${leiterHTML(-1)}</div><p class="credit"><span id="besucher"></span>Vibe-coded by Jörg 12-2026</p>`;
+  ladeTop(); setzeBesucher();
   const n=document.getElementById('n'), box=document.getElementById('names');
   const draw=()=>{const k=Math.max(1,Math.min(6,+n.value||1));const old=[...box.querySelectorAll('input')].map(i=>i.value);
     box.innerHTML=Array.from({length:k},(_,i)=>`<div><label for="p${i}">Name Spieler ${i+1}</label><input id="p${i}" maxlength="30" value="${esc(old[i]??'')}" placeholder="Spieler ${i+1}"></div>`).join('')};
@@ -195,8 +196,11 @@ const BOARD={
     try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]').sort((a,b)=>b.gewinn-a.gewinn||a.datum.localeCompare(b.datum)).slice(0,n)}catch(x){return[]}
   }
 };
-const ZAEHL=art=>{if(!BOARD.online())return;try{fetch(SUPABASE.url+'/rest/v1/besuche',{method:'POST',headers:{...BOARD.hdr(),Prefer:'return=minimal'},body:JSON.stringify({art}),keepalive:true}).catch(()=>{})}catch(x){}};
-function zaehleBesuch(){ZAEHL('aufruf');try{const t=new Date().toLocaleDateString('sv');if(localStorage.getItem('wwm-besuch')!==t){localStorage.setItem('wwm-besuch',t);ZAEHL('besucher')}}catch(x){}}
+const ZAEHL=art=>{if(!BOARD.online())return Promise.resolve();try{return fetch(SUPABASE.url+'/rest/v1/besuche',{method:'POST',headers:{...BOARD.hdr(),Prefer:'return=minimal'},body:JSON.stringify({art}),keepalive:true}).catch(()=>{})}catch(x){return Promise.resolve()}};
+async function zaehleBesuch(){ZAEHL('aufruf');try{const t=new Date().toLocaleDateString('sv');if(localStorage.getItem('wwm-besuch')!==t){localStorage.setItem('wwm-besuch',t);await ZAEHL('besucher')}}catch(x){}zeigeBesucher()}
+let BESUCHER=null;
+async function zeigeBesucher(){if(!BOARD.online())return;try{const r=await fetch(SUPABASE.url+'/rest/v1/rpc/besucher_gesamt',{method:'POST',headers:BOARD.hdr(),body:'{}'});if(!r.ok)return;const n=+(await r.json());if(n>0){BESUCHER=n;setzeBesucher()}}catch(x){}}
+function setzeBesucher(){const e=document.getElementById('besucher');if(e&&BESUCHER)e.textContent=BESUCHER.toLocaleString('de-DE')+' Besucher seit Start'}
 function fertig(t){
   {const p=P();if(!p.saved){p.saved=true;BOARD.add(p.name,p.gewinn||0)}}
   S.phase='over'; S.msg=t; save(); lock=true;
