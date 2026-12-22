@@ -174,14 +174,14 @@ function antwort(i){
     btn[q.richtig].classList.remove('pick');btn[q.richtig].classList.add('ok');
     if(i!==q.richtig){btn[i].classList.add('bad');p.gewinn=0;
       msg.textContent=`Falsch! Richtig war ${B[q.richtig]}: ${q.antworten[q.richtig]}.`;
-      return weiter(`${p.name} ist raus und geht mit 0 € nach Hause.`,true)}
+      return weiter(`${p.name} ist raus und geht mit 0 € nach Hause.`,el=>tafelbild(el,ABGANG[p.stufe<STUFEN[0][1]?0:p.stufe<STUFEN[0][1]+STUFEN[1][1]?1:2]))}
     p.erreicht=p.stufe+1;
-    if(p.erreicht===LEITER.length){p.gewinn=LEITER.at(-1);msg.textContent='Richtig!';return weiter(`${p.name} hat die Million gewonnen!`)}
+    if(p.erreicht===LEITER.length){p.gewinn=LEITER.at(-1);msg.textContent='Richtig!';return weiter(`${p.name} hat die Million gewonnen!`,el=>siegerbild(el,p.name))}
     msg.textContent=`Richtig! ${eur(LEITER[p.stufe])}`;
     setTimeout(()=>{p.stufe++;S.hidden=[];render()},1200);
   },900);
 }
-function weiter(t,raus){setTimeout(()=>fertig(t,raus),1800)}
+function weiter(t,szene){setTimeout(()=>fertig(t,szene),1800)}
 // ---- Ausscheiden: „6 – Setzen!“ an der Tafel ----
 const TON={
   an:(()=>{try{return localStorage.getItem('wwm-ton')!=='aus'}catch(x){return true}})(), ctx:null, aus:null, rausch:null,
@@ -210,6 +210,10 @@ const TON={
   pfeifen(){TON.ton('sine',1300,320,.09,.42)},
   plumps(){TON.ton('sine',150,42,.8,.3);TON.geraeusch('lowpass',700,.7,.6,.16)},
   knarz(){TON.ton('sawtooth',170,115,.05,.2)},
+  tick(a){TON.ton('square',500+900*a,520+900*a,.035,.04)},
+  glitzer(){[0,.09,.18,.27,.36].forEach((v,i)=>setTimeout(()=>TON.ton('sine',1500+i*260,1520+i*260,.06,.25),v*1000))},
+  akkord(noten,dauer){noten.forEach(f=>{TON.ton('sawtooth',f,f,.05,dauer);TON.ton('triangle',f,f,.12,dauer)})},
+  klatschen(laut){TON.geraeusch('bandpass',1100+Math.random()*900,.9,laut,.06)},
   plopp(){TON.ton('sine',420,900,.16,.09)}
 };
 // Ein Strich je Eintrag: [Pfad, x-Versatz]. Grundlinie y=0, Großbuchstaben 100 hoch. Der erste Strich ist die rote 6.
@@ -233,6 +237,21 @@ const ABGANG=[
   {spruch:'Exmatrikuliert! Die Mensa bleibt offen.',pulli:'#6a4fb3',aufdruck:'Dr. ?',
    hut:'<path d="M-27 2V-14H27V2Q0 10-27 2Z" fill="#20202c"/><path d="M0-32L48-16L0 0L-48-16Z" fill="#34344a"/><path d="M0-16L38-12V8" fill="none" stroke="#f6c744" stroke-width="3"/><path d="M34 6H42L44 20H32Z" fill="#f6c744"/>'}
 ];
+const KOPF=`<rect x="-9" y="-14" width="18" height="16" fill="#e5ad82"/><circle cx="-36" cy="-40" r="8" fill="#f5c49c"/><circle cx="36" cy="-40" r="8" fill="#f5c49c"/><circle cy="-42" r="36" fill="#f5c49c"/><path d="M-36-46Q-38-80 0-80Q38-80 36-46Q26-62 12-60Q-8-58-16-64Q-28-60-36-46Z" fill="#6d3f1f"/>`;
+const los=x=>Math.max(0,Math.min(1,x));
+// Spielt eine Szene ab: male(t) zeichnet den Stand nach t Sekunden, toene=[[Zeitpunkt, Klang], …]
+function spiele(svg,male,toene,dauer){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return male(dauer);
+  toene.sort((a,b)=>a[0]-b[0]);
+  let anfang=null;
+  const lauf=jetzt=>{
+    if(!svg.isConnected)return; // schon weitergeklickt
+    anfang??=jetzt;const t=(jetzt-anfang)/1000;male(Math.min(t,dauer));
+    while(toene.length&&toene[0][0]<=t)toene.shift()[1]();
+    if(t<dauer)requestAnimationFrame(lauf);
+  };
+  male(0);requestAnimationFrame(lauf);
+}
 function tafelbild(el,abgang){
   const X0=72,Y0=158,T_FALL=2.45,T_LAND=2.85,T_HUT=3.25,T_SPRUCH=3.35,T_WEG=4.35,T_ENDE=5.4;
   const flecken=Array.from({length:420},()=>`M${(40+Math.random()*560).toFixed(1)} ${(48+Math.random()*210).toFixed(1)}l${(Math.random()*4-2).toFixed(1)} ${(Math.random()*3-1.5).toFixed(1)}`).join('');
@@ -260,8 +279,7 @@ function tafelbild(el,abgang){
     <path d="M-44 62Q-46-4 0-6Q46-4 44 62Z" fill="${abgang.pulli}"/><text x="0" y="29" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">${abgang.aufdruck}</text>
     <g id="tbeine" fill="none" stroke-linecap="round"><path d="M-18 60Q-34 78-26 100M18 60Q38 74 34 98" stroke="#34508f" stroke-width="19"/><path d="M-28 106H-42M36 104H50" stroke="#33231a" stroke-width="13"/></g>
     <g id="tauf" stroke="${abgang.pulli}" stroke-width="16" stroke-linecap="round" fill="none"><path d="M-36 12Q-66-10-62-50M36 12Q66-10 62-50"/><g fill="#f5c49c" stroke="none"><circle cx="-62" cy="-58" r="11"/><circle cx="62" cy="-58" r="11"/></g></g>
-    <rect x="-9" y="-14" width="18" height="16" fill="#e5ad82"/><circle cx="-36" cy="-40" r="8" fill="#f5c49c"/><circle cx="36" cy="-40" r="8" fill="#f5c49c"/><circle cy="-42" r="36" fill="#f5c49c"/>
-    <path d="M-36-46Q-38-80 0-80Q38-80 36-46Q26-62 12-60Q-8-58-16-64Q-28-60-36-46Z" fill="#6d3f1f"/>
+    ${KOPF}
     <g id="tschreck"><circle cx="-13" cy="-42" r="9" fill="#fff"/><circle cx="13" cy="-42" r="9" fill="#fff"/><circle cx="-13" cy="-42" r="3.5"/><circle cx="13" cy="-42" r="3.5"/><ellipse cy="-20" rx="8" ry="10" fill="#7c2430"/></g>
     <g id="tbenommen" fill="none" stroke="#33231a" stroke-width="3" stroke-linecap="round"><path d="M-19-47L-8-37M-8-47L-19-37M8-47L19-37M19-47L8-37M-12-20Q-6-27 0-20T12-20"/></g>
     <g id="tbeschaemt"><circle cx="-13" cy="-40" r="8" fill="#fff"/><circle cx="13" cy="-40" r="8" fill="#fff"/><circle cx="-10" cy="-37" r="3.5"/><circle cx="16" cy="-37" r="3.5"/><path d="M-23-50L-9-55M23-50L9-55M-9-19Q2-25 11-17" fill="none" stroke="#33231a" stroke-width="3" stroke-linecap="round"/><circle cx="-24" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/><circle cx="24" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/></g>
@@ -271,7 +289,7 @@ function tafelbild(el,abgang){
    <g id="tarme"><path d="M282 424Q264 432 270 440M358 424Q376 432 370 440" stroke="${abgang.pulli}" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="273" cy="441" r="10" fill="#f5c49c"/><circle cx="367" cy="441" r="10" fill="#f5c49c"/></g>
   </g>
   <g id="tstaub"></g><g id="tsterne" fill="#f6b21a" stroke="#b87a08" stroke-width="1.5">${'<path d="M0-10L3-3L10-3L4 2L6 9L0 5L-6 9L-4 2L-10-3L-3-3Z"/>'.repeat(4)}</g></svg>`;
-  const $=id=>el.querySelector('#'+id), svg=el.firstElementChild, los=x=>Math.max(0,Math.min(1,x));
+  const $=id=>el.querySelector('#'+id), svg=el.firstElementChild;
   const striche=[...svg.querySelectorAll('.kreide')].map((p,i)=>({p,x:SCHRIFT[i][1],l:p.getTotalLength()}));
   // Schreibzeit nach Strichlänge verteilen, dazwischen kurz absetzen
   const PAUSE=.06,summe=striche.reduce((s,k)=>s+k.l+25,0);let zeit=.3;
@@ -314,17 +332,75 @@ function tafelbild(el,abgang){
       s.c.setAttribute('cx',320+s.s*(80+s.v*w));s.c.setAttribute('cy',478-s.h*w);s.c.setAttribute('r',s.r*(.4+w));s.c.setAttribute('opacity',.75*(1-a))});
     zeige('tsterne',unten&&n<1.5);sterne.forEach((s,i)=>{const w=n*5+i*Math.PI/2;s.setAttribute('transform',`translate(${320+Math.cos(w)*66} ${334+Math.sin(w)*14}) scale(${.8+Math.sin(w)*.25})`)});
   }
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return male(T_ENDE);
-  const toene=[...striche.map((k,i)=>[k.von,()=>TON.kreide(k.dauer,i%3===0)]),[T_FALL,()=>TON.pfeifen()],[T_LAND,()=>TON.plumps()],[T_LAND+.2,()=>TON.knarz()],[T_LAND+.5,()=>TON.knarz()],[T_HUT,()=>TON.plopp()],
-    ...Array.from({length:9},(_,i)=>[T_SPRUCH+i*(T_WEG-T_SPRUCH)/9,()=>TON.kreide(.07,i===4)])].sort((a,b)=>a[0]-b[0]);
-  let anfang=null;
-  const lauf=jetzt=>{
-    if(!svg.isConnected)return; // schon weitergeklickt
-    anfang??=jetzt;const t=(jetzt-anfang)/1000;male(Math.min(t,T_ENDE));
-    while(toene.length&&toene[0][0]<=t)toene.shift()[1]();
-    if(t<T_ENDE)requestAnimationFrame(lauf);
-  };
-  male(0);requestAnimationFrame(lauf);
+  spiele(svg,male,[...striche.map((k,i)=>[k.von,()=>TON.kreide(k.dauer,i%3===0)]),[T_FALL,()=>TON.pfeifen()],[T_LAND,()=>TON.plumps()],[T_LAND+.2,()=>TON.knarz()],[T_LAND+.5,()=>TON.knarz()],[T_HUT,()=>TON.plopp()],
+    ...Array.from({length:9},(_,i)=>[T_SPRUCH+i*(T_WEG-T_SPRUCH)/9,()=>TON.kreide(.07,i===4)])],T_ENDE);
+}
+// ---- Million gewonnen: Doktorhut und Geldregen ----
+function siegerbild(el,name){
+  const T_HUT=2.1,T_ENDE=9,z=(a,b)=>a+Math.random()*(b-a),BUNT=['#f6c744','#ef5767','#4fb8ff','#5fd38a','#fff'];
+  const buch=(x,y,b,f)=>`<rect x="${x}" y="${y}" width="${b}" height="20" rx="4" fill="${f}"/><path d="M${x+14} ${y}v20M${x+b-14} ${y}v20" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>`;
+  el.innerHTML=`<svg viewBox="0 0 640 520" role="img" aria-label="${esc(name)} bekommt den Doktorhut aufgesetzt, darüber steht 1.000.000 €. Konfetti und Geldscheine regnen herab.">
+  <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#f6c744"/><stop offset="1" stop-color="#d49a1d"/></linearGradient>
+   <linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff6cf" stop-opacity=".08"/></linearGradient></defs>
+  <rect width="640" height="520" fill="#7d1730"/>
+  <g id="sstrahlen" fill="#a32443">${Array.from({length:12},(_,i)=>`<path d="M0 0L-62-620H62Z" transform="rotate(${i*30})"/>`).join('')}</g>
+  <path d="M0 0H78Q64 240 84 440H0ZM640 0H562Q576 240 556 440H640Z" fill="#4c0c20"/><path d="M26 0Q20 240 30 440M52 0Q42 240 58 440M614 0Q620 240 610 440M588 0Q598 240 582 440" stroke="#6b1430" stroke-width="7" fill="none"/>
+  <rect y="436" width="640" height="84" fill="#b9793f"/><rect y="436" width="640" height="7" fill="#e0a765"/>
+  <path id="slicht" d="M290-10H350L436 446H204Z" fill="url(#sl)"/><ellipse cx="320" cy="444" rx="126" ry="15" fill="#fff6cf" opacity=".55"/>
+  <g id="sregen1"></g>
+  ${buch(226,420,188,'#2f6fd0')}${buch(242,400,158,'#2f9c6b')}${buch(234,380,172,'#e0632f')}
+  <g id="sfigur">
+   <g stroke="#34508f" stroke-width="19" stroke-linecap="round"><path d="M-16 58V88M16 58V88"/></g><path d="M-20 98H-30M20 98H30" stroke="#33231a" stroke-width="14" stroke-linecap="round"/>
+   <g id="sarmab" stroke-width="17" stroke-linecap="round" fill="none"><path d="M-36 12Q-54 30-46 52M36 12Q54 30 46 52" stroke="#e8553f"/><g fill="#f5c49c"><circle cx="-45" cy="58" r="10"/><circle cx="45" cy="58" r="10"/></g></g>
+   <g id="sarmauf"><path d="M-34 14L-66-42M34 14L66-42" stroke="#24243a" stroke-width="26" stroke-linecap="round"/><circle cx="-73" cy="-60" r="11" fill="#f5c49c"/><circle cx="73" cy="-60" r="11" fill="#f5c49c"/>
+    <g transform="translate(76 -66) rotate(24)"><rect x="-9" y="-34" width="18" height="68" rx="7" fill="#fffaf0"/><path d="M-9-24H9M-9 24H9" stroke="#d9cfb4" stroke-width="2"/><rect x="-10" y="-5" width="20" height="10" fill="#ef5767"/></g><circle cx="73" cy="-60" r="8" fill="#f5c49c"/></g>
+   <path id="spulli" d="M-40 66Q-46-4 0-6Q46-4 40 66Z" fill="#e8553f"/>
+   <g id="stalar"><path d="M-56 84Q-48-4 0-6Q48-4 56 84Z" fill="#24243a"/><path d="M-20-3L0 40L20-3" fill="#fff"/><path d="M-26 0L-9 82M26 0L9 82" stroke="#f6c744" stroke-width="9" stroke-linecap="round"/><path d="M0 10L-7 20L0 40L7 20Z" fill="#ef5767"/></g>
+   ${KOPF}
+   <g id="shoffen"><circle cx="-13" cy="-42" r="9" fill="#fff"/><circle cx="13" cy="-42" r="9" fill="#fff"/><circle cx="-13" cy="-46" r="4"/><circle cx="13" cy="-46" r="4"/><ellipse cy="-20" rx="5" ry="6" fill="#7c2430"/></g>
+   <g id="sjubel"><path d="M-21-40Q-13-51-5-40M5-40Q13-51 21-40" fill="none" stroke="#33231a" stroke-width="4" stroke-linecap="round"/><path d="M-16-29H16Q14-9 0-9Q-14-9-16-29Z" fill="#7c2430"/><path d="M-14-29H14L12-23H-12Z" fill="#fff"/><circle cx="-26" cy="-29" r="6" fill="#ef7c6a" opacity=".6"/><circle cx="26" cy="-29" r="6" fill="#ef7c6a" opacity=".6"/></g>
+  </g>
+  <g id="shut">${ABGANG[2].hut}</g>
+  <g id="spublikum">${Array.from({length:9},(_,i)=>`<g transform="translate(${i*76+16} 0)"><path d="M-32 530Q-30 494 0 494Q30 494 32 530Z" fill="#1d1430"/><circle cy="484" r="19" fill="#1d1430"/><g class="wurf">${ABGANG[2].hut}</g></g>`).join('')}</g>
+  <g id="sregen2"></g>
+  <g id="szahl" text-anchor="middle"><text id="sbetrag" font-size="78" font-weight="900" fill="url(#sg)" stroke="#3b0818" stroke-width="10" stroke-linejoin="round" paint-order="stroke"></text></g>
+  <g id="slob" text-anchor="middle"><text id="slobtext" font-size="27" font-weight="700" fill="#fff" stroke="#3b0818" stroke-width="7" stroke-linejoin="round" paint-order="stroke">Summa cum laude, Dr. ${esc(name)}!</text></g></svg>`;
+  const $=id=>el.querySelector('#'+id),svg=el.firstElementChild,zeige=(id,ja)=>$(id).setAttribute('display',ja?'inline':'none'),setze=(id,w)=>$(id).setAttribute('transform',w);
+  const lobMass=Math.min(1,500/$('slobtext').getComputedTextLength());
+  const teile=Array.from({length:84},(_,i)=>{
+    const g=document.createElementNS(svg.namespaceURI,'g'),schein=i%4===0;
+    g.innerHTML=schein?'<rect x="-21" y="-11" width="42" height="22" rx="2" fill="#8fd6a4" stroke="#2f8a55" stroke-width="2"/><circle r="7" fill="#d9f5df"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#2f8a55">€</text>':`<rect x="-5" y="-4" width="10" height="8" fill="${BUNT[i%5]}"/>`;
+    $(i%3?'sregen1':'sregen2').append(g);
+    // jedes fünfte Teil bleibt auf der Bühne liegen
+    return{g,x:z(20,620),ab:T_HUT+z(0,3.6),v:schein?z(130,180):z(150,250),w:z(8,30),p:z(0,6),d:z(-160,160),boden:i%5?560:z(446,466)};
+  });
+  // Die erste Salve schießt links und rechts aus Konfettikanonen
+  const salve=Array.from({length:44},(_,i)=>{const g=document.createElementNS(svg.namespaceURI,'rect');g.setAttribute('width',9);g.setAttribute('height',7);g.setAttribute('fill',BUNT[i%5]);$('sregen2').append(g);return{g,s:i%2?1:-1,vx:z(60,300),vy:z(420,760),d:z(-500,500)}});
+  const wuerfe=[...svg.querySelectorAll('.wurf')].map((g,i)=>({g,ab:T_HUT+.45+(i*5%9)*.07,h:z(150,250),d:i%2?360:-360}));
+  function male(t){
+    const n=t-T_HUT,da=n>=0,k=los((t-.3)/(T_HUT-.3)),puls=da?1+.22*Math.exp(-n*4)*Math.cos(n*14):.86;
+    $('sbetrag').textContent=eur(da?1e6:Math.round(1e6*k**3/50)*50);setze('szahl',`translate(320 96) scale(${puls})`);
+    const l=los((n-.35)/.3);zeige('slob',l>0);setze('slob',`translate(320 142) scale(${lobMass*(l<1?2.2-1.2*l:1)})`);$('slob').setAttribute('opacity',l);
+    setze('sstrahlen',`translate(320 300) rotate(${t*7})`);$('sstrahlen').setAttribute('opacity',da?1:.35);
+    // Drei Freudensprünge, danach leichtes Wippen
+    const sprung=da&&n>.25&&n<3.4?Math.abs(Math.sin((n-.25)*3))*46:0,q=da?.2*Math.exp(-n*8)*Math.cos(n*20):0,wipp=n>3.4&&t<T_ENDE?Math.sin((n-3.4)*4)*2:0;
+    const fx=320,fy=276-sprung;
+    setze('sfigur',`translate(${fx} ${fy+100*q}) rotate(${wipp}) scale(${1+q*.6} ${1-q})`);
+    for(const id of['sarmauf','stalar','sjubel'])zeige(id,da);for(const id of['sarmab','spulli','shoffen'])zeige(id,!da);
+    // Der Hut schwebt im Lichtkegel herab und sitzt dann fest auf dem Kopf
+    const h=los((t-.3)/(T_HUT-.3)),weich=h*h*(3-2*h);
+    setze('shut',da?`translate(${fx} ${fy+100*q}) rotate(${wipp}) scale(${1+q*.6} ${1-q}) translate(0 -70)`:`translate(${fx+Math.sin(t*4)*34*(1-weich)} ${-40+246*weich}) rotate(${Math.sin(t*4+1)*16*(1-weich)})`);
+    $('slicht').setAttribute('opacity',da?.55:.35+.65*h);
+    teile.forEach(s=>{const a=t-s.ab;if(a<0)return s.g.setAttribute('display','none');
+      const y=-20+s.v*a,liegt=y>=s.boden,b=liegt?(s.boden+20)/s.v:a;s.g.setAttribute('display',liegt&&s.boden>520?'none':'inline');
+      s.g.setAttribute('transform',`translate(${s.x+Math.sin(b*2+s.p)*s.w} ${Math.min(y,s.boden)}) rotate(${s.d*b}) scale(1 ${liegt?.5:Math.cos(b*5+s.p)})`)});
+    salve.forEach(s=>{const y=440-s.vy*n+340*n*n;s.g.setAttribute('display',da&&y<530?'inline':'none');if(da)s.g.setAttribute('transform',`translate(${320-s.s*(300-s.vx*n*(1-.12*n))} ${y}) rotate(${s.d*n})`)});
+    wuerfe.forEach(s=>{const a=los((t-s.ab)/1.7);s.g.setAttribute('transform',`translate(0 ${466-s.h*4*a*(1-a)}) rotate(${s.d*a}) scale(.62)`)});
+  }
+  const C=523.25,E=659.25,G=783.99,C2=1046.5;
+  spiele(svg,male,[...Array.from({length:22},(_,i)=>[.3+(T_HUT-.35)*(i/22)**.7,()=>TON.tick(i/22)]),[1.2,()=>TON.glitzer()],
+    [T_HUT,()=>{TON.plopp();TON.akkord([C/2,C],.16)}],[T_HUT+.17,()=>TON.akkord([C/2,E],.16)],[T_HUT+.34,()=>TON.akkord([C/2,G],.16)],[T_HUT+.51,()=>TON.akkord([C/2,E,G,C2],.4)],[T_HUT+.95,()=>TON.akkord([G/2,G],.16)],[T_HUT+1.13,()=>TON.akkord([C/2,E,G,C2],1.3)],
+    ...Array.from({length:130},()=>{const v=z(0,1);return[T_HUT+.5+v*5,()=>TON.klatschen(.16*(1-v*.8))]})],T_ENDE);
 }
 // ---- Ewige Bestenliste ----
 // Gemeinsame Online-Liste: URL und anon key von Supabase eintragen. Leer = Liste nur auf diesem Gerät.
@@ -352,17 +428,17 @@ async function zaehleBesuch(){ZAEHL('aufruf');try{const t=new Date().toLocaleDat
 let BESUCHER=null;
 async function zeigeBesucher(){if(!BOARD.online())return;try{const r=await fetch(SUPABASE.url+'/rest/v1/rpc/besucher_gesamt',{method:'POST',headers:BOARD.hdr(),body:'{}'});if(!r.ok)return;const n=+(await r.json());if(n>0){BESUCHER=n;setzeBesucher()}}catch(x){}}
 function setzeBesucher(){const e=document.getElementById('besucher');if(e&&BESUCHER)e.textContent=BESUCHER.toLocaleString('de-DE')+' Besucher seit Start'}
-function fertig(t,raus){
+function fertig(t,szene){
   {const p=P();if(!p.saved){p.saved=true;BOARD.add(p.name,p.gewinn||0)}}
   S.phase='over'; S.msg=t; save(); lock=true;
   const last=S.cur===S.players.length-1;
   const nx=`<button class="p" id="nx">${last?'Zum Endstand':'Nächster Spieler'}</button>`;
-  app.innerHTML=raus?`<div class="card tafel"><div id="tafel"></div><p class="q">${esc(t)}</p><div class="tools">${nx}<button class="t" id="ton"></button></div></div>`
+  app.innerHTML=szene?`<div class="card tafel"><div id="tafel"></div><p class="q">${esc(t)}</p><div class="tools">${nx}<button class="t" id="ton"></button></div></div>`
     :`<div class="card"><p class="q">${esc(t)}</p>${nx}</div>`;
-  if(raus){
-    const stufe=P().stufe,ton=document.getElementById('ton'),zeig=()=>{ton.textContent=TON.an?'Ton aus':'Ton an'};
+  if(szene){
+    const ton=document.getElementById('ton'),zeig=()=>{ton.textContent=TON.an?'Ton aus':'Ton an'};
     zeig();ton.onclick=()=>{TON.schalte();zeig()};
-    tafelbild(document.getElementById('tafel'),ABGANG[stufe<STUFEN[0][1]?0:stufe<STUFEN[0][1]+STUFEN[1][1]?1:2]);
+    szene(document.getElementById('tafel'));
     app.scrollIntoView({block:'nearest'});
   }
   const b=document.getElementById('nx');b.focus({preventScroll:true});
