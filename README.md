@@ -1,4 +1,4 @@
-# Wer wird Millionär? Vom Pausenhof zum Hörsaal
+# Jörg’s Wer wird Millionär? Vom Pausenhof zum Hörsaal
 
 Quizspiel im Stil der Millionen-Quizshow mit 840 Fragen (400 leichte auf dem Niveau der 8. und 10. Klasse, 350 auf Abiturniveau, 90 auf Studienniveau).
 
