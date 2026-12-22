@@ -1,8 +1,8 @@
 # Jörg’s Wer wird Millionär? Vom Pausenhof zum Hörsaal
 
-Quizspiel im Stil der Millionen-Quizshow mit 1.000 Fragen (560 leichte auf dem Niveau der 8. und 10. Klasse, 350 auf Abiturniveau, 90 auf Studienniveau).
+Quizspiel im Stil der Millionen-Quizshow mit 1.080 Fragen (560 leichte auf dem Niveau der 8. und 10. Klasse, 350 auf Abiturniveau, 170 auf Studienniveau).
 
-- 15 Fragen bis zur Million, Fragen 1–8 leicht, 9–12 auf Abitur-, 13–15 auf Studienniveau
+- 15 Fragen bis zur Million, Fragen 1–8 leicht, 9–12 auf Abitur-, 13–15 auf Studienniveau aus drei verschiedenen Fächern (Philosophie, Geschichte, Politikwissenschaften, Aktuelle Politik, Physik, Architektur, Elektrotechnik, Informatik)
 - 3 × 50:50-Joker pro Spieler, jederzeit aufhören möglich, eine falsche Antwort und man ist mit 0 € raus
 - 1 × Telefonjoker pro Spieler: Tante Berta, Onkel Günther oder Nichte Lena hinterlassen einen Tipp auf der Mailbox (Trefferquoten je Kategorie in `LEUTE` in `index.html`)
 - 1 bis 6 Spieler nacheinander, keine Frage doppelt
