@@ -1,8 +1,8 @@
-# Wer wird Millionär? Geschichte – Politik – Philosophie
+# Wer wird Millionär? Vom Pausenhof zum Hörsaal
 
-Quizspiel im Stil der Millionen-Quizshow mit 440 Fragen (350 auf Abiturniveau, 90 auf Studienniveau).
+Quizspiel im Stil der Millionen-Quizshow mit 840 Fragen (400 leichte auf dem Niveau der 8. und 10. Klasse, 350 auf Abiturniveau, 90 auf Studienniveau).
 
-- 15 Fragen bis zur Million, Fragen 1–10 auf Abitur-, 11–15 auf Studienniveau
+- 15 Fragen bis zur Million, Fragen 1–8 leicht, 9–12 auf Abitur-, 13–15 auf Studienniveau
 - 3 × 50:50-Joker pro Spieler, jederzeit aufhören möglich, eine falsche Antwort und man ist mit 0 € raus
 - 1 bis 6 Spieler nacheinander, keine Frage doppelt
 - Ewige Bestenliste: Top 3 aller Spieler am Spielende (gespeichert in Supabase, Tabelle siehe `supabase_setup.sql`)
