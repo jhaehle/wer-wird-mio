@@ -143,10 +143,18 @@ function setup(){
   n.addEventListener('input',draw); draw();
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
     const names=[...box.querySelectorAll('input')].map((i,k)=>i.value.trim()||`Spieler ${k+1}`);
-    S={players:names.map(name=>({name,qs:null,stufe:0,erreicht:0,joker:JOKER,gewinn:null})),cur:0,used:[],hidden:[],phase:'intro'};ZAEHL('spiel');
+    S={players:names.map(neuerSpieler),cur:0,used:[],hidden:[],phase:'intro'};ZAEHL('spiel');
     S.players.forEach(p=>p.qs=ziehe());
     document.getElementById('sub').textContent='15 Fragen bis zur Million · 3 × 50:50 · ein Fehler und du bist raus';
     render();});
+}
+const neuerSpieler=name=>({name,qs:null,stufe:0,erreicht:0,joker:JOKER,gewinn:null});
+// Neue Runde mit demselben Namen; schon gestellte Fragen kommen erst wieder, wenn der Vorrat einer Stufe leer ist.
+function neuerVersuch(){
+  const p=neuerSpieler(P().name);
+  p.qs=ziehe(); if(!p.qs){S.used=[];p.qs=ziehe()}
+  S.players=[p];S.hidden=[];S.phase='play';ZAEHL('spiel');
+  render();scrollTo(0,0);
 }
 const P=()=>S.players[S.cur];
 const Q=()=>FR.find(q=>q.id===P().qs[P().stufe]);
@@ -584,7 +592,8 @@ function fertig(t,szene,offen){
   {const p=P();if(!p.saved){p.saved=true;BOARD.add(p.name,p.gewinn||0)}}
   S.phase='over'; S.msg=t; save(); lock=true;
   const last=S.cur===S.players.length-1;
-  const nx=`<button class="p" id="nx">${last?'Zum Endstand':'Nächster Spieler'}</button>`;
+  const nochmal=S.players.length===1&&P().gewinn<LEITER.at(-1); // allein gespielt und nicht die Million gewonnen
+  const nx=`${nochmal?'<button class="p" id="nv">Neuer Versuch?</button>':''}<button class="${nochmal?'t':'p'}" id="nx">${last?'Zum Endstand':'Nächster Spieler'}</button>`;
   app.innerHTML=szene?`<div class="card tafel"><div id="tafel"></div><p class="q">${esc(t)}</p>${offen?`<div class="offen"><b>Hättest du’s gewusst?</b><p>${esc(offen.frage)}</p><p class="loesung">${B[offen.richtig]}: ${esc(offen.antworten[offen.richtig])}</p></div>`:''}<div class="tools">${nx}<button class="t" id="ton"></button></div></div>`
     :`<div class="card"><p class="q">${esc(t)}</p>${nx}</div>`;
   if(szene){
@@ -593,7 +602,8 @@ function fertig(t,szene,offen){
     szene(document.getElementById('tafel'));
     app.scrollIntoView({block:'nearest'});
   }
-  const b=document.getElementById('nx');b.focus({preventScroll:true});
+  const b=document.getElementById('nx'),nv=document.getElementById('nv');(nv||b).focus({preventScroll:true});
+  if(nv)nv.onclick=()=>{TON.stumm();neuerVersuch()};
   b.onclick=()=>{TON.stumm();if(last)S.phase='end';else{S.cur++;S.phase='intro';S.hidden=[]}render()};
 }
 function ende(){
