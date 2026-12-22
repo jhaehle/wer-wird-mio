@@ -1,4 +1,4 @@
-# Wer wird Millionär? Geschichte – Politik – Philosophie
+# Wer wird Millionär? Wissenstest von der Schule bis zur Uni
 
 Quizspiel im Stil der Millionen-Quizshow mit 840 Fragen (400 leichte auf dem Niveau der 8. und 10. Klasse, 350 auf Abiturniveau, 90 auf Studienniveau).
 
