@@ -5,6 +5,7 @@ Quizspiel im Stil der Millionen-Quizshow mit 840 Fragen (400 leichte auf dem Niv
 - 15 Fragen bis zur Million, Fragen 1–8 leicht, 9–12 auf Abitur-, 13–15 auf Studienniveau
 - 3 × 50:50-Joker pro Spieler, jederzeit aufhören möglich, eine falsche Antwort und man ist mit 0 € raus
 - 1 bis 6 Spieler nacheinander, keine Frage doppelt
+- Wer allein spielt, kann nach einer falschen Antwort oder nach dem Aufhören mit „Neuer Versuch?“ sofort eine neue Runde starten
 - Ewige Bestenliste: Top 3 aller Spieler am Spielende (gespeichert in Supabase, Tabelle siehe `supabase_setup.sql`)
 - Besucherzähler ohne Cookies: Aufrufe, Besucher pro Tag und gestartete Spiele (Supabase, siehe `supabase_besuche.sql`, Auswertung in der Ansicht `besuche_pro_tag`)
 - Steuerung per Maus oder Tastatur (A–D, J = Joker, S = Aufhören)
