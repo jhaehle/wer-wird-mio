@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wer wird Millionär? Vom Pausenhof zum Hörsaal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#040a2a;--panel:rgba(10,22,78,.82);--line:#3c55b8;--ink:#f4f6ff;--dim:#a8b4e6;--gold:#f6c744;--gold2:#c9901c;--acc:#f39c12;--ok:#22b35e;--bad:#d63a4a;--edge:#9db0ee}
 *{box-sizing:border-box;min-width:0}
@@ -71,6 +71,10 @@ label{font-weight:700;font-size:14px;color:var(--dim)}
 table{width:100%;border-collapse:collapse;margin:8px 0 12px}td{padding:9px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:900;color:var(--gold)}
 .medal{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-right:10px;font-weight:900;font-size:14px;color:#1a1300}
 .m1{background:linear-gradient(180deg,#ffe58a,#d4a017)}.m2{background:linear-gradient(180deg,#f2f4f8,#a9b1c2)}.m3{background:linear-gradient(180deg,#f1b98a,#b06a2c)}
+.tafel svg{display:block;width:100%;max-width:760px;margin:0 auto 16px;border-radius:12px}
+.tafel .q{text-align:center;min-height:0;margin-bottom:16px}.tafel .tools{justify-content:center;margin:0}
+.kreide{fill:none;stroke:#f3f5ea;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.kreide.rot{stroke:#ff7b74;stroke-width:12}
+.spruch{font:40px 'Patrick Hand','Segoe Print','Bradley Hand',cursive;fill:#f3f5ea;text-anchor:middle}
 .small{font-size:13px;color:var(--dim);text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -165,19 +169,163 @@ function stopp(){if(lock)return;const p=P();p.gewinn=p.erreicht?LEITER[p.erreich
 function antwort(i){
   if(lock||S.hidden.includes(i))return; lock=true;
   const p=P(),q=Q(),btn=app.querySelectorAll('.a'),msg=document.getElementById('msg');
-  btn[i].classList.add('pick');
+  btn[i].classList.add('pick'); TON.bereit();
   setTimeout(()=>{
     btn[q.richtig].classList.remove('pick');btn[q.richtig].classList.add('ok');
     if(i!==q.richtig){btn[i].classList.add('bad');p.gewinn=0;
       msg.textContent=`Falsch! Richtig war ${B[q.richtig]}: ${q.antworten[q.richtig]}.`;
-      return weiter(`${p.name} ist raus und geht mit 0 € nach Hause.`)}
+      return weiter(`${p.name} ist raus und geht mit 0 € nach Hause.`,true)}
     p.erreicht=p.stufe+1;
     if(p.erreicht===LEITER.length){p.gewinn=LEITER.at(-1);msg.textContent='Richtig!';return weiter(`${p.name} hat die Million gewonnen!`)}
     msg.textContent=`Richtig! ${eur(LEITER[p.stufe])}`;
     setTimeout(()=>{p.stufe++;S.hidden=[];render()},1200);
   },900);
 }
-function weiter(t){setTimeout(()=>fertig(t),1800)}
+function weiter(t,raus){setTimeout(()=>fertig(t,raus),1800)}
+// ---- Ausscheiden: „6 – Setzen!“ an der Tafel ----
+const TON={
+  an:(()=>{try{return localStorage.getItem('wwm-ton')!=='aus'}catch(x){return true}})(), ctx:null, aus:null, rausch:null,
+  // Muss in einem Klick oder Tastendruck laufen, sonst bleibt der Ton auf iPhones stumm.
+  bereit(){
+    if(!TON.an)return;
+    try{
+      if(!TON.ctx){
+        const c=TON.ctx=new (window.AudioContext||window.webkitAudioContext)();
+        TON.aus=c.createGain();TON.aus.connect(c.destination);
+        TON.rausch=c.createBuffer(1,c.sampleRate,c.sampleRate);
+        const d=TON.rausch.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      }
+      TON.aus.gain.value=1; TON.ctx.resume();
+    }catch(x){TON.ctx=null}
+  },
+  schalte(){TON.an=!TON.an;try{localStorage.setItem('wwm-ton',TON.an?'an':'aus')}catch(x){}if(TON.an)TON.bereit();else TON.stumm()},
+  stumm(){if(TON.ctx)TON.aus.gain.value=0},
+  spielt:()=>TON.an&&TON.ctx&&TON.ctx.state==='running',
+  huelle(laut,dauer){const c=TON.ctx,g=c.createGain(),t=c.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(laut,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dauer);g.connect(TON.aus);return g},
+  geraeusch(art,freq,guete,laut,dauer){if(!TON.spielt())return;const c=TON.ctx,n=c.createBufferSource(),f=c.createBiquadFilter();
+    n.buffer=TON.rausch;f.type=art;f.frequency.value=freq;f.Q.value=guete;n.connect(f).connect(TON.huelle(laut,dauer));n.start(0,Math.random()*.3,dauer)},
+  ton(form,von,bis,laut,dauer){if(!TON.spielt())return;const c=TON.ctx,o=c.createOscillator(),t=c.currentTime;
+    o.type=form;o.frequency.setValueAtTime(von,t);o.frequency.exponentialRampToValueAtTime(bis,t+dauer);o.connect(TON.huelle(laut,dauer));o.start();o.stop(t+dauer)},
+  kreide(dauer,quietscht){TON.geraeusch('bandpass',3400,1.2,.28,dauer+.05);if(quietscht)TON.ton('triangle',2300,2900,.035,Math.min(dauer,.22))},
+  pfeifen(){TON.ton('sine',1300,320,.09,.42)},
+  plumps(){TON.ton('sine',150,42,.8,.3);TON.geraeusch('lowpass',700,.7,.6,.16)},
+  knarz(){TON.ton('sawtooth',170,115,.05,.2)},
+  plopp(){TON.ton('sine',420,900,.16,.09)}
+};
+// Ein Strich je Eintrag: [Pfad, x-Versatz]. Grundlinie y=0, Großbuchstaben 100 hoch. Der erste Strich ist die rote 6.
+const SCHRIFT=[
+  ['M46-98C20-92 4-62 4-32C4-10 16 2 30 2C46 2 56-10 56-28C56-46 44-56 30-56C16-56 6-44 4-30',0],
+  ['M0-42L38-46',88],
+  ['M48-84C40-100 8-102 6-78C4-54 50-56 50-28C50 2 10 6 2-16',156],
+  ['M4-30L42-34C42-62 6-64 4-30C2 2 32 6 42-12',220],
+  ['M16-92C14-50 12-20 16-8C18 2 28 2 34-4',274],['M0-60L34-64',274],
+  ['M4-58L38-60L4-2L42-4',320],
+  ['M4-30L42-34C42-62 6-64 4-30C2 2 32 6 42-12',374],
+  ['M4-58L6 0L6-34C12-62 40-66 40-36L42 0',430],
+  ['M6-98L5-30',492],['M5-3L5.5 0',492]
+];
+// Spruch, Hut und Pulli richten sich danach, in welcher Stufe Schluss war.
+const ABGANG=[
+  {spruch:'Zurück auf die Schulbank!',pulli:'#e8553f',aufdruck:'',
+   hut:'<path d="M-30 0Q-28-30 0-30Q28-30 30 0Z" fill="#3f7fe0"/><path d="M-10 0Q-9-28 0-30Q9-28 10 0Z" fill="#f6c744"/><path d="M-33 0H33" stroke="#24539f" stroke-width="6" stroke-linecap="round"/><path d="M0-30V-38" stroke="#333" stroke-width="3"/><path d="M0-38Q-12-46-22-38Q-12-32 0-38Q12-46 22-38Q12-32 0-38" fill="#ef5767"/>'},
+  {spruch:'Abi knapp verpasst. Nachprüfung im Herbst!',pulli:'#2f9c8f',aufdruck:'ABI?',
+   hut:'<path d="M-40 0L0-38L40 0Z" fill="#f4f1e4"/><path d="M0-38L10 0H40Z" fill="#d9d4c0"/><path d="M-44 2L-36-9H36L44 2Z" fill="#fffdf3"/><path d="M-22-14H-6M-16-20H-4M-28-4H-10M4-4H26" stroke="#8d8a7c" stroke-width="2"/>'},
+  {spruch:'Exmatrikuliert! Die Mensa bleibt offen.',pulli:'#6a4fb3',aufdruck:'Dr. ?',
+   hut:'<path d="M-27 2V-14H27V2Q0 10-27 2Z" fill="#20202c"/><path d="M0-32L48-16L0 0L-48-16Z" fill="#34344a"/><path d="M0-16L38-12V8" fill="none" stroke="#f6c744" stroke-width="3"/><path d="M34 6H42L44 20H32Z" fill="#f6c744"/>'}
+];
+function tafelbild(el,abgang){
+  const X0=72,Y0=158,T_FALL=2.45,T_LAND=2.85,T_HUT=3.25,T_SPRUCH=3.35,T_WEG=4.35,T_ENDE=5.4;
+  const flecken=Array.from({length:420},()=>`M${(40+Math.random()*560).toFixed(1)} ${(48+Math.random()*210).toFixed(1)}l${(Math.random()*4-2).toFixed(1)} ${(Math.random()*3-1.5).toFixed(1)}`).join('');
+  const lang=abgang.spruch.length>30;
+  el.innerHTML=`<svg viewBox="0 0 640 520" role="img" aria-label="An der Tafel steht: 6 – Setzen! ${esc(abgang.spruch)} Eine Figur plumpst auf die Schulbank.">
+  <defs><clipPath id="tz"><rect id="tzr" x="30" y="190" width="0" height="80"/></clipPath>
+   <linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24594a"/><stop offset="1" stop-color="#173c32"/></linearGradient></defs>
+  <rect width="640" height="520" fill="#e9dcbb"/><rect y="350" width="640" height="170" fill="#cdb98c"/><rect y="346" width="640" height="6" fill="#a98f5f"/>
+  <rect y="462" width="640" height="58" fill="#8a5a34"/><path d="M0 482H640M0 503H640M120 462V482M390 462V482M250 482V503M530 482V503M70 503V520M400 503V520" stroke="#6f4526" stroke-width="2"/>
+  <g id="tw">
+   <rect x="12" y="12" width="616" height="284" rx="8" fill="#9c6a3c"/><rect x="26" y="26" width="588" height="256" rx="3" fill="url(#tb)"/>
+   <path d="M60 230Q220 190 380 236T600 200M50 90Q200 60 330 100" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="38" stroke-linecap="round"/>
+   <g>${SCHRIFT.map(([d,x],i)=>`<path class="kreide${i?'':' rot'}" d="${d}" transform="translate(${X0+x} ${Y0})"/>`).join('')}</g>
+   <text class="spruch" id="ts" x="320" y="236" clip-path="url(#tz)"${lang?' style="font-size:31px"':''}>${esc(abgang.spruch)}</text>
+   <path d="${flecken}" stroke="#1d4a3d" stroke-width="1.6" stroke-linecap="round"/>
+   <rect x="40" y="290" width="560" height="10" rx="3" fill="#7d5129"/><rect x="80" y="284" width="26" height="6" rx="3" fill="#fff"/><rect x="114" y="284" width="16" height="6" rx="3" fill="#ff7b74"/>
+   <g id="tschwamm"><rect x="500" y="268" width="56" height="22" rx="6" fill="#f0c04a"/><path d="M510 276h5M524 282h6M538 275h5M546 283h4" stroke="#c4922a" stroke-width="4" stroke-linecap="round"/></g>
+  </g>
+  <g id="thand"><path d="M34 30L420 330L370 420L6 66Z" fill="#6b4a35"/><path d="M34 30L64 54L34 92L6 66Z" fill="#f7f7f2"/>
+   <path d="M12 12Q22 0 36 10L56 30Q58 54 40 68Q22 74 12 58Q4 44 8 30Z" fill="#f0b98f"/><path d="M10 26Q22 20 30 28M9 38Q22 31 31 39M12 50Q23 43 32 50" fill="none" stroke="#c98a60" stroke-width="3" stroke-linecap="round"/>
+   <path id="tstueck" d="M0 0L18 20" stroke-width="10" stroke-linecap="round"/><path d="M8 24Q12 8 24 14" fill="none" stroke="#f0b98f" stroke-width="10" stroke-linecap="round"/></g>
+  <g id="tbank">
+   <path d="M232 480V398M408 480V398" stroke="#5f3b1f" stroke-width="12" stroke-linecap="round"/><rect x="214" y="388" width="212" height="24" rx="6" fill="#a8703c"/>
+   <g id="tfigur">
+    <path d="M-44 62Q-46-4 0-6Q46-4 44 62Z" fill="${abgang.pulli}"/><text x="0" y="29" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">${abgang.aufdruck}</text>
+    <g id="tbeine" fill="none" stroke-linecap="round"><path d="M-18 60Q-34 78-26 100M18 60Q38 74 34 98" stroke="#34508f" stroke-width="19"/><path d="M-28 106H-42M36 104H50" stroke="#33231a" stroke-width="13"/></g>
+    <g id="tauf" stroke="${abgang.pulli}" stroke-width="16" stroke-linecap="round" fill="none"><path d="M-36 12Q-66-10-62-50M36 12Q66-10 62-50"/><g fill="#f5c49c" stroke="none"><circle cx="-62" cy="-58" r="11"/><circle cx="62" cy="-58" r="11"/></g></g>
+    <rect x="-9" y="-14" width="18" height="16" fill="#e5ad82"/><circle cx="-36" cy="-40" r="8" fill="#f5c49c"/><circle cx="36" cy="-40" r="8" fill="#f5c49c"/><circle cy="-42" r="36" fill="#f5c49c"/>
+    <path d="M-36-46Q-38-80 0-80Q38-80 36-46Q26-62 12-60Q-8-58-16-64Q-28-60-36-46Z" fill="#6d3f1f"/>
+    <g id="tschreck"><circle cx="-13" cy="-42" r="9" fill="#fff"/><circle cx="13" cy="-42" r="9" fill="#fff"/><circle cx="-13" cy="-42" r="3.5"/><circle cx="13" cy="-42" r="3.5"/><ellipse cy="-20" rx="8" ry="10" fill="#7c2430"/></g>
+    <g id="tbenommen" fill="none" stroke="#33231a" stroke-width="3" stroke-linecap="round"><path d="M-19-47L-8-37M-8-47L-19-37M8-47L19-37M19-47L8-37M-12-20Q-6-27 0-20T12-20"/></g>
+    <g id="tbeschaemt"><circle cx="-13" cy="-40" r="8" fill="#fff"/><circle cx="13" cy="-40" r="8" fill="#fff"/><circle cx="-10" cy="-37" r="3.5"/><circle cx="16" cy="-37" r="3.5"/><path d="M-23-50L-9-55M23-50L9-55M-9-19Q2-25 11-17" fill="none" stroke="#33231a" stroke-width="3" stroke-linecap="round"/><circle cx="-24" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/><circle cx="24" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/></g>
+    <g id="thut">${abgang.hut}</g>
+   </g>
+   <path d="M198 496V466M442 496V466" stroke="#5f3b1f" stroke-width="14" stroke-linecap="round"/><path d="M206 430H434L452 450H188Z" fill="#c98a4d"/><rect x="188" y="450" width="264" height="28" rx="3" fill="#a8703c"/><path d="M200 464H300M330 460H430" stroke="#8f5b2d" stroke-width="2"/>
+   <g id="tarme"><path d="M282 424Q264 432 270 440M358 424Q376 432 370 440" stroke="${abgang.pulli}" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="273" cy="441" r="10" fill="#f5c49c"/><circle cx="367" cy="441" r="10" fill="#f5c49c"/></g>
+  </g>
+  <g id="tstaub"></g><g id="tsterne" fill="#f6b21a" stroke="#b87a08" stroke-width="1.5">${'<path d="M0-10L3-3L10-3L4 2L6 9L0 5L-6 9L-4 2L-10-3L-3-3Z"/>'.repeat(4)}</g></svg>`;
+  const $=id=>el.querySelector('#'+id), svg=el.firstElementChild, los=x=>Math.max(0,Math.min(1,x));
+  const striche=[...svg.querySelectorAll('.kreide')].map((p,i)=>({p,x:SCHRIFT[i][1],l:p.getTotalLength()}));
+  // Schreibzeit nach Strichlänge verteilen, dazwischen kurz absetzen
+  const PAUSE=.06,summe=striche.reduce((s,k)=>s+k.l+25,0);let zeit=.3;
+  striche.forEach(k=>{k.von=zeit;k.dauer=(T_FALL-.15-.3-PAUSE*striche.length)*(k.l+25)/summe;zeit+=k.dauer+PAUSE;k.p.style.strokeDasharray=k.l+' '+(k.l+20)});
+  const punkt=(k,a)=>{const q=k.p.getPointAtLength(k.l*a);return[X0+k.x+q.x,Y0+q.y]};
+  const breite=Math.min(570,$('ts').getComputedTextLength()), links=320-breite/2;
+  const staub=Array.from({length:22},(_,i)=>{const s=i%2?1:-1,c=document.createElementNS(svg.namespaceURI,'circle');c.setAttribute('fill','#fffdf2');$('tstaub').append(c);return{c,s,v:50+Math.random()*150,h:20+Math.random()*75,r:8+Math.random()*16,d:.7+Math.random()*.7}});
+  const sterne=[...$('tsterne').children], zeige=(id,ja)=>$(id).setAttribute('display',ja?'inline':'none');
+  const HAND_AUS=[680,330];
+  function male(t){
+    let hand=HAND_AUS;
+    striche.forEach((k,i)=>{
+      const a=los((t-k.von)/k.dauer);k.p.style.strokeDashoffset=k.l*(1-a);k.p.style.visibility=a>0?'visible':'hidden';
+      const vor=i?punkt(striche[i-1],1):HAND_AUS, start=i?k.von-PAUSE:0;
+      if(t>=start&&t<k.von){const b=(t-start)/(k.von-start),z=punkt(k,0);hand=vor.map((v,j)=>v+(z[j]-v)*b)}
+      else if(t>=k.von)hand=punkt(k,a);
+    });
+    const ende=striche.at(-1),b=los((t-T_SPRUCH)/(T_WEG-T_SPRUCH));
+    if(t>ende.von+ende.dauer){
+      const ruhe=[590,215],z=punkt(ende,1),c=los((t-ende.von-ende.dauer)/.3);
+      hand=z.map((v,j)=>v+(ruhe[j]-v)*c);
+      if(t>T_SPRUCH-.25){const c2=los((t-T_SPRUCH+.25)/.25);hand=[ruhe[0]+(links-ruhe[0])*c2,ruhe[1]+(226-ruhe[1])*c2]}
+      if(b>0)hand=[links+breite*b,226+Math.sin(b*70)*9];
+      if(t>T_WEG){const c3=los((t-T_WEG)/.45);hand=[links+breite+(HAND_AUS[0]+40-links-breite)*c3,226+(HAND_AUS[1]-226)*c3]}
+    }
+    $('tzr').setAttribute('width',b>=1?580:Math.max(0,links-30+breite*b));
+    $('thand').setAttribute('transform',`translate(${hand[0]} ${hand[1]})`);zeige('thand',t<T_WEG+.45);
+    $('tstueck').setAttribute('stroke',t<striche[1].von-PAUSE?'#ff7b74':'#fff');
+    // Sturz, Aufprall, Wackeln
+    const n=t-T_LAND,unten=n>=0,f=los((t-T_FALL)/(T_LAND-T_FALL)),welle=unten?Math.exp(-n*3.2):0;
+    const y=-90+(400+90)*f*f-(unten?Math.abs(Math.sin(n*9))*16*Math.exp(-n*5):0), q=unten?.28*Math.exp(-n*9)*Math.cos(n*22):-.08;
+    $('tfigur').setAttribute('transform',`translate(320 ${y+(unten?62*q:0)}) rotate(${unten?Math.sin(n*13)*5*welle:-10+10*f}) scale(${1+q*.7} ${1-q})`);zeige('tfigur',t>=T_FALL);
+    $('tbank').setAttribute('transform',unten?`rotate(${Math.sin(n*17)*3.2*welle} 320 496)`:'');
+    $('tw').setAttribute('transform',unten?`translate(0 ${Math.sin(n*45)*5*Math.exp(-n*7)})`:'');
+    $('tschwamm').setAttribute('transform',unten&&n<.45?`translate(0 ${-150*n*(.45-n)*4}) rotate(${n/.45*-360} 528 279)`:'');
+    zeige('tauf',!unten);zeige('tbeine',!unten);zeige('tarme',unten);zeige('tschreck',!unten);zeige('tbenommen',unten&&n<1.5);zeige('tbeschaemt',n>=1.5);
+    const h=los((t-T_LAND+.05)/(T_HUT-T_LAND+.05)),m=t-T_HUT;
+    $('thut').setAttribute('transform',`translate(${4+(1-h)*30} ${-68-(1-h*h)*330}) rotate(${m>0?12+Math.sin(m*16)*14*Math.exp(-m*4):12+(1-h)*300})`);zeige('thut',t>T_LAND-.05);
+    staub.forEach(s=>{const a=n/s.d;if(a<=0||a>=1)return s.c.setAttribute('display','none');s.c.setAttribute('display','inline');const w=1-(1-a)**3;
+      s.c.setAttribute('cx',320+s.s*(80+s.v*w));s.c.setAttribute('cy',478-s.h*w);s.c.setAttribute('r',s.r*(.4+w));s.c.setAttribute('opacity',.75*(1-a))});
+    zeige('tsterne',unten&&n<1.5);sterne.forEach((s,i)=>{const w=n*5+i*Math.PI/2;s.setAttribute('transform',`translate(${320+Math.cos(w)*66} ${334+Math.sin(w)*14}) scale(${.8+Math.sin(w)*.25})`)});
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return male(T_ENDE);
+  const toene=[...striche.map((k,i)=>[k.von,()=>TON.kreide(k.dauer,i%3===0)]),[T_FALL,()=>TON.pfeifen()],[T_LAND,()=>TON.plumps()],[T_LAND+.2,()=>TON.knarz()],[T_LAND+.5,()=>TON.knarz()],[T_HUT,()=>TON.plopp()],
+    ...Array.from({length:9},(_,i)=>[T_SPRUCH+i*(T_WEG-T_SPRUCH)/9,()=>TON.kreide(.07,i===4)])].sort((a,b)=>a[0]-b[0]);
+  let anfang=null;
+  const lauf=jetzt=>{
+    if(!svg.isConnected)return; // schon weitergeklickt
+    anfang??=jetzt;const t=(jetzt-anfang)/1000;male(Math.min(t,T_ENDE));
+    while(toene.length&&toene[0][0]<=t)toene.shift()[1]();
+    if(t<T_ENDE)requestAnimationFrame(lauf);
+  };
+  male(0);requestAnimationFrame(lauf);
+}
 // ---- Ewige Bestenliste ----
 // Gemeinsame Online-Liste: URL und anon key von Supabase eintragen. Leer = Liste nur auf diesem Gerät.
 const SUPABASE={url:'https://qvppictlmadyqsjkotgb.supabase.co',key:'sb_publishable_-9JRAXzHFajyGoTYDpSU7w_OOTJUKfS'};
@@ -204,13 +352,21 @@ async function zaehleBesuch(){ZAEHL('aufruf');try{const t=new Date().toLocaleDat
 let BESUCHER=null;
 async function zeigeBesucher(){if(!BOARD.online())return;try{const r=await fetch(SUPABASE.url+'/rest/v1/rpc/besucher_gesamt',{method:'POST',headers:BOARD.hdr(),body:'{}'});if(!r.ok)return;const n=+(await r.json());if(n>0){BESUCHER=n;setzeBesucher()}}catch(x){}}
 function setzeBesucher(){const e=document.getElementById('besucher');if(e&&BESUCHER)e.textContent=BESUCHER.toLocaleString('de-DE')+' Besucher seit Start'}
-function fertig(t){
+function fertig(t,raus){
   {const p=P();if(!p.saved){p.saved=true;BOARD.add(p.name,p.gewinn||0)}}
   S.phase='over'; S.msg=t; save(); lock=true;
   const last=S.cur===S.players.length-1;
-  app.innerHTML=`<div class="card"><p class="q">${esc(t)}</p><button class="p" id="nx">${last?'Zum Endstand':'Nächster Spieler'}</button></div>`;
-  const b=document.getElementById('nx');b.focus();
-  b.onclick=()=>{if(last)S.phase='end';else{S.cur++;S.phase='intro';S.hidden=[]}render()};
+  const nx=`<button class="p" id="nx">${last?'Zum Endstand':'Nächster Spieler'}</button>`;
+  app.innerHTML=raus?`<div class="card tafel"><div id="tafel"></div><p class="q">${esc(t)}</p><div class="tools">${nx}<button class="t" id="ton"></button></div></div>`
+    :`<div class="card"><p class="q">${esc(t)}</p>${nx}</div>`;
+  if(raus){
+    const stufe=P().stufe,ton=document.getElementById('ton'),zeig=()=>{ton.textContent=TON.an?'Ton aus':'Ton an'};
+    zeig();ton.onclick=()=>{TON.schalte();zeig()};
+    tafelbild(document.getElementById('tafel'),ABGANG[stufe<STUFEN[0][1]?0:stufe<STUFEN[0][1]+STUFEN[1][1]?1:2]);
+    app.scrollIntoView({block:'nearest'});
+  }
+  const b=document.getElementById('nx');b.focus({preventScroll:true});
+  b.onclick=()=>{TON.stumm();if(last)S.phase='end';else{S.cur++;S.phase='intro';S.hidden=[]}render()};
 }
 function ende(){
   const r=S.players.slice().sort((a,b)=>b.gewinn-a.gewinn);
