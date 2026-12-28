@@ -608,7 +608,7 @@ const ABGAENGE=[
   bild:()=>`${himmel('#aee0f7','#c9b48a','#8fbf6b')}${wolke(590,200,.8)}${schule(20,'QUIZSCHULE')}${tor}
    <path d="M560 446V250" stroke="#8a5a34" stroke-width="12"/>${[['Bali',256,'#e8553f',1],['Sydney',296,'#2f9c8f',1],['Mamas Sofa',336,'#6a4fb3',-1]].map(([n,y,f,r])=>r>0?`<path d="M498 ${y}H610L626 ${y+15}L610 ${y+30}H498Z" fill="${f}"/><text x="556" y="${y+21}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${n}</text>`:`<path d="M624 ${y}H500L484 ${y+15}L500 ${y+30}H624Z" fill="${f}"/><text x="560" y="${y+21}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${n}</text>`).join('')}
    <g transform="translate(438 372)"><rect x="-32" y="-28" width="64" height="100" rx="16" fill="#e0632f"/><rect x="-38" y="-44" width="76" height="22" rx="11" fill="#3f7fe0"/><rect x="-22" y="24" width="44" height="32" rx="6" fill="#b94c20"/><path d="M-32 4H32" stroke="#b94c20" stroke-width="5"/></g>
-   <g id="xf">${bein('xb1')}${bein('xb2')}${arm('xa1','#24806f')}${arm('xa2','#24806f')}${rumpf('#2f9c8f','ABI!')}${KOPF}${GESICHT.froh}</g>
+   <g id="xf">${bein('xb1')}${bein('xb2')}${arm('xa1','#24806f')}${arm('xa2','#24806f')}${rumpf('#2f9c8f','YES!')}${KOPF}${GESICHT.froh}</g>
    ${Array.from({length:9},(_,i)=>`<g id="xh${i}"><path d="M-2 0L-24-9V20L0 26L24 20V-9L2 0Z" fill="${['#3f7fe0','#ef5767','#f6c744','#5fb56f'][i%4]}"/><path d="M0 2L-20-6V15L0 21L20 15V-6Z" fill="#fff"/><path d="M0 2V21M-15 2L-5 6M-15 8L-5 12M15 2L5 6M15 8L5 12" stroke="#9fb0c4" stroke-width="2"/></g>`).join('')}`,
   male(t,setze,zeige){
     const T=1,n=t-T,da=n>=0,sprung=da&&t<4.6?Math.abs(Math.sin(n*3.5))*48:0,duck=da?0:los((t-.4)/.5)*16;
