@@ -124,18 +124,32 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 let FR=[], S=null, lock=false;
 
 function save(){}
-// Expertenfragen: erst das Fach auslosen, dann die Frage. So kommt jedes Fach gleich oft dran und keins doppelt, solange genug Fächer übrig sind.
+// Wiederholungssperre: Das Gerät merkt sich jede gezeigte Frage. Sie kommt erst wieder, wenn ihr Topf leer ist.
+// Ohne localStorage gilt die Sperre nur, bis die Seite neu geladen wird.
+const GESEHEN={
+  key:'wwm-gesehen', ids:new Set(),
+  lade(){try{const a=JSON.parse(localStorage.getItem(GESEHEN.key));if(Array.isArray(a))GESEHEN.ids=new Set(a)}catch(x){}},
+  sichere(){try{localStorage.setItem(GESEHEN.key,JSON.stringify([...GESEHEN.ids]))}catch(x){}},
+  merke(id){GESEHEN.lade();if(!GESEHEN.ids.has(id)){GESEHEN.ids.add(id);GESEHEN.sichere()}},
+  vergiss(topf){topf.forEach(q=>GESEHEN.ids.delete(q.id));GESEHEN.sichere()}
+};
+// Zieht n Fragen aus einem Topf: erst die ungesehenen. Reichen sie nicht, beginnt der Topf von vorn.
+function ausTopf(topf,n){
+  const frei=shuf(topf.filter(q=>!S.used.includes(q.id)));
+  const neu=frei.filter(q=>!GESEHEN.ids.has(q.id)).slice(0,n);
+  if(neu.length<n){GESEHEN.vergiss(topf);neu.push(...frei.filter(q=>!neu.includes(q)).slice(0,n-neu.length))}
+  return neu;
+}
+// Expertenfragen: erst das Fach auslosen, dann die Frage. Jedes Fach ist ein eigener Topf, so kommt jedes gleich oft dran und keins doppelt.
 function gemischt(pool,n){
-  const je=shuf([...new Set(pool.map(q=>q.kategorie))]).map(k=>pool.find(q=>q.kategorie===k)).slice(0,n);
-  return je.concat(pool.filter(q=>!je.includes(q)).slice(0,n-je.length));
+  return shuf([...new Set(pool.map(q=>q.kategorie))]).slice(0,n).flatMap(k=>ausTopf(pool.filter(q=>q.kategorie===k),1));
 }
 function ziehe(){
+  GESEHEN.lade();
   const r=[];
   for(const [niveau,n] of STUFEN){
-    const pool=shuf(FR.filter(q=>q.niveau===niveau&&!S.used.includes(q.id)));
-    const frei=niveau==='Studium'?gemischt(pool,n):pool.slice(0,n);
-    if(frei.length<n) return null;
-    r.push(...frei.map(q=>q.id));
+    const pool=FR.filter(q=>q.niveau===niveau);
+    r.push(...(niveau==='Studium'?gemischt(pool,n):ausTopf(pool,n)).map(q=>q.id));
   }
   S.used.push(...r); return r;
 }
@@ -171,10 +185,10 @@ function setup(){
     render();});
 }
 const neuerSpieler=name=>({name,qs:null,stufe:0,erreicht:0,joker:JOKER,telefon:1,anruf:null,gewinn:null});
-// Neue Runde mit demselben Namen; schon gestellte Fragen kommen erst wieder, wenn der Vorrat einer Stufe leer ist.
+// Neue Runde mit demselben Namen. Gezogene, aber nie gezeigte Fragen gehen zurück in den Topf.
 function neuerVersuch(){
   const p=neuerSpieler(P().name);
-  p.qs=ziehe(); if(!p.qs){S.used=[];p.qs=ziehe()}
+  S.used=[]; p.qs=ziehe();
   S.players=[p];S.hidden=[];S.phase='play';ZAEHL('spiel');
   render();scrollTo(0,0);
 }
@@ -189,7 +203,8 @@ function render(){
     app.innerHTML=`<div class="card"><p class="q">${esc(p.name)} ist dran.</p><button class="p" id="go">Los geht's</button></div>`;
     document.getElementById('go').onclick=()=>{S.phase='play';render()}; document.getElementById('go').focus(); return;
   }
-  const q=Q(), stand=p.erreicht?LEITER[p.erreicht-1]:0;
+  const q=Q(); GESEHEN.merke(q.id);
+  const stand=p.erreicht?LEITER[p.erreicht-1]:0;
   app.innerHTML=`<div class="game"><div class="card">
    <div class="meta"><span><b>${esc(p.name)}</b> · Frage ${p.stufe+1} um <b>${eur(LEITER[p.stufe])}</b></span><span>${esc(q.kategorie)} · ${esc(q.niveau)}</span></div>
    <p class="q">${esc(q.frage)}</p>

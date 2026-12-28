@@ -6,6 +6,7 @@ Quizspiel im Stil der Millionen-Quizshow mit 1.380 Fragen (300 zum Einstieg aus 
 - 3 × 50:50-Joker pro Spieler, jederzeit aufhören möglich, eine falsche Antwort und man ist mit 0 € raus
 - 1 × Telefonjoker pro Spieler: Tante Berta, Onkel Günther oder Nichte Lena hinterlassen einen Tipp auf der Mailbox (Trefferquoten je Kategorie in `LEUTE` in `index.html`)
 - 1 bis 6 Spieler nacheinander, keine Frage doppelt
+- Wiederholungssperre pro Gerät: Eine gezeigte Frage kommt erst wieder, wenn alle ihrer Stufe dran waren, bei Frage 13–15 alle ihres Fachs (gespeichert im Browser, `localStorage`-Eintrag `wwm-gesehen`)
 - Wer allein spielt, kann nach einer falschen Antwort oder nach dem Aufhören mit „Neuer Versuch?“ sofort eine neue Runde starten
 - Ewige Bestenliste: Top 3 aller Spieler am Spielende (gespeichert in Supabase, Tabelle siehe `supabase_setup.sql`)
 - Besucherzähler ohne Cookies: Aufrufe, Besucher pro Tag und gestartete Spiele (Supabase, siehe `supabase_besuche.sql`, Auswertung in der Ansicht `besuche_pro_tag`)
