@@ -12,3 +12,12 @@ Quizspiel im Stil der Millionen-Quizshow mit 1.380 Fragen (300 zum Einstieg aus 
 - Steuerung per Maus oder Tastatur (A–D, J = 50:50, T = Telefonjoker, S = Aufhören)
 
 Alles steckt in `index.html` und läuft ohne Server, auch offline.
+
+## Zweites Spiel: Vom Dummy zum unverbesserlichen Besserwisser
+
+Eigenständiges Spiel im Ordner `besserwisser/`, erreichbar unter https://jhaehle.github.io/wer-wird-mio/besserwisser/.
+
+- 300 Fragen zu Film & Serien, Sport, Prominenten, Zeitgeschehen und Geschichte, 60 % Deutschland, 40 % international
+- Fragen 1–8 Dummy (160), 9–12 Kenner (80), 13–15 Besserwisser (60)
+- Wiederholungssperre pro Gerät: 20 Spiele ohne doppelte Frage
+- Eigene Bestenliste und eigener Besucherzähler, dafür einmal `besserwisser/supabase_setup.sql` in Supabase ausführen. Bis dahin zeigt das Spiel eine Bestenliste nur für das jeweilige Gerät.
