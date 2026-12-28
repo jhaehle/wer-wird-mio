@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jörg’s Wer wird Millionär? Vom Dummy zum unverbesserlichen Besserwisser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16052a;--panel:rgba(44,14,78,.82);--line:#8a4fc0;--ink:#f4f6ff;--dim:#cdb4e6;--gold:#f6c744;--gold2:#c9901c;--acc:#f39c12;--ok:#22b35e;--bad:#d63a4a;--edge:#cba5ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 120% 70% at 50% -10%,#7a2aa8 0,#3a0f5c 38%,var(--bg) 75%);background-attachment:fixed;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+body::before,body::after{content:"";position:fixed;top:-10vh;width:46vw;height:120vh;pointer-events:none;z-index:0;opacity:.18;filter:blur(18px);background:linear-gradient(180deg,#ecd6ff 0,rgba(200,140,255,.35) 40%,transparent 85%)}
+body::before{left:8vw;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform:rotate(14deg)}
+body::after{right:8vw;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform:rotate(-14deg)}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:24px 16px 40px}
+h1{margin:0 0 14px;text-align:center;line-height:1.02;font-weight:900}
+h1 .t1{display:inline-block;padding:2px;background:var(--gold);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
+h1 .t1 span{display:block;padding:8px 30px;font-size:clamp(16px,2.2vw,22px);font-weight:700;line-height:1.2;background:linear-gradient(180deg,#4a1a7a 0,#240a47 100%);clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%)}
+h1 .t2{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .24em;margin-top:14px;font-size:clamp(34px,5.6vw,62px);text-align:center}
+h1 .hof{font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;font-weight:400;font-size:1.12em;color:#f3f5ea;transform:rotate(-2deg)}
+h1 .saal{padding-bottom:.06em;background:linear-gradient(180deg,#fff6cf 0,var(--gold) 45%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:760px){main:has(.game) h1 .t2{font-size:clamp(22px,6.6vw,42px);margin-top:8px}}
+.sub{color:var(--dim);margin:0 0 22px;text-align:center}
+.game,.home{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
+.home .left{display:grid;gap:20px}
+@media(max-width:760px){.game,.home{grid-template-columns:minmax(0,1fr)}.ladder{order:2}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.card h2{margin:0 0 10px;font-size:20px;color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--dim);font-size:14px;margin-bottom:12px}
+.meta b{color:var(--ink)}
+.q{font-size:clamp(19px,2.6vw,24px);font-weight:700;line-height:1.3;margin:0 0 20px;min-height:3em}
+.qbox{position:relative;margin:0 0 20px}
+.qbox .q{margin:0;min-height:0}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media(max-width:520px){.ans{grid-template-columns:minmax(0,1fr)}}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:999px;min-height:48px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hex,.a{clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}
+.a{background:var(--edge);border:0;padding:2px;text-align:left;border-radius:0;display:flex}
+.a .in{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 28px;background:linear-gradient(180deg,#4a1a7a 0,#240a47 100%);clip-path:polygon(17px 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,17px 100%,0 50%);font-weight:500}
+.a .in b{color:var(--gold);font-weight:900;flex:none}.a .in span{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.credit #besucher:not(:empty)::after{content:" · "}
+.credit{text-align:center;margin:18px 0 0;font-size:12px;letter-spacing:.04em;color:var(--dim);opacity:.6;font-style:italic}
+html{background:var(--bg)}
+.a:hover:not(:disabled){background:var(--gold)}
+.a.hide{visibility:hidden}
+.ans.long{grid-template-columns:minmax(0,1fr)}.ans.long .a .in{line-height:1.35}
+.a.pick{background:#ffd27a}.a.pick .in{background:linear-gradient(180deg,#ffb238,var(--acc));color:#1b1200}.a.pick .in b{color:#1b1200}
+.a.ok{background:#b7f5cf}.a.ok .in{background:linear-gradient(180deg,#36d07a,var(--ok));color:#03200f}.a.ok .in b{color:#03200f}
+.a.bad{background:#ffb3bb}.a.bad .in{background:linear-gradient(180deg,#ef5767,var(--bad))}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.t{background:rgba(0,0,0,.2);border:2px solid var(--edge);padding:8px 18px;font-weight:700}
+.t:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.t:disabled{opacity:.35;cursor:default}
+.p{background:linear-gradient(180deg,#ffe08a 0,var(--gold) 45%,var(--gold2) 100%);border:0;color:#1a1300;padding:10px 28px;font-weight:900;box-shadow:0 4px 18px rgba(246,199,68,.3)}
+.p:hover{filter:brightness(1.08)}
+.big{display:block;width:100%;min-height:64px;font-size:clamp(20px,3vw,26px);margin-top:6px}
+.msg{margin-top:16px;font-weight:700;min-height:1.5em}
+.ladder{padding:14px}
+.ladder h2{text-align:center;font-size:16px;margin:2px 0 6px}
+.ladder ol{list-style:none;margin:0;padding:4px;display:flex;flex-direction:column-reverse;gap:2px}
+.ladder li{display:flex;justify-content:space-between;padding:4px 14px;border-radius:999px;font-size:14px;color:var(--dim)}
+.ladder li.done{color:var(--ink)}
+.ladder li.cur{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#1a1300;font-weight:900}
+.ladder li.top{font-weight:900;color:var(--gold)}
+.ladder li.cur.top{color:#1a1300}
+.rules{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.rules li{display:flex;gap:12px;align-items:baseline}
+.rules li b{color:var(--gold);min-width:1.4em;font-size:18px}
+input{font:inherit;font-size:16px;background:#240a47;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin:4px 0 12px}
+input:focus{outline:none;border-color:var(--gold)}
+label{font-weight:700;font-size:14px;color:var(--dim)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 12px}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px}td{padding:9px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:900;color:var(--gold)}
+.medal{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-right:10px;font-weight:900;font-size:14px;color:#1a1300}
+.m1{background:linear-gradient(180deg,#ffe58a,#d4a017)}.m2{background:linear-gradient(180deg,#f2f4f8,#a9b1c2)}.m3{background:linear-gradient(180deg,#f1b98a,#b06a2c)}
+.tafel svg{display:block;width:100%;max-width:760px;margin:0 auto 16px;border-radius:12px}
+.tafel .q{text-align:center;min-height:0;margin-bottom:16px}.tafel .tools{justify-content:center;margin:0}
+.kreide{fill:none;stroke:#f3f5ea;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.kreide.rot{stroke:#ff7b74;stroke-width:12}
+.spruch{font:40px 'Patrick Hand','Segoe Print','Bradley Hand',cursive;fill:#f3f5ea;text-anchor:middle}
+.spruch.zeile{fill:#26324a}
+.offen{max-width:600px;margin:0 auto 18px;padding:14px 18px;text-align:center;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2)}
+.offen b{color:var(--gold)}.offen p{margin:6px 0 0}.offen .loesung{font-weight:900;font-size:19px;color:#5fe39b;animation:aufloesen .5s 3s both}
+@keyframes aufloesen{from{opacity:0;transform:scale(1.4)}}
+.small{font-size:13px;color:var(--dim);text-align:center}
+.tipp{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:rgba(0,0,0,.2)}.tipp b{color:var(--gold)}
+.anruf{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px;color:var(--ink);background:linear-gradient(180deg,#4a1a7a 0,#240a47 100%);border:2px solid var(--gold);border-radius:18px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.anruf::backdrop{background:rgba(14,3,24,.78)}
+.anruf h2{margin:0 0 16px;font-size:clamp(20px,3vw,26px);line-height:1.25;text-align:center}
+.anruf .tools{justify-content:center}
+.leute{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.leute button{padding:14px 12px;border:2px solid var(--line);border-radius:16px;background:rgba(0,0,0,.22);line-height:1.35}
+.leute button:hover{border-color:var(--gold)}
+.leute svg{display:block;width:100%;max-width:120px;margin:0 auto 10px}.leute b{display:block;color:var(--gold);font-weight:900}.leute small{display:block;margin-top:4px;font-size:14px;color:var(--dim)}
+@media(max-width:560px){.anruf{padding:18px}.leute{grid-template-columns:minmax(0,1fr);gap:8px}.leute button{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;text-align:left}.leute svg{grid-row:1/3;margin:0}.leute b{align-self:end}}
+.leitung{text-align:center}.leitung svg{width:132px}.leitung.klingelt svg{animation:klingeln .16s linear infinite}
+@media(max-width:560px){.leitung svg{width:92px}}
+@keyframes klingeln{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.leitung p{margin:10px 0 0;min-height:1.5em}.leitung p:empty{margin:0}.leitung.dran .tut{display:none}.leitung .tut{color:var(--gold);font-weight:900;letter-spacing:.06em}
+.band{margin:16px 0 0;padding:16px 20px;border-radius:16px;background:#fffaf0;color:#26324a;font-size:18px;line-height:1.5}.band .still{visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1><span class="t1"><span>Jörg’s Wer wird Millionär?</span></span> <span class="t2"><span class="hof">Vom Dummy</span> <span class="saal">zum unverbesserlichen Besserwisser</span></span></h1>
+<p class="sub" id="sub"></p>
+<div id="app"><div class="card">Fragen werden geladen …</div></div>
+<p class="small">300 Fragen · Tasten: A–D antworten, J für 50:50, T fürs Telefon, S zum Aufhören.</p>
+</main>
+<script>
+const FRAGEN_DATEN={"version":1,"fragen":[{"id":7001,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"In welcher Stadt ermitteln im „Tatort“ Thiel und Boerne?","antworten":["Dresden","Köln","Kiel","Münster"],"richtig":3},{"id":7002,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Welches „Tatort“-Duo ermittelte jahrzehntelang in München?","antworten":["Thiel und Boerne","Ballauf und Schenk","Lannert und Bootz","Batic und Leitmayr"],"richtig":3},{"id":7003,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"An welchem Wochentag läuft im Ersten traditionell der „Tatort“?","antworten":["Mittwoch","Freitag","Samstag","Sonntag"],"richtig":3},{"id":7004,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Um wie viel Uhr beginnt die Hauptausgabe der „Tagesschau“?","antworten":["21:45 Uhr","20:00 Uhr","20:15 Uhr","19:00 Uhr"],"richtig":1},{"id":7005,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wer moderiert seit 1999 „Wer wird Millionär?“ auf RTL?","antworten":["Günther Jauch","Thomas Gottschalk","Jörg Pilawa","Kai Pflaume"],"richtig":0},{"id":7006,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Welche Filme parodiert „Der Schuh des Manitu“?","antworten":["Star-Wars-Filme","James-Bond-Filme","Winnetou-Filme","Edgar-Wallace-Krimis"],"richtig":2},{"id":7007,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"In welcher Komödie spielt Elyas M’Barek den Aushilfslehrer Zeki Müller?","antworten":["Willkommen bei den Hartmanns","Fack ju Göhte","Türkisch für Anfänger","Männerherzen"],"richtig":1},{"id":7008,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wen spielte Pierre Brice in den Karl-May-Filmen?","antworten":["Winnetou","Old Shatterhand","Sam Hawkens","Old Surehand"],"richtig":0},{"id":7009,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wie heißt der Butler im Silvester-Klassiker „Dinner for One“?","antworten":["James","Jeeves","Alfred","John"],"richtig":0},{"id":7010,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Mit welchem Land drehte die DDR „Drei Haselnüsse für Aschenbrödel“?","antworten":["Polen","Sowjetunion","Ungarn","Tschechoslowakei"],"richtig":3},{"id":7011,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"In welchem Krieg spielt der Film „Das Boot“?","antworten":["Erster Weltkrieg","Zweiter Weltkrieg","Kalter Krieg","Deutsch-Französischer Krieg"],"richtig":1},{"id":7012,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Welche Daily Soap läuft seit 1992 bei RTL?","antworten":["Verbotene Liebe","Sturm der Liebe","Gute Zeiten, schlechte Zeiten","Rote Rosen"],"richtig":2},{"id":7013,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"In welcher Stadt spielte die Serie „Lindenstraße“?","antworten":["Berlin","Hamburg","Köln","München"],"richtig":3},{"id":7014,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wie hieß der Chefarzt der „Schwarzwaldklinik“?","antworten":["Doktor Specht","Doktor Sommer","Professor Boerne","Professor Brinkmann"],"richtig":3},{"id":7015,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wer wurde als Moderatorin von „Bauer sucht Frau“ bekannt?","antworten":["Birgit Schrowange","Inka Bause","Barbara Schöneberger","Sonja Zietlow"],"richtig":1},{"id":7016,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"In welchem Land liegt das klassische RTL-Dschungelcamp?","antworten":["Thailand","Brasilien","Indonesien","Australien"],"richtig":3},{"id":7017,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wer sucht im Fernsehen „Germany’s Next Topmodel“?","antworten":["Claudia Schiffer","Lena Gercke","Heidi Klum","Sylvie Meis"],"richtig":2},{"id":7018,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Was gab es laut Opa Hoppenstedt bei Loriot früher mehr?","antworten":["Schnee","Lametta","Kerzen","Gänsebraten"],"richtig":1},{"id":7019,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Welches Tier tritt neben Maus und Elefant in der „Sendung mit der Maus“ auf?","antworten":["Hase","Igel","Katze","Ente"],"richtig":3},{"id":7020,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wie heißt der „Checker“, der es mit seiner Kindersendung auch ins Kino schaffte?","antworten":["Willi","Armin","Peter","Tobi"],"richtig":3},{"id":7021,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Welche Komödie mit Hape Kerkeling lockte 2026 rund zwei Millionen Menschen ins Kino?","antworten":["Sauerkrautkoma","Extrawurst","Leberkäsjunkie","Winterkartoffelknödel"],"richtig":1},{"id":7022,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Welchen Beruf hat Franz Eberhofer in den bayerischen Kinokrimis?","antworten":["Pfarrer","Tierarzt","Metzger","Polizist"],"richtig":3},{"id":7023,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Bei wem wohnt der Kobold Pumuckl?","antworten":["Meister Eder","Meister Röhrich","Peter Lustig","Herr Taschenbier"],"richtig":0},{"id":7024,"kategorie":"Film & Serien","niveau":"Dummy","region":"D","frage":"Wer wurde mit der Trödelshow „Bares für Rares“ zum Publikumsliebling?","antworten":["Johann Lafer","Tim Mälzer","Horst Lichter","Steffen Henssler"],"richtig":2},{"id":7025,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Welche Rasse hat der Serienhund „Kommissar Rex“?","antworten":["Riesenschnauzer","Golden Retriever","Deutscher Schäferhund","Rottweiler"],"richtig":2},{"id":7026,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Wie heißt die Figur von Leonardo DiCaprio in „Titanic“?","antworten":["Jack","Tommy","Cal","Fabrizio"],"richtig":0},{"id":7027,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Wie heißt der junge Löwe in „Der König der Löwen“?","antworten":["Mufasa","Simba","Scar","Timon"],"richtig":1},{"id":7028,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Welche Dienstnummer hat James Bond?","antworten":["006","008","007","009"],"richtig":2},{"id":7029,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Auf welche Zauberschule geht Harry Potter?","antworten":["Narnia","Hogwarts","Durmstrang","Beauxbatons"],"richtig":1},{"id":7030,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Wer ist in „Star Wars“ der Vater von Luke Skywalker?","antworten":["Han Solo","Darth Vader","Yoda","Obi-Wan Kenobi"],"richtig":1},{"id":7031,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Was für ein Wesen ist Shrek?","antworten":["Zwerg","Kobold","Oger","Riese"],"richtig":2},{"id":7032,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"In welcher Stadt leben die Simpsons?","antworten":["Quahog","Springfield","Entenhausen","South Park"],"richtig":1},{"id":7033,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Was für ein Fisch ist Nemo in „Findet Nemo“?","antworten":["Doktorfisch","Kugelfisch","Clownfisch","Goldfisch"],"richtig":2},{"id":7034,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Welcher Marvel-Held kämpft mit einem Hammer?","antworten":["Iron Man","Thor","Hulk","Spider-Man"],"richtig":1},{"id":7035,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Welcher Kinohit machte im Sommer 2023 Pink zur Modefarbe?","antworten":["Arielle, die Meerjungfrau","Barbie","Oppenheimer","Elemental"],"richtig":1},{"id":7036,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Wie heißt die Eiskönigin im Disney-Film?","antworten":["Elsa","Merida","Anna","Belle"],"richtig":0},{"id":7037,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"In welchem Film sagt Arnold Schwarzenegger „I’ll be back“?","antworten":["Conan der Barbar","Predator","Total Recall","Terminator"],"richtig":3},{"id":7038,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Aus welchem Land kommt die „Olsenbande“?","antworten":["Niederlande","Schweden","Dänemark","Norwegen"],"richtig":2},{"id":7039,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Wie heißt der kleine Hund von Obelix?","antworten":["Rantanplan","Struppi","Pluto","Idefix"],"richtig":3},{"id":7040,"kategorie":"Film & Serien","niveau":"Dummy","region":"I","frage":"Wer wurde im November 2026 als neuer James Bond vorgestellt?","antworten":["Henry Cavill","Idris Elba","Tom Holland","Robert Pattinson"],"richtig":3},{"id":7041,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welcher Verein ist deutscher Rekordmeister im Fußball der Männer?","antworten":["Borussia Dortmund","1. FC Nürnberg","FC Bayern München","Hamburger SV"],"richtig":2},{"id":7042,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Wer schoss 2014 das Siegtor im WM-Finale gegen Argentinien?","antworten":["Thomas Müller","André Schürrle","Miroslav Klose","Mario Götze"],"richtig":3},{"id":7043,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welcher Fußballer hatte den Spitznamen „der Kaiser“?","antworten":["Gerd Müller","Günter Netzer","Uwe Seeler","Franz Beckenbauer"],"richtig":3},{"id":7044,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welches Turnier gewann Boris Becker 1985 mit nur 17 Jahren?","antworten":["Australian Open","US Open","Wimbledon","French Open"],"richtig":2},{"id":7045,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Mit welchem Tennisspieler ist Steffi Graf verheiratet?","antworten":["Stefan Edberg","Pete Sampras","Michael Stich","Andre Agassi"],"richtig":3},{"id":7046,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Mit welchem Team wurde Michael Schumacher fünfmal Formel-1-Weltmeister?","antworten":["McLaren","Mercedes","Ferrari","Williams"],"richtig":2},{"id":7047,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welche Vereinsfarben hat Borussia Dortmund?","antworten":["Blau-Weiß","Grün-Weiß","Rot-Weiß","Schwarz-Gelb"],"richtig":3},{"id":7048,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welches Tier ist das Maskottchen des 1. FC Köln?","antworten":["Adler","Zebra","Geißbock","Löwe"],"richtig":2},{"id":7049,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Wie heißt das Stadion des FC Bayern München?","antworten":["Veltins-Arena","Allianz Arena","Olympiastadion","Signal Iduna Park"],"richtig":1},{"id":7050,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"In welcher Stadt findet jedes Jahr das DFB-Pokalfinale der Männer statt?","antworten":["München","Berlin","Frankfurt","Köln"],"richtig":1},{"id":7051,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Wo findet das Neujahrsspringen der Vierschanzentournee statt?","antworten":["Oberstdorf","Bischofshofen","Garmisch-Partenkirchen","Innsbruck"],"richtig":2},{"id":7052,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welche zwei Disziplinen verbindet der Biathlon?","antworten":["Skispringen und Langlauf","Langlauf und Schießen","Abfahrt und Slalom","Schwimmen und Laufen"],"richtig":1},{"id":7053,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Wie viele Handballer stehen je Team auf dem Feld, der Torwart mitgezählt?","antworten":["6","7","11","8"],"richtig":1},{"id":7054,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Für welches NBA-Team spielte Dirk Nowitzki?","antworten":["Miami Heat","Los Angeles Lakers","Dallas Mavericks","Chicago Bulls"],"richtig":2},{"id":7055,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Wer wurde im Juli 2026 neuer Fußball-Bundestrainer?","antworten":["Jürgen Klopp","Thomas Tuchel","Ralf Rangnick","Hansi Flick"],"richtig":0},{"id":7056,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welches Grand-Slam-Turnier gewann Alexander Zverev im Juni 2026?","antworten":["French Open","Australian Open","Wimbledon","US Open"],"richtig":0},{"id":7057,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Gegen wen schied Deutschland bei der Fußball-WM 2026 im Elfmeterschießen aus?","antworten":["Spanien","Ecuador","Paraguay","Argentinien"],"richtig":2},{"id":7058,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"In welcher Sportart wurde Henry Maske bekannt?","antworten":["Judo","Fechten","Ringen","Boxen"],"richtig":3},{"id":7059,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"In welcher Sportart gewann Magdalena Neuner olympisches Gold?","antworten":["Biathlon","Rodeln","Ski alpin","Eisschnelllauf"],"richtig":0},{"id":7060,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"In welchem Jahr fanden die Olympischen Spiele in München statt?","antworten":["1968","1976","1972","1980"],"richtig":2},{"id":7061,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Welcher Verein ist im Volksparkstadion zu Hause?","antworten":["FC St. Pauli","Hannover 96","Hamburger SV","Werder Bremen"],"richtig":2},{"id":7062,"kategorie":"Sport","niveau":"Dummy","region":"D","frage":"Wie oft wurden die deutschen Fußballmänner bis 2026 Weltmeister?","antworten":["3-mal","5-mal","2-mal","4-mal"],"richtig":3},{"id":7063,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Welches Land wurde 2026 Fußball-Weltmeister der Männer?","antworten":["Argentinien","England","Frankreich","Spanien"],"richtig":3},{"id":7064,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Wie viele Ringe hat das olympische Symbol?","antworten":["6","4","5","7"],"richtig":2},{"id":7065,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Wie lang ist ein Marathon ungefähr?","antworten":["42 Kilometer","38 Kilometer","50 Kilometer","45 Kilometer"],"richtig":0},{"id":7066,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Aus welchem Land kommt der Sprinter Usain Bolt?","antworten":["Jamaika","Bahamas","Kenia","USA"],"richtig":0},{"id":7067,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"In welcher Sportart war Muhammad Ali Weltmeister?","antworten":["Boxen","Ringen","Baseball","Basketball"],"richtig":0},{"id":7068,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Welche Farbe hat das Trikot des Führenden bei der Tour de France?","antworten":["Grün","Gelb","Weiß","Rosa"],"richtig":1},{"id":7069,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Für welche Nationalmannschaft spielt Lionel Messi?","antworten":["Argentinien","Brasilien","Uruguay","Spanien"],"richtig":0},{"id":7070,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Mit welchem Team gewann Michael Jordan sechs NBA-Titel?","antworten":["Boston Celtics","Chicago Bulls","Los Angeles Lakers","New York Knicks"],"richtig":1},{"id":7071,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Auf welchem Belag wird in Wimbledon gespielt?","antworten":["Rasen","Hartplatz","Teppich","Sand"],"richtig":0},{"id":7072,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Wie viele Spieler stehen beim Fußball zu Beginn je Mannschaft auf dem Platz?","antworten":["10","9","12","11"],"richtig":3},{"id":7073,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"In welcher Sportart geht es um den Super Bowl?","antworten":["American Football","Eishockey","Baseball","Basketball"],"richtig":0},{"id":7074,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Aus welchem Land kommen die Rugby-Spieler der „All Blacks“?","antworten":["Australien","Wales","Neuseeland","Südafrika"],"richtig":2},{"id":7075,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"Wie heißt beim Golf ein Schlag unter Par?","antworten":["Birdie","Albatros","Bogey","Eagle"],"richtig":0},{"id":7076,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"In welcher Sportart wurde Tiger Woods zum Star?","antworten":["Golf","Boxen","Basketball","Tennis"],"richtig":0},{"id":7077,"kategorie":"Sport","niveau":"Dummy","region":"I","frage":"In welchem Land fanden die Olympischen Winterspiele 2026 statt?","antworten":["Schweiz","Frankreich","Österreich","Italien"],"richtig":3},{"id":7078,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Wer sang den Hit „Atemlos durch die Nacht“?","antworten":["Beatrice Egli","Vanessa Mai","Andrea Berg","Helene Fischer"],"richtig":3},{"id":7079,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Was ist das Markenzeichen von Udo Lindenberg?","antworten":["Fliege und Hosenträger","Weiße Handschuhe","Hut und Sonnenbrille","Rote Baskenmütze"],"richtig":2},{"id":7080,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Welche Samstagabendshow machte Thomas Gottschalk zur Legende?","antworten":["Der große Preis","Wetten, dass..?","Verstehen Sie Spaß?","Am laufenden Band"],"richtig":1},{"id":7081,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Wie viele Luftballons besingt Nena?","antworten":["99","88","100","1000"],"richtig":0},{"id":7082,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Welcher Stadt widmete Herbert Grönemeyer ein Lied?","antworten":["Bochum","Gelsenkirchen","Dortmund","Essen"],"richtig":0},{"id":7083,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Mit welchem Duo wurde Dieter Bohlen berühmt?","antworten":["Modern Talking","Rosenstolz","Cora","Milli Vanilli"],"richtig":0},{"id":7084,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Welchen Musiker heiratete Heidi Klum im Jahr 2019?","antworten":["Tom Kaulitz","Bill Kaulitz","Peter Maffay","Sasha"],"richtig":0},{"id":7085,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"In welcher Band spielen die Zwillinge Bill und Tom Kaulitz?","antworten":["Silbermond","Tokio Hotel","Killerpilze","Juli"],"richtig":1},{"id":7086,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Mit welchem Song gewann Lena 2010 den Eurovision Song Contest?","antworten":["Satellite","Standing Still","Taken by a Stranger","Stardust"],"richtig":0},{"id":7087,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Aus welcher Stadt kommen die Toten Hosen?","antworten":["Hannover","Düsseldorf","Berlin","Köln"],"richtig":1},{"id":7088,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Aus welcher Region stammt der Komiker Otto Waalkes?","antworten":["Allgäu","Oberpfalz","Sauerland","Ostfriesland"],"richtig":3},{"id":7089,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Wie heißt der Sänger von Rammstein?","antworten":["Till Lindemann","Farin Urlaub","Campino","Klaus Meine"],"richtig":0},{"id":7090,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Welches Getränk machte Udo Jürgens 1974 zum Hit?","antworten":["Griechischer Wein","Bayerisches Bier","Spanischer Sekt","Schwarzer Tee"],"richtig":0},{"id":7091,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Was für ein Tier war Karl Lagerfelds Choupette?","antworten":["Pferd","Papagei","Hund","Katze"],"richtig":3},{"id":7092,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Welche Figur erfand Peter Maffay mit für seine Rockmärchen?","antworten":["Grisu","Pumuckl","Tabaluga","Urmel"],"richtig":2},{"id":7093,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Welche Band schrieb die Wendehymne „Wind of Change“?","antworten":["Puhdys","Karat","Scorpions","Pur"],"richtig":2},{"id":7094,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Womit wurde Claudia Schiffer weltberühmt?","antworten":["Als Schwimmerin","Als Model","Als Fernsehköchin","Als Sängerin"],"richtig":1},{"id":7095,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Was trug Sänger Wolfgang Petry jahrelang in Massen am Arm?","antworten":["Armbanduhren","Goldketten","Freundschaftsbänder","Schweißbänder"],"richtig":2},{"id":7096,"kategorie":"Prominente","niveau":"Dummy","region":"D","frage":"Unter welchem Namen wurde Vicco von Bülow bekannt?","antworten":["Loriot","Janosch","Otto","Heino"],"richtig":0},{"id":7097,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Wer gilt als „King of Rock ’n’ Roll“?","antworten":["Chuck Berry","Buddy Holly","Johnny Cash","Elvis Presley"],"richtig":3},{"id":7098,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Welcher Sänger wurde „King of Pop“ genannt?","antworten":["Prince","Elton John","George Michael","Michael Jackson"],"richtig":3},{"id":7099,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Wer folgte 2022 auf Queen Elizabeth II.?","antworten":["Charles III.","Edward IX.","William V.","George VII."],"richtig":0},{"id":7100,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Wie heißt die Frau von Prinz Harry?","antworten":["Kate","Meghan","Camilla","Eugenie"],"richtig":1},{"id":7101,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Aus welchem Land kommt die Popgruppe ABBA?","antworten":["Finnland","Norwegen","Schweden","Dänemark"],"richtig":2},{"id":7102,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Wen heiratete Taylor Swift im Juli 2026?","antworten":["Travis Kelce","Harry Styles","Patrick Mahomes","Joe Alwyn"],"richtig":0},{"id":7103,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Wer gründete den Onlinehändler Amazon?","antworten":["Jeff Bezos","Bill Gates","Steve Jobs","Mark Zuckerberg"],"richtig":0},{"id":7104,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Welche Firma gründete Bill Gates mit?","antworten":["Apple","Microsoft","Google","IBM"],"richtig":1},{"id":7105,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Aus welcher Stadt stammen die Beatles?","antworten":["London","Liverpool","Manchester","Birmingham"],"richtig":1},{"id":7106,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Aus welchem Land kommt die Sängerin Shakira?","antworten":["Kolumbien","Mexiko","Argentinien","Spanien"],"richtig":0},{"id":7107,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Welche Sängerin landete in den 1980ern den Hit „Material Girl“?","antworten":["Whitney Houston","Cher","Cyndi Lauper","Madonna"],"richtig":3},{"id":7108,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Aus welchem Land kommt DJ Ötzi?","antworten":["Österreich","Italien","Schweiz","Deutschland"],"richtig":0},{"id":7109,"kategorie":"Prominente","niveau":"Dummy","region":"I","frage":"Mit welchem Rapper ist Beyoncé verheiratet?","antworten":["Kanye West","Snoop Dogg","Eminem","Jay-Z"],"richtig":3},{"id":7110,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Wer wurde im Mai 2025 Bundeskanzler?","antworten":["Lars Klingbeil","Friedrich Merz","Markus Söder","Olaf Scholz"],"richtig":1},{"id":7111,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Wer regierte Deutschland 16 Jahre lang als erste Bundeskanzlerin?","antworten":["Rita Süssmuth","Angela Merkel","Ursula von der Leyen","Annalena Baerbock"],"richtig":1},{"id":7112,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Wer wurde 2017 Bundespräsident?","antworten":["Joachim Gauck","Frank-Walter Steinmeier","Christian Wulff","Horst Köhler"],"richtig":1},{"id":7113,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"In welchem Gebäude tagt der Bundestag?","antworten":["Reichstagsgebäude","Rotes Rathaus","Schloss Charlottenburg","Schloss Bellevue"],"richtig":0},{"id":7114,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Wie viel kostete das Deutschlandticket beim Start 2023 im Monat?","antworten":["59 Euro","49 Euro","69 Euro","29 Euro"],"richtig":1},{"id":7115,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Was kostete im Sommer 2022 ein Monat Nahverkehr in ganz Deutschland?","antworten":["1 Euro","29 Euro","9 Euro","19 Euro"],"richtig":2},{"id":7116,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Was ist das Jugendwort des Jahres 2026?","antworten":["Ragebait","Cringe","Smash","Talahon"],"richtig":0},{"id":7117,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Wie nannte man den Buckelwal, der 2026 an der Ostsee strandete?","antworten":["Willy","Moby","Flipper","Timmy"],"richtig":3},{"id":7118,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Was wird beim Projekt „Stuttgart 21“ vor allem neu gebaut?","antworten":["Der Flughafen","Der Fernsehturm","Der Hauptbahnhof","Das Fußballstadion"],"richtig":2},{"id":7119,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Welcher Flughafen eröffnete 2020 mit neun Jahren Verspätung?","antworten":["Berlin Brandenburg","Leipzig/Halle","Hamburg","Kassel-Calden"],"richtig":0},{"id":7120,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Wer wurde im Mai 2026 Ministerpräsident von Baden-Württemberg?","antworten":["Manuel Hagel","Boris Palmer","Cem Özdemir","Winfried Kretschmann"],"richtig":2},{"id":7121,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Welche Parteien bildeten ab 2021 die Ampelkoalition?","antworten":["CDU, CSU und SPD","SPD, Linke und Grüne","SPD, Grüne und FDP","CDU, Grüne und FDP"],"richtig":2},{"id":7122,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Mit welcher Stadt will sich Deutschland um Olympische Spiele ab 2036 bewerben?","antworten":["Berlin","Hamburg","München","Köln"],"richtig":2},{"id":7123,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Was dürfen Erwachsene in Deutschland seit April 2024 in Grenzen besitzen?","antworten":["Absinth","Cannabis","Elektroschocker","Silvesterraketen"],"richtig":1},{"id":7124,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Welche Kirche verlangt seit Juli 2026 Eintritt?","antworten":["Ulmer Münster","Kölner Dom","Hamburger Michel","Dresdner Frauenkirche"],"richtig":1},{"id":7125,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Was löste im Juli 2026 das Bürgergeld ab?","antworten":["Arbeitslosenhilfe","Neue Grundsicherung","Kindergrundsicherung","Bedingungsloses Grundeinkommen"],"richtig":1},{"id":7126,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Welches Volksfest meldete 2026 einen Rekord von 7,4 Millionen Gästen?","antworten":["Bremer Freimarkt","Cannstatter Wasen","Oktoberfest","Hamburger Dom"],"richtig":2},{"id":7127,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"D","frage":"Welcher Maskentyp war in der Corona-Zeit oft Pflicht?","antworten":["ABS1","DIN5","FFP2","USB3"],"richtig":2},{"id":7128,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Wer ist seit Januar 2025 wieder US-Präsident?","antworten":["J. D. Vance","Joe Biden","Barack Obama","Donald Trump"],"richtig":3},{"id":7129,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Wie heißt der 2025 gewählte Papst?","antworten":["Franziskus II.","Johannes Paul III.","Benedikt XVII.","Leo XIV."],"richtig":3},{"id":7130,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"In welcher Stadt fand der Eurovision Song Contest 2026 statt?","antworten":["Malmö","Berlin","Basel","Wien"],"richtig":3},{"id":7131,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Welche Firma entwickelte ChatGPT?","antworten":["Meta","Google","Amazon","OpenAI"],"richtig":3},{"id":7132,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Wie hieß die Plattform X früher?","antworten":["Twitter","Tumblr","Snapchat","Facebook"],"richtig":0},{"id":7133,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Welches Land trat 2020 aus der EU aus?","antworten":["Großbritannien","Dänemark","Norwegen","Schweiz"],"richtig":0},{"id":7134,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Wie heißt der Präsident der Ukraine, der 2019 gewählt wurde?","antworten":["Petro Poroschenko","Wiktor Janukowytsch","Vitali Klitschko","Wolodymyr Selenskyj"],"richtig":3},{"id":7135,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Welches lang erwartete Videospiel erschien am 19. November 2026?","antworten":["Minecraft 2","Tetris 99","Grand Theft Auto VI","Half-Life 3"],"richtig":2},{"id":7136,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Aus welchem Museum wurden 2025 französische Kronjuwelen gestohlen?","antworten":["Prado","Musée d’Orsay","Centre Pompidou","Louvre"],"richtig":3},{"id":7137,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Was umrundeten Menschen 2026 bei der Mission „Artemis 2“?","antworten":["Den Mars","Die Sonne","Den Mond","Die Venus"],"richtig":2},{"id":7138,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"Welches Land feierte am 4. Juli 2026 seinen 250. Geburtstag?","antworten":["Kanada","Frankreich","Australien","USA"],"richtig":3},{"id":7139,"kategorie":"Zeitgeschehen","niveau":"Dummy","region":"I","frage":"In welchem Land wurde 2026 der Langzeitregierungschef Viktor Orbán abgewählt?","antworten":["Ungarn","Rumänien","Slowakei","Polen"],"richtig":0},{"id":7140,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"In welchem Jahr fiel die Berliner Mauer?","antworten":["1987","1990","1989","1991"],"richtig":2},{"id":7141,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Wann ist der Tag der Deutschen Einheit?","antworten":["23. Mai","3. Oktober","9. November","17. Juni"],"richtig":1},{"id":7142,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Welche Stadt war vor Berlin Regierungssitz der Bundesrepublik?","antworten":["Köln","Bonn","Weimar","Frankfurt"],"richtig":1},{"id":7143,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Welches Auto war in der DDR am weitesten verbreitet?","antworten":["Trabant","Wartburg","Lada","Käfer"],"richtig":0},{"id":7144,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"In welchem Jahr kam das Euro-Bargeld nach Deutschland?","antworten":["1999","2000","2004","2002"],"richtig":3},{"id":7145,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Wer war der erste Bundeskanzler der Bundesrepublik?","antworten":["Konrad Adenauer","Willy Brandt","Ludwig Erhard","Theodor Heuss"],"richtig":0},{"id":7146,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Welche Stadt versorgten 1948 und 1949 die „Rosinenbomber“?","antworten":["Hamburg","West-Berlin","Leipzig","Dresden"],"richtig":1},{"id":7147,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Was war 1954 das „Wunder von Bern“?","antworten":["Ein Lottogewinn","Ein Friedensvertrag","Ein Sieg im WM-Finale","Eine Rettung aus Bergnot"],"richtig":2},{"id":7148,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Welcher US-Präsident sagte „Ich bin ein Berliner“?","antworten":["John F. Kennedy","Richard Nixon","Ronald Reagan","Harry S. Truman"],"richtig":0},{"id":7149,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Wie nannte man das Ministerium für Staatssicherheit der DDR kurz?","antworten":["KGB","Stasi","Vopo","Gestapo"],"richtig":1},{"id":7150,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Wer übersetzte auf der Wartburg das Neue Testament ins Deutsche?","antworten":["Johannes Gutenberg","Philipp Melanchthon","Thomas Müntzer","Martin Luther"],"richtig":3},{"id":7151,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Womit revolutionierte Johannes Gutenberg um 1450 Europa?","antworten":["Mit dem Schießpulver","Mit dem Fernrohr","Mit dem Buchdruck","Mit der Dampfmaschine"],"richtig":2},{"id":7152,"kategorie":"Geschichte","niveau":"Dummy","region":"D","frage":"Welcher Kanzler ging 1970 in Warschau auf die Knie?","antworten":["Helmut Schmidt","Willy Brandt","Kurt Georg Kiesinger","Helmut Kohl"],"richtig":1},{"id":7153,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"Wer betrat 1969 als erster Mensch den Mond?","antworten":["Neil Armstrong","Juri Gagarin","Buzz Aldrin","John Glenn"],"richtig":0},{"id":7154,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"Was brachte 1912 die Titanic zum Sinken?","antworten":["Ein Torpedo","Ein Orkan","Ein Eisberg","Ein Kesselbrand"],"richtig":2},{"id":7155,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"Welcher Vulkan zerstörte Pompeji?","antworten":["Krakatau","Ätna","Vesuv","Stromboli"],"richtig":2},{"id":7156,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"Welcher Feldherr verlor 1815 die Schlacht bei Waterloo?","antworten":["Nelson","Blücher","Wellington","Napoleon"],"richtig":3},{"id":7157,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"In welchem Jahr erreichte Kolumbus Amerika?","antworten":["1517","1453","1492","1620"],"richtig":2},{"id":7158,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"Über welches Land herrschte Kleopatra?","antworten":["Persien","Karthago","Griechenland","Ägypten"],"richtig":3},{"id":7159,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"Wozu dienten die Pyramiden von Gizeh?","antworten":["Als Kornspeicher","Als Festungen","Als Königsgräber","Als Sternwarten"],"richtig":2},{"id":7160,"kategorie":"Geschichte","niveau":"Dummy","region":"I","frage":"In welcher Stadt starb 1997 Prinzessin Diana?","antworten":["London","Monaco","Rom","Paris"],"richtig":3},{"id":7301,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"In welchem fiktiven Ort ermittelt Franz Eberhofer?","antworten":["Hengasch","Niederkaltenkirchen","Dahlienwalde","Bad Tölz"],"richtig":1},{"id":7302,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Wer spielt in „Good Bye, Lenin!“ den Sohn Alex?","antworten":["Moritz Bleibtreu","Matthias Schweighöfer","August Diehl","Daniel Brühl"],"richtig":3},{"id":7303,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Wer spielte den Stasi-Hauptmann in „Das Leben der Anderen“?","antworten":["Thomas Thieme","Ulrich Mühe","Sebastian Koch","Ulrich Tukur"],"richtig":1},{"id":7304,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Wie heißt die Kleinstadt in der Netflix-Serie „Dark“?","antworten":["Hengasch","Winden","Schwanitz","Hawkins"],"richtig":1},{"id":7305,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Wie heißt der Kommissar in „Babylon Berlin“?","antworten":["Franz Biberkopf","Bernie Gunther","Stephan Derrick","Gereon Rath"],"richtig":3},{"id":7306,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Wie viele Oscars gewann die deutsche Neuverfilmung von „Im Westen nichts Neues“ 2023?","antworten":["9","7","2","4"],"richtig":3},{"id":7307,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Wie heißt der Assistent von Oberinspektor Derrick?","antworten":["Robert Heines","Erwin Köster","Walter Grabert","Harry Klein"],"richtig":3},{"id":7308,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"In welcher Stadt ermittelte „Tatort“-Kommissar Schimanski?","antworten":["Dortmund","Bochum","Duisburg","Essen"],"richtig":2},{"id":7309,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Wie viel Geld muss Lola in „Lola rennt“ auftreiben?","antworten":["10.000 Mark","1 Million Mark","100.000 Mark","50.000 Mark"],"richtig":2},{"id":7310,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"In welcher Branche arbeitet Büroleiter Bernd Stromberg?","antworten":["Autohandel","Reisebüro","Versicherung","Bank"],"richtig":2},{"id":7311,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Welchen Spitznamen hat der Deutsche Filmpreis?","antworten":["Jupiter","Lola","Romy","Bambi"],"richtig":1},{"id":7312,"kategorie":"Film & Serien","niveau":"Kenner","region":"D","frage":"Welcher Film räumte 2026 zehn Deutsche Filmpreise ab?","antworten":["Extrawurst","Der perfekte Urlaub","Woodwalkers 2","In die Sonne schauen"],"richtig":3},{"id":7313,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"Welches Fach unterrichtet Walter White in „Breaking Bad“?","antworten":["Physik","Mathematik","Biologie","Chemie"],"richtig":3},{"id":7314,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"Welcher Film gewann 2026 den Oscar als bester Film?","antworten":["Blood & Sinners","Sentimental Value","Hamnet","One Battle After Another"],"richtig":3},{"id":7315,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"In welcher Serie trifft man sich im Café „Central Perk“?","antworten":["Sex and the City","Seinfeld","How I Met Your Mother","Friends"],"richtig":3},{"id":7316,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"Wer führte bei „Pulp Fiction“ Regie?","antworten":["Joel Coen","Quentin Tarantino","Martin Scorsese","David Fincher"],"richtig":1},{"id":7317,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"Auf welchem Kontinent steht der Eiserne Thron in „Game of Thrones“?","antworten":["Essos","Tamriel","Mittelerde","Westeros"],"richtig":3},{"id":7318,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"Wer komponierte die Musik zu „Star Wars“ und „Der weiße Hai“?","antworten":["John Williams","Hans Zimmer","John Barry","Ennio Morricone"],"richtig":0},{"id":7319,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"Wie heißt die Mafiafamilie in „Der Pate“?","antworten":["Soprano","Gambino","Corleone","Montana"],"richtig":2},{"id":7320,"kategorie":"Film & Serien","niveau":"Kenner","region":"I","frage":"Wer spielte in „Casablanca“ den Barbesitzer Rick?","antworten":["Cary Grant","James Stewart","Clark Gable","Humphrey Bogart"],"richtig":3},{"id":7321,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"In welchem Jahr startete die Fußball-Bundesliga?","antworten":["1963","1960","1954","1970"],"richtig":0},{"id":7322,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Wer hält mit 365 Treffern den Torrekord der Bundesliga?","antworten":["Robert Lewandowski","Gerd Müller","Klaus Fischer","Jupp Heynckes"],"richtig":1},{"id":7323,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Wer ist mit 150 Einsätzen deutscher Rekord-Nationalspieler im Fußball der Männer?","antworten":["Lothar Matthäus","Thomas Müller","Lukas Podolski","Miroslav Klose"],"richtig":0},{"id":7324,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Welcher Handballklub trägt den Spitznamen „Zebras“?","antworten":["SG Flensburg-Handewitt","Füchse Berlin","SC Magdeburg","THW Kiel"],"richtig":3},{"id":7325,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Wo wurde Marie-Louise Eta 2026 die erste Cheftrainerin der Männer-Bundesliga?","antworten":["FSV Mainz 05","1. FC Union Berlin","SC Freiburg","FC St. Pauli"],"richtig":1},{"id":7326,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Wer gewann 2026 olympisches Gold im Skispringen von der Normalschanze?","antworten":["Karl Geiger","Philipp Raimund","Andreas Wellinger","Pius Paschke"],"richtig":1},{"id":7327,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Wer verwandelte im WM-Finale 1990 den entscheidenden Elfmeter?","antworten":["Jürgen Klinsmann","Lothar Matthäus","Rudi Völler","Andreas Brehme"],"richtig":3},{"id":7328,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Wer gewann 1997 als bisher einziger Deutscher die Tour de France?","antworten":["Erik Zabel","Rudi Altig","Andreas Klöden","Jan Ullrich"],"richtig":3},{"id":7329,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Welche Nationalmannschaft wurde 2026 Deutschlands Mannschaft des Jahres?","antworten":["Volleyball-Frauen","Hockey-Männer","Handball-Männer","Basketball-Frauen"],"richtig":1},{"id":7330,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Welcher Bundesligist wird „die Fohlen“ genannt?","antworten":["Borussia Mönchengladbach","Bayer 04 Leverkusen","VfL Wolfsburg","Eintracht Frankfurt"],"richtig":0},{"id":7331,"kategorie":"Sport","niveau":"Kenner","region":"D","frage":"Mit welchem Team wurde Sebastian Vettel viermal Formel-1-Weltmeister?","antworten":["Toro Rosso","Red Bull","Ferrari","Aston Martin"],"richtig":1},{"id":7332,"kategorie":"Sport","niveau":"Kenner","region":"I","frage":"Wer erzielte das einzige Tor im WM-Finale 2026?","antworten":["Mikel Merino","Ferran Torres","Dani Olmo","Lamine Yamal"],"richtig":1},{"id":7333,"kategorie":"Sport","niveau":"Kenner","region":"I","frage":"Wer wurde 2026 jüngster Formel-1-Weltmeister der Geschichte?","antworten":["Oliver Bearman","Oscar Piastri","Kimi Antonelli","Lando Norris"],"richtig":2},{"id":7334,"kategorie":"Sport","niveau":"Kenner","region":"I","frage":"Bei welchen Olympischen Spielen trat das erste „Dream Team“ der NBA-Stars an?","antworten":["Seoul 1988","Atlanta 1996","Los Angeles 1984","Barcelona 1992"],"richtig":3},{"id":7335,"kategorie":"Sport","niveau":"Kenner","region":"I","frage":"Gegen wen erzielte Maradona 1986 sein Tor mit der „Hand Gottes“?","antworten":["Deutschland","Belgien","England","Italien"],"richtig":2},{"id":7336,"kategorie":"Sport","niveau":"Kenner","region":"I","frage":"Aus welchem Land kommt der fünffache Tour-Sieger Tadej Pogačar?","antworten":["Slowenien","Slowakei","Kroatien","Tschechien"],"richtig":0},{"id":7337,"kategorie":"Sport","niveau":"Kenner","region":"I","frage":"Wie viele Punkte bringt beim Darts die höchste Aufnahme mit drei Pfeilen?","antworten":["180","150","501","170"],"richtig":0},{"id":7338,"kategorie":"Sport","niveau":"Kenner","region":"I","frage":"Welches Grand-Slam-Turnier gewann Rafael Nadal 14-mal?","antworten":["Wimbledon","French Open","US Open","Australian Open"],"richtig":1},{"id":7339,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Aus welcher Stadt stammt die Elektropop-Band Kraftwerk?","antworten":["Hamburg","Düsseldorf","Berlin","München"],"richtig":1},{"id":7340,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Wer sang 1974 „Du hast den Farbfilm vergessen“?","antworten":["Nena","Ute Freudenberg","Nina Hagen","Veronika Fischer"],"richtig":2},{"id":7341,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Welcher Film machte Marlene Dietrich 1930 zum Weltstar?","antworten":["Der blaue Engel","Metropolis","Der Kongreß tanzt","Die Drei von der Tankstelle"],"richtig":0},{"id":7342,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Welcher Produzent wird „Pop-Titan“ genannt?","antworten":["Jack White","Dieter Bohlen","Ralph Siegel","Frank Farian"],"richtig":1},{"id":7343,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Welche deutsche Schauspielerin spielte in „Troja“ die schöne Helena?","antworten":["Nina Hoss","Diane Kruger","Nastassja Kinski","Franka Potente"],"richtig":1},{"id":7344,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Wer gewann 2026 das RTL-Dschungelcamp?","antworten":["Lucy Diakovska","Gil Ofarim","Menowin Fröhlich","Filip Pavlović"],"richtig":1},{"id":7345,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Aus welcher Stadt kommen die Fantastischen Vier?","antworten":["Mannheim","Heidelberg","Frankfurt","Stuttgart"],"richtig":3},{"id":7346,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Welcher Koch tritt in „Kitchen Impossible“ zum Duell an?","antworten":["Tim Mälzer","Johann Lafer","Alfons Schuhbeck","Nelson Müller"],"richtig":0},{"id":7347,"kategorie":"Prominente","niveau":"Kenner","region":"D","frage":"Wer sang 2026 für Deutschland beim Eurovision Song Contest?","antworten":["Sarah Engels","Michelle","Vanessa Mai","Beatrice Egli"],"richtig":0},{"id":7348,"kategorie":"Prominente","niveau":"Kenner","region":"I","frage":"Wie hieß das berühmte Alter Ego von David Bowie?","antworten":["Major Domo","Sasha Fierce","Slim Shady","Ziggy Stardust"],"richtig":3},{"id":7349,"kategorie":"Prominente","niveau":"Kenner","region":"I","frage":"Wo wurde Freddie Mercury geboren?","antworten":["In London","Auf Malta","Auf Sansibar","In Bombay"],"richtig":2},{"id":7350,"kategorie":"Prominente","niveau":"Kenner","region":"I","frage":"Wer sang „Rock Me Amadeus“?","antworten":["Hubert Kah","Falco","Rainhard Fendrich","Peter Schilling"],"richtig":1},{"id":7351,"kategorie":"Prominente","niveau":"Kenner","region":"I","frage":"Auf welcher Insel wurde Cristiano Ronaldo geboren?","antworten":["Madeira","São Miguel","Mallorca","Teneriffa"],"richtig":0},{"id":7352,"kategorie":"Prominente","niveau":"Kenner","region":"I","frage":"Welchen Beruf hat Amal Clooney?","antworten":["Ärztin","Architektin","Anwältin","Schauspielerin"],"richtig":2},{"id":7353,"kategorie":"Prominente","niveau":"Kenner","region":"I","frage":"Welche Hunderasse liebte Queen Elizabeth II. besonders?","antworten":["Mops","Beagle","Corgi","Windhund"],"richtig":2},{"id":7354,"kategorie":"Prominente","niveau":"Kenner","region":"I","frage":"Wer wurde 2026 König von Norwegen?","antworten":["Sverre III.","Olav VI.","Haakon VIII.","Magnus VIII."],"richtig":2},{"id":7355,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Wer wurde im Mai 2026 Parteichef der FDP?","antworten":["Wolfgang Kubicki","Christian Dürr","Christian Lindner","Marie-Agnes Strack-Zimmermann"],"richtig":0},{"id":7356,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Was ist das Wort des Jahres 2026?","antworten":["Anpassungskrise","Tankrabatt","Brandmauer","Drohnenregiment"],"richtig":0},{"id":7357,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Wie hoch war der gesetzliche Mindestlohn im Jahr 2026?","antworten":["12,82 Euro","15,00 Euro","13,90 Euro","14,60 Euro"],"richtig":2},{"id":7358,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"In welchem Bundesland wurde im Juni 2026 der deutsche Hitzerekord gebrochen?","antworten":["Sachsen-Anhalt","Hessen","Baden-Württemberg","Bayern"],"richtig":0},{"id":7359,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Wer gewann 2026 die Stichwahl um das Münchner Rathaus?","antworten":["Dominik Krause","Katrin Habenschaden","Clemens Baumgärtner","Dieter Reiter"],"richtig":0},{"id":7360,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Wen nominierte die Union 2026 für das Amt der Bundespräsidentin?","antworten":["Ilse Aigner","Annegret Kramp-Karrenbauer","Julia Klöckner","Karin Prien"],"richtig":0},{"id":7361,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Wer wurde 2026 Ministerpräsident von Rheinland-Pfalz?","antworten":["Daniel Köbler","Alexander Schweitzer","Volker Wissing","Gordon Schnieder"],"richtig":3},{"id":7362,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Welcher Jahrgang bekam 2026 als erster die Fragebögen zum neuen Wehrdienst?","antworten":["2010","2004","2008","2006"],"richtig":2},{"id":7363,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Auf wann wurde die Eröffnung von „Stuttgart 21“ im Jahr 2026 verschoben?","antworten":["Dezember 2035","Dezember 2028","Dezember 2031","Dezember 2029"],"richtig":2},{"id":7364,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"D","frage":"Welche Partei wurde 2026 bei der Wahl in Berlin stärkste Kraft?","antworten":["SPD","CDU","Die Linke","Grüne"],"richtig":2},{"id":7365,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"I","frage":"Welches Land gewann den Eurovision Song Contest 2026?","antworten":["Israel","Bulgarien","Finnland","Rumänien"],"richtig":1},{"id":7366,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"I","frage":"Welche Firma von Elon Musk ging im Juni 2026 an die Börse?","antworten":["SpaceX","Neuralink","The Boring Company","Tesla"],"richtig":0},{"id":7367,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"I","frage":"Wer folgte 2026 bei Apple auf Tim Cook?","antworten":["Satya Nadella","Craig Federighi","John Ternus","Jony Ive"],"richtig":2},{"id":7368,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"I","frage":"Wer wurde im Juli 2026 britischer Premierminister?","antworten":["Wes Streeting","Rishi Sunak","Nigel Farage","Andy Burnham"],"richtig":3},{"id":7369,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"I","frage":"Welches Land trat 2024 der NATO bei?","antworten":["Ukraine","Irland","Österreich","Schweden"],"richtig":3},{"id":7370,"kategorie":"Zeitgeschehen","niveau":"Kenner","region":"I","frage":"In welchem Land war am 12. August 2026 eine totale Sonnenfinsternis zu sehen?","antworten":["Spanien","Italien","Griechenland","Türkei"],"richtig":0},{"id":7371,"kategorie":"Geschichte","niveau":"Kenner","region":"D","frage":"Wer verkündete am 9. November 1989 versehentlich die sofortige Öffnung der Grenze?","antworten":["Günter Schabowski","Erich Honecker","Hans Modrow","Egon Krenz"],"richtig":0},{"id":7372,"kategorie":"Geschichte","niveau":"Kenner","region":"D","frage":"Wer war der letzte deutsche Kaiser?","antworten":["Franz Joseph I.","Wilhelm I.","Wilhelm II.","Friedrich III."],"richtig":2},{"id":7373,"kategorie":"Geschichte","niveau":"Kenner","region":"D","frage":"Wer war der erste Reichspräsident der Weimarer Republik?","antworten":["Friedrich Ebert","Paul von Hindenburg","Gustav Stresemann","Philipp Scheidemann"],"richtig":0},{"id":7374,"kategorie":"Geschichte","niveau":"Kenner","region":"D","frage":"Wer führte die Germanen in der Varusschlacht an?","antworten":["Theoderich","Arminius","Marbod","Alarich"],"richtig":1},{"id":7375,"kategorie":"Geschichte","niveau":"Kenner","region":"D","frage":"In welcher Stadt wurde 1977 die entführte „Landshut“ befreit?","antworten":["Aden","Mogadischu","Entebbe","Dubai"],"richtig":1},{"id":7376,"kategorie":"Geschichte","niveau":"Kenner","region":"D","frage":"Welcher Minister stürzte 1962 über die „Spiegel“-Affäre?","antworten":["Hans Globke","Franz Josef Strauß","Ludwig Erhard","Gerhard Schröder"],"richtig":1},{"id":7377,"kategorie":"Geschichte","niveau":"Kenner","region":"I","frage":"In welcher Stadt wurde John F. Kennedy erschossen?","antworten":["Washington","Houston","Dallas","Memphis"],"richtig":2},{"id":7378,"kategorie":"Geschichte","niveau":"Kenner","region":"I","frage":"In welchem Jahr fand das Woodstock-Festival statt?","antworten":["1965","1967","1969","1972"],"richtig":2},{"id":7379,"kategorie":"Geschichte","niveau":"Kenner","region":"I","frage":"In welchem Jahr geschah das Reaktorunglück von Tschernobyl?","antworten":["1986","1984","1989","1979"],"richtig":0},{"id":7380,"kategorie":"Geschichte","niveau":"Kenner","region":"I","frage":"Welcher US-Präsident trat wegen der Watergate-Affäre zurück?","antworten":["Richard Nixon","Gerald Ford","Jimmy Carter","Lyndon B. Johnson"],"richtig":0},{"id":7601,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wer drehte 1927 den Stummfilm „Metropolis“?","antworten":["Fritz Lang","Georg Wilhelm Pabst","Ernst Lubitsch","Friedrich Wilhelm Murnau"],"richtig":0},{"id":7602,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Welcher deutsche Film gewann 1980 den Oscar als bester fremdsprachiger Film?","antworten":["Die Ehe der Maria Braun","Das Boot","Die Brücke","Die Blechtrommel"],"richtig":3},{"id":7603,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wer schrieb und inszenierte „Toni Erdmann“?","antworten":["Fatih Akin","Maren Ade","Doris Dörrie","Caroline Link"],"richtig":1},{"id":7604,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wie hieß 1970 der allererste „Tatort“?","antworten":["Duisburg-Ruhrort","Taxi nach Leipzig","Saarbrücken an einem Montag","Reifezeugnis"],"richtig":1},{"id":7605,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wer spielte 1931 den Kindermörder in „M“?","antworten":["Gustaf Gründgens","Emil Jannings","Peter Lorre","Conrad Veidt"],"richtig":2},{"id":7606,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wer führte bei „Das Boot“ Regie?","antworten":["Roland Emmerich","Volker Schlöndorff","Bernd Eichinger","Wolfgang Petersen"],"richtig":3},{"id":7607,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wessen Augen und Beine sind im Vorspann des „Tatorts“ zu sehen?","antworten":["Horst Lettenmayer","Götz George","Manfred Krug","Hansjörg Felmy"],"richtig":0},{"id":7608,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wer spielte 1922 den Vampir in „Nosferatu“?","antworten":["Klaus Kinski","Bela Lugosi","Max Schreck","Werner Krauß"],"richtig":2},{"id":7609,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"D","frage":"Wer drehte „Angst essen Seele auf“?","antworten":["Rainer Werner Fassbinder","Wim Wenders","Alexander Kluge","Werner Herzog"],"richtig":0},{"id":7610,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"I","frage":"Für welchen Film gewann Jessie Buckley 2026 den Oscar?","antworten":["Hamnet","Blood & Sinners","Sentimental Value","Bugonia"],"richtig":0},{"id":7611,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"I","frage":"Welcher Film erhielt mit 16 die meisten Oscar-Nominierungen aller Zeiten?","antworten":["Titanic","La La Land","Alles über Eva","Blood & Sinners"],"richtig":3},{"id":7612,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"I","frage":"Wie lautet das letzte Wort von „Citizen Kane“?","antworten":["Rosebud","Susan","Xanadu","Mother"],"richtig":0},{"id":7613,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"I","frage":"Wie heißt das Hotel in „Shining“?","antworten":["Overlook","Great Northern","Bates","Grand Budapest"],"richtig":0},{"id":7614,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"I","frage":"Welcher Regisseur gründete die Bewegung „Dogma 95“ mit?","antworten":["Ingmar Bergman","Nicolas Winding Refn","Lars von Trier","Aki Kaurismäki"],"richtig":2},{"id":7615,"kategorie":"Film & Serien","niveau":"Besserwisser","region":"I","frage":"Wer wird zu Beginn der Serie „Twin Peaks“ tot aufgefunden?","antworten":["Donna Hayward","Laura Palmer","Audrey Horne","Dana Scully"],"richtig":1},{"id":7616,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"Wer schoss 1954 das Siegtor beim „Wunder von Bern“?","antworten":["Max Morlock","Fritz Walter","Helmut Rahn","Hans Schäfer"],"richtig":2},{"id":7617,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"Welcher Verein wurde 1964 erster Meister der Bundesliga?","antworten":["1. FC Köln","1860 München","1. FC Nürnberg","Werder Bremen"],"richtig":0},{"id":7618,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"Welcher Deutsche gewann 1960 olympisches Gold über 100 Meter?","antworten":["Armin Hary","Manfred Germar","Valeri Borsow","Martin Lauer"],"richtig":0},{"id":7619,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"Wer wurde bei Deutschlands Basketball-WM-Titel 2023 wertvollster Spieler?","antworten":["Daniel Theis","Andreas Obst","Dennis Schröder","Franz Wagner"],"richtig":2},{"id":7620,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"Wen schlug Max Schmeling 1936 sensationell k. o.?","antworten":["Jack Dempsey","Primo Carnera","Rocky Marciano","Joe Louis"],"richtig":3},{"id":7621,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"Wer schoss 1983 den HSV gegen Juventus zum Europapokal der Landesmeister?","antworten":["Felix Magath","Manfred Kaltz","Kevin Keegan","Horst Hrubesch"],"richtig":0},{"id":7622,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"Wo gewann Rosi Mittermaier 1976 zweimal olympisches Gold?","antworten":["Lake Placid","Innsbruck","Grenoble","Sapporo"],"richtig":1},{"id":7623,"kategorie":"Sport","niveau":"Besserwisser","region":"D","frage":"In welcher Sportart holte Birgit Fischer acht Olympiasiege?","antworten":["Kanurennsport","Dressurreiten","Rudern","Schwimmen"],"richtig":0},{"id":7624,"kategorie":"Sport","niveau":"Besserwisser","region":"I","frage":"Wer wurde als bester Spieler der Fußball-WM 2026 ausgezeichnet?","antworten":["Kylian Mbappé","Rodri","Pedri","Lionel Messi"],"richtig":1},{"id":7625,"kategorie":"Sport","niveau":"Besserwisser","region":"I","frage":"Wie oft gewann Johannes Høsflot Klæbo bei den Winterspielen 2026 Gold?","antworten":["4-mal","8-mal","6-mal","3-mal"],"richtig":2},{"id":7626,"kategorie":"Sport","niveau":"Besserwisser","region":"I","frage":"Wer gewann 2026 das Damen-Einzel in Wimbledon?","antworten":["Linda Nosková","Iga Świątek","Aryna Sabalenka","Coco Gauff"],"richtig":0},{"id":7627,"kategorie":"Sport","niveau":"Besserwisser","region":"I","frage":"In welcher Disziplin revolutionierte Dick Fosbury die Technik?","antworten":["Hochsprung","Kugelstoßen","Weitsprung","Stabhochsprung"],"richtig":0},{"id":7628,"kategorie":"Sport","niveau":"Besserwisser","region":"I","frage":"In welcher Stadt fand 1974 der „Rumble in the Jungle“ statt?","antworten":["Kinshasa","Manila","Nairobi","Lagos"],"richtig":0},{"id":7629,"kategorie":"Sport","niveau":"Besserwisser","region":"I","frage":"Bei welchem Marathon blieb 2026 erstmals ein Sieger unter zwei Stunden?","antworten":["Chicago","London","Berlin","Boston"],"richtig":1},{"id":7630,"kategorie":"Prominente","niveau":"Besserwisser","region":"D","frage":"In welcher Stadt wurde Filmkomponist Hans Zimmer geboren?","antworten":["Frankfurt am Main","München","Leipzig","Berlin"],"richtig":0},{"id":7631,"kategorie":"Prominente","niveau":"Besserwisser","region":"D","frage":"Wie heißt Campino mit bürgerlichem Namen?","antworten":["Jan Vetter","Michael Breitkopf","Marius Müller","Andreas Frege"],"richtig":3},{"id":7632,"kategorie":"Prominente","niveau":"Besserwisser","region":"D","frage":"Wie heißt Heino mit bürgerlichem Namen?","antworten":["Franz Eugen Walter","Ludwig Hirtreiter","Gerhard Höllerich","Heinz Georg Kramm"],"richtig":3},{"id":7633,"kategorie":"Prominente","niveau":"Besserwisser","region":"D","frage":"Mit welchem Schauspieler war Romy Schneider ab 1959 verlobt?","antworten":["Karlheinz Böhm","Horst Buchholz","Alain Delon","Jean-Paul Belmondo"],"richtig":2},{"id":7634,"kategorie":"Prominente","niveau":"Besserwisser","region":"D","frage":"Wer gewann 2026 die RTL-Show „Let’s Dance“?","antworten":["Vanessa Mai","Sarah Engels","Laura Wontorra","Anna-Carina Woitschack"],"richtig":3},{"id":7635,"kategorie":"Prominente","niveau":"Besserwisser","region":"D","frage":"Wie heißt Farin Urlaub mit bürgerlichem Namen?","antworten":["Jan Vetter","Rodrigo González","Hans Runge","Dirk Felsenheimer"],"richtig":0},{"id":7636,"kategorie":"Prominente","niveau":"Besserwisser","region":"D","frage":"Welche gebürtige Kölnerin sang mit The Velvet Underground?","antworten":["Nico","Amanda Lear","Nina Hagen","Hildegard Knef"],"richtig":0},{"id":7637,"kategorie":"Prominente","niveau":"Besserwisser","region":"I","frage":"Wie heißt Lady Gaga mit bürgerlichem Namen?","antworten":["Katheryn Hudson","Elizabeth Grant","Stefani Germanotta","Alecia Moore"],"richtig":2},{"id":7638,"kategorie":"Prominente","niveau":"Besserwisser","region":"I","frage":"Unter welchem Namen wurde Reginald Dwight berühmt?","antworten":["David Bowie","Sting","Elton John","Cat Stevens"],"richtig":2},{"id":7639,"kategorie":"Prominente","niveau":"Besserwisser","region":"I","frage":"Wer war vor Ringo Starr Schlagzeuger der Beatles?","antworten":["Charlie Watts","Stuart Sutcliffe","Pete Best","Keith Moon"],"richtig":2},{"id":7640,"kategorie":"Prominente","niveau":"Besserwisser","region":"I","frage":"Mit welchem Schriftsteller war Marilyn Monroe verheiratet?","antworten":["Truman Capote","Arthur Miller","Tennessee Williams","Norman Mailer"],"richtig":1},{"id":7641,"kategorie":"Prominente","niveau":"Besserwisser","region":"I","frage":"Wie nannte Andy Warhol sein New Yorker Atelier?","antworten":["The Factory","The Loft","The Studio","The Garage"],"richtig":0},{"id":7642,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"D","frage":"Wofür erhielt der Berliner Forscher Peter Hegemann 2026 den Medizin-Nobelpreis?","antworten":["Genschere Crispr","Optogenetik","Stammzelltherapie","mRNA-Impfstoffe"],"richtig":1},{"id":7643,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"D","frage":"Wie heißt die Rakete des Münchner Start-ups Isar Aerospace?","antworten":["Electron","Spectrum","Ariane","Vega"],"richtig":1},{"id":7644,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"D","frage":"Wer wurde im Dezember 2026 Ministerpräsident von Sachsen-Anhalt?","antworten":["Sven Schulze","Ulrich Siegmund","Reiner Haseloff","Armin Willingmann"],"richtig":1},{"id":7645,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"D","frage":"Wodurch ist Jacques Tilly bekannt, den 2026 ein Moskauer Gericht verurteilte?","antworten":["Kabarett im ZDF","Karikaturen im „Spiegel“","Graffiti an der Mauer","Karnevalswagen"],"richtig":3},{"id":7646,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"D","frage":"Welches Rüstungsprojekt stoppten Deutschland und Frankreich im Juni 2026?","antworten":["Fregatte F126","Eurodrohne","Panzer Leopard 3","Kampfjet FCAS"],"richtig":3},{"id":7647,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"D","frage":"Welches Wort wurde zum Unwort des Jahres 2025 gekürt?","antworten":["Klimaterroristen","Biodeutsch","Remigration","Sondervermögen"],"richtig":3},{"id":7648,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"D","frage":"Welcher Ausrüster löst 2027 beim DFB Adidas ab?","antworten":["Nike","Under Armour","Puma","New Balance"],"richtig":0},{"id":7649,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"I","frage":"Wie heißt die Partei des ungarischen Wahlsiegers Péter Magyar?","antworten":["Fidesz","Jobbik","Tisza","Momentum"],"richtig":2},{"id":7650,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"I","frage":"In welcher Stadt fand 2026 die Weltklimakonferenz COP31 statt?","antworten":["Belém","Antalya","Baku","Adelaide"],"richtig":1},{"id":7651,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"I","frage":"Aus welchem Land kommt die Friedensnobelpreisträgerin 2026, Navi Pillay?","antworten":["Kenia","Sri Lanka","Südafrika","Indien"],"richtig":2},{"id":7652,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"I","frage":"Wer erhielt 2026 den Literaturnobelpreis?","antworten":["Haruki Murakami","Margaret Atwood","Salman Rushdie","Anne Carson"],"richtig":3},{"id":7653,"kategorie":"Zeitgeschehen","niveau":"Besserwisser","region":"I","frage":"Welche Astronautin umrundete 2026 als erste Frau den Mond?","antworten":["Samantha Cristoforetti","Christina Koch","Jessica Meir","Sunita Williams"],"richtig":1},{"id":7654,"kategorie":"Geschichte","niveau":"Besserwisser","region":"D","frage":"Wer war der einzige Präsident der DDR?","antworten":["Walter Ulbricht","Otto Grotewohl","Willi Stoph","Wilhelm Pieck"],"richtig":3},{"id":7655,"kategorie":"Geschichte","niveau":"Besserwisser","region":"D","frage":"In welchen zwei Städten wurde der Westfälische Friede ausgehandelt?","antworten":["Münster und Osnabrück","Soest und Dortmund","Augsburg und Worms","Köln und Aachen"],"richtig":0},{"id":7656,"kategorie":"Geschichte","niveau":"Besserwisser","region":"D","frage":"Wie hieß der falsche „Hauptmann von Köpenick“ wirklich?","antworten":["Emil Strauß","Wilhelm Voigt","Carl Zuckmayer","Franz Biberkopf"],"richtig":1},{"id":7657,"kategorie":"Geschichte","niveau":"Besserwisser","region":"D","frage":"Wer fälschte die 1983 im „Stern“ veröffentlichten Hitler-Tagebücher?","antworten":["Tom Kummer","Gerd Heidemann","Wolfgang Beltracchi","Konrad Kujau"],"richtig":3},{"id":7658,"kategorie":"Geschichte","niveau":"Besserwisser","region":"D","frage":"Wie hieß der DDR-Spion, über den Willy Brandt 1974 stürzte?","antworten":["Markus Wolf","Rainer Rupp","Günter Guillaume","Karl Wienand"],"richtig":2},{"id":7659,"kategorie":"Geschichte","niveau":"Besserwisser","region":"I","frage":"In welchem Jahr eroberten die Osmanen Konstantinopel?","antworten":["1453","1529","1204","1683"],"richtig":0},{"id":7660,"kategorie":"Geschichte","niveau":"Besserwisser","region":"I","frage":"Wer führte die Sowjetunion während der Kubakrise?","antworten":["Leonid Breschnew","Juri Andropow","Josef Stalin","Nikita Chruschtschow"],"richtig":3}]};
+</script>
+<script>
+{
+const LEITER=[50,100,200,300,500,1000,2000,4000,8000,16000,32000,64000,250000,500000,1000000];
+const JOKER=3, B="ABCD";
+const STUFEN=[['Dummy',8],['Kenner',4],['Besserwisser',3]]; // Fragen 1–8, 9–12, 13–15
+const app=document.getElementById('app');
+const eur=x=>x.toLocaleString('de-DE')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let FR=[], S=null, lock=false;
+
+function save(){}
+// Wiederholungssperre: Das Gerät merkt sich jede gezeigte Frage. Sie kommt erst wieder, wenn ihr Topf leer ist.
+// Ohne localStorage gilt die Sperre nur, bis die Seite neu geladen wird.
+const GESEHEN={
+  key:'besserwisser-gesehen', ids:new Set(),
+  lade(){try{const a=JSON.parse(localStorage.getItem(GESEHEN.key));if(Array.isArray(a))GESEHEN.ids=new Set(a)}catch(x){}},
+  sichere(){try{localStorage.setItem(GESEHEN.key,JSON.stringify([...GESEHEN.ids]))}catch(x){}},
+  merke(id){GESEHEN.lade();if(!GESEHEN.ids.has(id)){GESEHEN.ids.add(id);GESEHEN.sichere()}},
+  vergiss(topf){topf.forEach(q=>GESEHEN.ids.delete(q.id));GESEHEN.sichere()}
+};
+// Zieht n Fragen aus einem Topf: erst die ungesehenen. Reichen sie nicht, beginnt der Topf von vorn.
+// Die Themen wechseln sich dabei ab: Keins kommt noch einmal, bevor alle anderen verfügbaren gleich oft dran waren.
+function ausTopf(topf,n){
+  const frei=shuf(topf.filter(q=>!S.used.includes(q.id))), gezogen=[];
+  const nimm=liste=>{while(gezogen.length<n&&liste.length){
+    const oft=q=>gezogen.filter(g=>g.kategorie===q.kategorie).length, min=Math.min(...liste.map(oft));
+    gezogen.push(...liste.splice(liste.findIndex(q=>oft(q)===min),1));
+  }};
+  nimm(frei.filter(q=>!GESEHEN.ids.has(q.id)));
+  if(gezogen.length<n){GESEHEN.vergiss(topf);nimm(frei.filter(q=>!gezogen.includes(q)))}
+  return shuf(gezogen);
+}
+function ziehe(){
+  GESEHEN.lade();
+  const r=[];
+  for(const [niveau,n] of STUFEN){
+    const pool=FR.filter(q=>q.niveau===niveau);
+    r.push(...ausTopf(pool,n).map(q=>q.id));
+  }
+  S.used.push(...r); return r;
+}
+function leiterHTML(cur){return `<div class="card ladder"><h2>Gewinnleiter</h2><ol>${LEITER.map((v,i)=>`<li class="${i===cur?'cur':''}${i===14?' top':''}"><span>${i+1}</span><span>${eur(v)}</span></li>`).join('')}</ol></div>`}
+function topHTML(t){const m=['m1','m2','m3'];return t.length?t.map((e,i)=>`<tr><td><span class="medal ${m[i]}">${i+1}</span>${esc(e.name)}</td><td>${eur(e.gewinn)}</td></tr>`).join(''):'<tr><td>Noch keine Einträge – sei die oder der Erste!</td><td></td></tr>'}
+function ladeTop(){BOARD.top(3).then(t=>{const el=document.getElementById('top');if(!el)return;el.innerHTML=topHTML(t);if(BOARD.lokal)document.querySelector('.btitel').textContent='Bestenliste auf diesem Gerät'})}
+function setup(){
+  S=null;
+  document.getElementById('sub').textContent='';
+  app.innerHTML=`<div class="home"><div class="left">
+   <div class="card"><form id="f">
+    <ul class="rules">
+     <li><b>15</b><span>Fragen bis zur Million: 1–8 für Dummys, 9–12 für Kenner, 13–15 für Besserwisser. Film, Sport, Promis, Zeitgeschehen und Geschichte.</span></li>
+     <li><b>3×</b><span>50:50-Joker pro Spieler. Du kannst jederzeit aufhören und mitnehmen, was du hast.</span></li>
+     <li><b>1×</b><span>Telefonjoker: Tante Berta, Onkel Günther oder Nichte Lena. Jeder kennt sich woanders aus.</span></li>
+     <li><b>1</b><span>falsche Antwort und du bist raus, mit 0&nbsp;€.</span></li>
+    </ul>
+    <div class="names"><div><label for="n">Wie viele Spieler? (1–6)</label><input id="n" type="number" min="1" max="6" value="1"></div></div>
+    <div class="names" id="names"></div>
+    <button class="p big" type="submit">Spiel starten</button></form></div>
+   <div class="card"><h2><span class="btitel">Ewige Bestenliste</span> · Top 3</h2><table id="top"><tr><td>Wird geladen …</td><td></td></tr></table></div>
+  </div>${leiterHTML(-1)}</div><p class="credit"><span id="besucher"></span>Vibe-coded by Jörg 12-2026</p>`;
+  ladeTop(); setzeBesucher();
+  const n=document.getElementById('n'), box=document.getElementById('names');
+  const draw=()=>{const k=Math.max(1,Math.min(6,+n.value||1));const old=[...box.querySelectorAll('input')].map(i=>i.value);
+    box.innerHTML=Array.from({length:k},(_,i)=>`<div><label for="p${i}">Name Spieler ${i+1}</label><input id="p${i}" maxlength="30" value="${esc(old[i]??'')}" placeholder="Spieler ${i+1}"></div>`).join('')};
+  n.addEventListener('input',draw); draw();
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+    const names=[...box.querySelectorAll('input')].map((i,k)=>i.value.trim()||`Spieler ${k+1}`);
+    S={players:names.map(neuerSpieler),cur:0,used:[],hidden:[],phase:'intro'};ZAEHL('spiel');
+    S.players.forEach(p=>p.qs=ziehe());
+    document.getElementById('sub').textContent='15 Fragen bis zur Million · 3 × 50:50 · 1 × Telefon · ein Fehler und du bist raus';
+    render();});
+}
+const neuerSpieler=name=>({name,qs:null,stufe:0,erreicht:0,joker:JOKER,telefon:1,anruf:null,gewinn:null});
+// Neue Runde mit demselben Namen. Gezogene, aber nie gezeigte Fragen gehen zurück in den Topf.
+function neuerVersuch(){
+  const p=neuerSpieler(P().name);
+  S.used=[]; p.qs=ziehe();
+  S.players=[p];S.hidden=[];S.phase='play';ZAEHL('spiel');
+  render();scrollTo(0,0);
+}
+const P=()=>S.players[S.cur];
+const Q=()=>FR.find(q=>q.id===P().qs[P().stufe]);
+function render(){
+  save(); lock=false;
+  if(S.phase==='end') return ende();
+  if(S.phase==='over') return fertig(S.msg);
+  const p=P();
+  if(S.phase==='intro'){
+    app.innerHTML=`<div class="card"><p class="q">${esc(p.name)} ist dran.</p><button class="p" id="go">Los geht's</button></div>`;
+    document.getElementById('go').onclick=()=>{S.phase='play';render()}; document.getElementById('go').focus(); return;
+  }
+  const q=Q(); GESEHEN.merke(q.id);
+  const stand=p.erreicht?LEITER[p.erreicht-1]:0;
+  app.innerHTML=`<div class="game"><div class="card">
+   <div class="meta"><span><b>${esc(p.name)}</b> · Frage ${p.stufe+1} um <b>${eur(LEITER[p.stufe])}</b></span><span>${esc(q.kategorie)} · ${esc(q.niveau)}</span></div>
+   <p class="q">${esc(q.frage)}</p>
+   <div class="ans${q.antworten.some(a=>a.length>38)?' long':''}">${q.antworten.map((a,i)=>`<button class="a${S.hidden.includes(i)?' hide':''}" data-i="${i}"${S.hidden.includes(i)?' disabled':''}><span class="in"><b>${B[i]}:</b><span>${esc(a)}</span></span></button>`).join('')}</div>
+   <div class="tools"><button class="t" id="j"${p.joker&&!S.hidden.length?'':' disabled'}>50:50 (${p.joker} übrig)</button>
+   <button class="t" id="tel"${p.telefon?'':' disabled'}>Telefonjoker (${p.telefon} übrig)</button>
+   <button class="t" id="s">Aufhören mit ${eur(stand)}</button></div>
+   ${p.anruf?.frage===q.id?tippHTML(p.anruf,q):''}
+   <div class="msg" id="msg"></div></div>
+   <div class="card ladder"><h2>Gewinnleiter</h2><ol>${LEITER.map((v,i)=>`<li class="${i===p.stufe?'cur':i<p.erreicht?'done':''}${i===14?' top':''}"><span>${i+1}</span><span>${eur(v)}</span></li>`).join('')}</ol></div></div>`;
+  app.querySelectorAll('.a').forEach(b=>b.onclick=()=>antwort(+b.dataset.i));
+  document.getElementById('j').onclick=joker; document.getElementById('tel').onclick=telefon; document.getElementById('s').onclick=stopp;
+}
+function joker(){const p=P(),q=Q();if(lock||!p.joker||S.hidden.length)return;
+  S.hidden=shuf([0,1,2,3].filter(i=>i!==q.richtig)).slice(0,2);p.joker--;render()}
+function stopp(){if(lock)return;const p=P();TON.bereit();p.gewinn=p.erreicht?LEITER[p.erreicht-1]:0;fertig(`${p.name} hört auf und nimmt ${eur(p.gewinn)} mit.`,el=>abgangbild(el,p.gewinn),Q())}
+function antwort(i){
+  if(lock||S.hidden.includes(i))return; lock=true;
+  const p=P(),q=Q(),btn=app.querySelectorAll('.a'),msg=document.getElementById('msg');
+  btn[i].classList.add('pick'); TON.bereit();
+  setTimeout(()=>{
+    btn[q.richtig].classList.remove('pick');btn[q.richtig].classList.add('ok');
+    if(i!==q.richtig){btn[i].classList.add('bad');p.gewinn=0;
+      msg.textContent=`Falsch! Richtig war ${B[q.richtig]}: ${q.antworten[q.richtig]}.`;
+      return weiter(`${p.name} ist raus und geht mit 0 € nach Hause.`,el=>tafelbild(el,ABGANG[{Kenner:1,Besserwisser:2}[q.niveau]||0]))}
+    p.erreicht=p.stufe+1;
+    if(p.erreicht===LEITER.length){p.gewinn=LEITER.at(-1);msg.textContent='Richtig!';return weiter(`${p.name} hat die Million gewonnen!`,el=>siegerbild(el,p.name))}
+    msg.textContent=`Richtig! ${eur(LEITER[p.stufe])}`;
+    setTimeout(()=>{p.stufe++;S.hidden=[];render()},1200);
+  },900);
+}
+function weiter(t,szene){setTimeout(()=>fertig(t,szene),1800)}
+// ---- Telefonjoker: Es geht immer nur die Mailbox ran ----
+const brust=(f,extra='')=>`<path d="M-52 40Q-50-4 0-6Q50-4 52 40Z" fill="${f}"/><rect x="-9" y="-14" width="18" height="16" fill="#e5ad82"/>${extra}<circle cx="-36" cy="-40" r="8" fill="#f5c49c"/><circle cx="36" cy="-40" r="8" fill="#f5c49c"/><circle cy="-42" r="36" fill="#f5c49c"/>`;
+const AUGEN='<circle cx="-13" cy="-42" r="4" fill="#33231a"/><circle cx="13" cy="-42" r="4" fill="#33231a"/>';
+const portraet=(grund,innen)=>`<svg viewBox="-60 -104 120 140" aria-hidden="true"><defs><clipPath id="rahmen"><rect x="-60" y="-104" width="120" height="140" rx="20"/></clipPath></defs><g clip-path="url(#rahmen)"><rect x="-60" y="-104" width="120" height="140" fill="${grund}"/>${innen}</g></svg>`;
+// quote: Trefferquote in den starken Kategorien, sonst: in allen anderen. Beides verrät das Spiel nicht.
+const LEUTE=[
+  {name:'Tante Berta',er:'sie',stark:[],quote:.8,sonst:.8,schliesstAus:true,stimme:430,
+   kurz:'Löst jedes Kreuzworträtsel, gibt aber nichts zu.',
+   bild:portraet('#f2b8a0',`<circle cy="-84" r="16" fill="#d9dbe2"/>${brust('#8a4fa3','<path d="M-22-2Q0 20 22-2" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 8"/>')}<path d="M-38-40Q-42-82 0-82Q42-82 38-40Q30-62 0-64Q-30-62-38-40Z" fill="#d9dbe2"/>${AUGEN}<g fill="none" stroke="#7a2d4a" stroke-width="3"><circle cx="-13" cy="-41" r="11"/><circle cx="13" cy="-41" r="11"/><path d="M-2-41H2"/></g><path d="M-12-23Q0-11 12-23" fill="none" stroke="#b3263c" stroke-width="4" stroke-linecap="round"/><circle cx="-25" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/><circle cx="25" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/>`),
+   text:(tipp,aus)=>`Hallo, hier ist die Berta! ${aus?`Antwort ${aus} können wir, denke ich, ausschließen. Bei den anderen dreien bin ich mir nicht hundertprozentig sicher.`:'Zwei sind ja schon weg, da schließe ich lieber nichts mehr aus.'} Mein Tipp wäre ${tipp}. Denk dran, ich weiß wirklich nicht alles. Und iss was!`},
+  {name:'Onkel Günther',er:'er',stark:['Sport','Zeitgeschehen','Geschichte'],quote:.9,sonst:.5,stimme:190,
+   kurz:'Drei Zeitungen am Tag, danach Sportschau.',
+   bild:portraet('#a9c9b0',`${brust('#4d6b3c','<path d="M-20-3L0 30L20-3" fill="#fffaf0"/><path d="M-5 4H5L8 34H-8Z" fill="#b3263c"/>')}<path d="M-38-36Q-40-58-30-62L-30-40ZM38-36Q40-58 30-62L30-40Z" fill="#8d8a86"/><path d="M-42-60Q-40-94 4-92Q38-90 40-62Z" fill="#6b5a45"/><path d="M-46-58Q0-74 48-58Q20-52-46-58Z" fill="#54452f"/>${AUGEN}<path d="M-21-52L-6-50M21-52L6-50" stroke="#6e6b68" stroke-width="5" stroke-linecap="round"/><circle cy="-32" r="7" fill="#e79a7c"/><path d="M0-25Q-10-32-24-16Q-10-12 0-19Q10-12 24-16Q10-32 0-25Z" fill="#8d8a86"/>`),
+   text:tipp=>`Günther hier, ich steh grad am Grill! Ganz klar ${tipp}. Hundertprozentig! Da war ich quasi dabei.`},
+  {name:'Nichte Lena',er:'sie',stark:['Film & Serien','Prominente'],quote:.9,sonst:.5,stimme:560,
+   kurz:'Hat jede Serie gesehen und kennt jeden Promi-Klatsch.',
+   bild:portraet('#a8c4ee',`<path d="M-44 30Q-52-84 0-84Q52-84 44 30Z" fill="#c2552d"/>${brust('#2f9c8f')}<path d="M-37-38Q-42-82 0-82Q42-82 37-38Q32-60 8-66Q-14-50-37-38Z" fill="#c2552d"/>${AUGEN}<path d="M-10-24Q2-14 13-27" fill="none" stroke="#7c2430" stroke-width="4" stroke-linecap="round"/><path d="M-41-46Q-42-92 0-92Q42-92 41-46" fill="none" stroke="#26324a" stroke-width="6"/><rect x="-48" y="-54" width="13" height="26" rx="6" fill="#f6c744"/><rect x="35" y="-54" width="13" height="26" rx="6" fill="#f6c744"/><path d="M24 4H50L46 38H28Z" fill="#fffaf0"/><path d="M22 0H52V8H22Z" fill="#7b5230"/>`),
+   text:tipp=>`Hi, Lena hier! Bin in der Vorlesung. Also im Café. Ich würde ${tipp} nehmen. Dazu hab ich neulich erst einen Podcast gehört.`}
+];
+const nenne=(i,q)=>`${B[i]}: „${q.antworten[i]}“`;
+const tippHTML=(a,q)=>`<div class="tipp"><b>${LEUTE[a.wer].name}</b> tippt auf ${esc(nenne(a.tipp,q))}.${a.aus===null?'':` Ausgeschlossen: ${esc(nenne(a.aus,q))}.`}</div>`;
+// Ausgeschlossen wird nur, solange alle vier Antworten da sind: Nach dem 50:50 wäre sonst die Lösung verraten.
+function frageLeute(wer,q,versteckt){
+  const l=LEUTE[wer],falsch=shuf([0,1,2,3].filter(i=>i!==q.richtig&&!versteckt.includes(i)));
+  const aus=l.schliesstAus&&falsch.length>1?falsch.pop():null;
+  const weiss=Math.random()<(l.stark.includes(q.kategorie)?l.quote:l.sonst);
+  return{wer,frage:q.id,aus,tipp:weiss?q.richtig:falsch[0]};
+}
+function tonKnopf(ton){const zeig=()=>{ton.textContent=TON.an?'Ton aus':'Ton an'};zeig();ton.onclick=()=>{TON.schalte();zeig()}}
+function telefon(){
+  const p=P(),q=Q();if(lock||!p.telefon)return;
+  lock=true;TON.bereit();
+  const d=document.createElement('dialog');d.className='anruf';d.setAttribute('aria-labelledby','atitel');
+  d.innerHTML=`<h2 id="atitel">Okay, wen möchtest du anrufen?</h2><div class="leute">${LEUTE.map(l=>`<button type="button">${l.bild}<b>${l.name}</b><small>${l.kurz}</small></button>`).join('')}</div>
+   <div class="tools"><button type="button" class="t" id="azu">Doch niemanden</button></div>`;
+  let uhren=[];const nach=(s,f)=>uhren.push(setTimeout(f,s*1000)),halt=()=>{uhren.forEach(clearTimeout);uhren=[]};
+  d.addEventListener('close',()=>{halt();TON.stumm();d.remove();render();const t=document.getElementById('tel');(t.disabled?app.querySelector('.a:not(:disabled)'):t).focus({preventScroll:true})});
+  document.body.append(d);d.showModal();
+  d.querySelector('#azu').onclick=()=>d.close();
+  d.querySelectorAll('.leute button').forEach((b,i)=>b.onclick=()=>waehle(i));
+
+  function waehle(wer){
+    // Ab hier ist der Joker verbraucht, auch wenn jemand den Anruf wegklickt. Der Tipp steht dann unter der Frage.
+    const l=LEUTE[wer],a=p.anruf=frageLeute(wer,q,S.hidden);p.telefon--;
+    const text=l.text(nenne(a.tipp,q),a.aus===null?'':nenne(a.aus,q));
+    d.innerHTML=`<h2 id="atitel">Mal sehen, ob wir ${l.name} erreichen …</h2><div class="leitung">${l.bild}<p class="tut" aria-hidden="true"></p><p id="astand" role="status"></p></div>
+     <div id="aband" role="status"></div><div class="tools"><button type="button" class="p" id="aweiter">Vorspulen</button><button type="button" class="t" id="aton"></button></div>`;
+    const $=s=>d.querySelector(s),leitung=$('.leitung'),tut=$('.tut'),knopf=$('#aweiter');
+    tonKnopf($('#aton'));knopf.focus();
+    const abgelehnt=()=>{leitung.classList.remove('klingelt');tut.textContent='';$('#astand').textContent=`Ah … ${l.er} geht leider nicht ran, hinterlässt uns aber folgende Nachricht:`};
+    const band=n=>{$('#aband').innerHTML=`<p class="band">${esc(text.slice(0,n))}<span class="still">${esc(text.slice(n))}</span></p>`};
+    const fertigGehoert=()=>{halt();abgelehnt();leitung.classList.add('dran');band(text.length);knopf.textContent='Zurück zur Frage';knopf.onclick=()=>d.close();knopf.scrollIntoView({block:'nearest'})};
+    knopf.onclick=fertigGehoert;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fertigGehoert();
+    [[697,1209],[770,1336],[852,1477],[941,1336],[697,1477],[770,1209],[852,1336]].forEach((f,i)=>nach(.2+i*.14,()=>{TON.halten(f,.07,.1);tut.textContent='•'.repeat(i+1)}));
+    [1.6,3.4].forEach(t=>{nach(t,()=>{TON.halten([425],.12,.9);leitung.classList.add('klingelt');tut.textContent='Tuuut …'});nach(t+.9,()=>{leitung.classList.remove('klingelt');tut.textContent=''})});
+    nach(4.9,()=>{TON.geraeusch('lowpass',900,.7,.3,.08);abgelehnt()});
+    nach(6.6,()=>{TON.halten([1000],.14,.45);tut.textContent='Piep!'});
+    let n=0;const tippe=()=>{
+      leitung.classList.add('dran');band(++n);
+      if(n%3===0&&/[a-zäöüß]/i.test(text[n]||''))TON.ton('triangle',l.stimme*(.9+Math.random()*.3),l.stimme*(.8+Math.random()*.3),.09,.07);
+      if(n<text.length)nach(/[.!:]/.test(text[n-1])&&text[n]===' '?.35:.032,tippe);else fertigGehoert();
+    };
+    nach(7.3,tippe);
+  }
+}
+// ---- Ausscheiden: „6 – Setzen!“ an der Tafel ----
+const TON={
+  an:(()=>{try{return localStorage.getItem('besserwisser-ton')!=='aus'}catch(x){return true}})(), ctx:null, aus:null, rausch:null,
+  // Muss in einem Klick oder Tastendruck laufen, sonst bleibt der Ton auf iPhones stumm.
+  bereit(){
+    if(!TON.an)return;
+    try{
+      if(!TON.ctx){
+        const c=TON.ctx=new (window.AudioContext||window.webkitAudioContext)();
+        TON.aus=c.createGain();TON.aus.connect(c.destination);
+        TON.rausch=c.createBuffer(1,c.sampleRate,c.sampleRate);
+        const d=TON.rausch.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      }
+      TON.aus.gain.value=1; TON.ctx.resume();
+    }catch(x){TON.ctx=null}
+  },
+  schalte(){TON.an=!TON.an;try{localStorage.setItem('besserwisser-ton',TON.an?'an':'aus')}catch(x){}if(TON.an)TON.bereit();else TON.stumm()},
+  stumm(){if(TON.ctx)TON.aus.gain.value=0},
+  spielt:()=>TON.an&&TON.ctx&&TON.ctx.state==='running',
+  huelle(laut,dauer){const c=TON.ctx,g=c.createGain(),t=c.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(laut,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dauer);g.connect(TON.aus);return g},
+  geraeusch(art,freq,guete,laut,dauer){if(!TON.spielt())return;const c=TON.ctx,n=c.createBufferSource(),f=c.createBiquadFilter();
+    n.buffer=TON.rausch;f.type=art;f.frequency.value=freq;f.Q.value=guete;n.connect(f).connect(TON.huelle(laut,dauer));n.start(0,Math.random()*.3,dauer)},
+  ton(form,von,bis,laut,dauer){if(!TON.spielt())return;const c=TON.ctx,o=c.createOscillator(),t=c.currentTime;
+    o.type=form;o.frequency.setValueAtTime(von,t);o.frequency.exponentialRampToValueAtTime(bis,t+dauer);o.connect(TON.huelle(laut,dauer));o.start();o.stop(t+dauer)},
+  // Gleichmäßig lauter Ton, etwa für Wähltöne und Freizeichen
+  halten(freqs,laut,dauer){if(!TON.spielt())return;const c=TON.ctx,g=c.createGain(),t=c.currentTime;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(laut,t+.01);g.gain.setValueAtTime(laut,t+dauer-.02);g.gain.linearRampToValueAtTime(0,t+dauer);g.connect(TON.aus);
+    freqs.forEach(f=>{const o=c.createOscillator();o.frequency.value=f;o.connect(g);o.start();o.stop(t+dauer)})},
+  kreide(dauer,quietscht){TON.geraeusch('bandpass',3400,1.2,.28,dauer+.05);if(quietscht)TON.ton('triangle',2300,2900,.035,Math.min(dauer,.22))},
+  pfeifen(){TON.ton('sine',1300,320,.09,.42)},
+  plumps(){TON.ton('sine',150,42,.8,.3);TON.geraeusch('lowpass',700,.7,.6,.16)},
+  knarz(){TON.ton('sawtooth',170,115,.05,.2)},
+  tick(a){TON.ton('square',500+900*a,520+900*a,.035,.04)},
+  glitzer(){[0,.09,.18,.27,.36].forEach((v,i)=>setTimeout(()=>TON.ton('sine',1500+i*260,1520+i*260,.06,.25),v*1000))},
+  akkord(noten,dauer){noten.forEach(f=>{TON.ton('sawtooth',f,f,.05,dauer);TON.ton('triangle',f,f,.12,dauer)})},
+  klatschen(laut){TON.geraeusch('bandpass',1100+Math.random()*900,.9,laut,.06)},
+  plopp(){TON.ton('sine',420,900,.16,.09)}
+};
+// Ein Strich je Eintrag: [Pfad, x-Versatz]. Grundlinie y=0, Großbuchstaben 100 hoch. Der erste Strich ist die rote 6.
+const SCHRIFT=[
+  ['M46-98C20-92 4-62 4-32C4-10 16 2 30 2C46 2 56-10 56-28C56-46 44-56 30-56C16-56 6-44 4-30',0],
+  ['M0-42L38-46',88],
+  ['M48-84C40-100 8-102 6-78C4-54 50-56 50-28C50 2 10 6 2-16',156],
+  ['M4-30L42-34C42-62 6-64 4-30C2 2 32 6 42-12',220],
+  ['M16-92C14-50 12-20 16-8C18 2 28 2 34-4',274],['M0-60L34-64',274],
+  ['M4-58L38-60L4-2L42-4',320],
+  ['M4-30L42-34C42-62 6-64 4-30C2 2 32 6 42-12',374],
+  ['M4-58L6 0L6-34C12-62 40-66 40-36L42 0',430],
+  ['M6-98L5-30',492],['M5-3L5.5 0',492]
+];
+// Spruch, Hut und Pulli richten sich danach, in welcher Stufe Schluss war.
+const ABGANG=[
+  {spruch:'Dummy bleibt Dummy. Noch mal!',pulli:'#e8553f',aufdruck:'UPS!',
+   hut:'<path d="M-30 0Q-28-30 0-30Q28-30 30 0Z" fill="#3f7fe0"/><path d="M-10 0Q-9-28 0-30Q9-28 10 0Z" fill="#f6c744"/><path d="M-33 0H33" stroke="#24539f" stroke-width="6" stroke-linecap="round"/><path d="M0-30V-38" stroke="#333" stroke-width="3"/><path d="M0-38Q-12-46-22-38Q-12-32 0-38Q12-46 22-38Q12-32 0-38" fill="#ef5767"/>'},
+  {spruch:'Gefährliches Halbwissen!',pulli:'#2f9c8f',aufdruck:'HM?',
+   hut:'<path d="M-40 0L0-38L40 0Z" fill="#f4f1e4"/><path d="M0-38L10 0H40Z" fill="#d9d4c0"/><path d="M-44 2L-36-9H36L44 2Z" fill="#fffdf3"/><path d="M-22-14H-6M-16-20H-4M-28-4H-10M4-4H26" stroke="#8d8a7c" stroke-width="2"/>'},
+  {spruch:'Auch Besserwisser irren sich!',pulli:'#6a4fb3',aufdruck:'ÄHM?',
+   hut:'<path d="M-27 2V-14H27V2Q0 10-27 2Z" fill="#20202c"/><path d="M0-32L48-16L0 0L-48-16Z" fill="#34344a"/><path d="M0-16L38-12V8" fill="none" stroke="#f6c744" stroke-width="3"/><path d="M34 6H42L44 20H32Z" fill="#f6c744"/>'}
+];
+const KOPF=`<rect x="-9" y="-14" width="18" height="16" fill="#e5ad82"/><circle cx="-36" cy="-40" r="8" fill="#f5c49c"/><circle cx="36" cy="-40" r="8" fill="#f5c49c"/><circle cy="-42" r="36" fill="#f5c49c"/><path d="M-36-46Q-38-80 0-80Q38-80 36-46Q26-62 12-60Q-8-58-16-64Q-28-60-36-46Z" fill="#6d3f1f"/>`;
+const los=x=>Math.max(0,Math.min(1,x));
+// Spielt eine Szene ab: male(t) zeichnet den Stand nach t Sekunden, toene=[[Zeitpunkt, Klang], …]
+function spiele(svg,male,toene,dauer){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return male(dauer);
+  toene.sort((a,b)=>a[0]-b[0]);
+  let anfang=null;
+  const lauf=jetzt=>{
+    if(!svg.isConnected)return; // schon weitergeklickt
+    anfang??=jetzt;const t=(jetzt-anfang)/1000;male(Math.min(t,dauer));
+    while(toene.length&&toene[0][0]<=t)toene.shift()[1]();
+    if(t<dauer)requestAnimationFrame(lauf);
+  };
+  male(0);requestAnimationFrame(lauf);
+}
+function tafelbild(el,abgang){
+  const X0=72,Y0=158,T_FALL=2.45,T_LAND=2.85,T_HUT=3.25,T_SPRUCH=3.35,T_WEG=4.35,T_ENDE=5.4;
+  const flecken=Array.from({length:420},()=>`M${(40+Math.random()*560).toFixed(1)} ${(48+Math.random()*210).toFixed(1)}l${(Math.random()*4-2).toFixed(1)} ${(Math.random()*3-1.5).toFixed(1)}`).join('');
+  const lang=abgang.spruch.length>30;
+  el.innerHTML=`<svg viewBox="0 0 640 520" role="img" aria-label="An der Tafel steht: 6 – Setzen! ${esc(abgang.spruch)} Eine Figur plumpst auf die Schulbank.">
+  <defs><clipPath id="tz"><rect id="tzr" x="30" y="190" width="0" height="80"/></clipPath>
+   <linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24594a"/><stop offset="1" stop-color="#173c32"/></linearGradient></defs>
+  <rect width="640" height="520" fill="#e9dcbb"/><rect y="350" width="640" height="170" fill="#cdb98c"/><rect y="346" width="640" height="6" fill="#a98f5f"/>
+  <rect y="462" width="640" height="58" fill="#8a5a34"/><path d="M0 482H640M0 503H640M120 462V482M390 462V482M250 482V503M530 482V503M70 503V520M400 503V520" stroke="#6f4526" stroke-width="2"/>
+  <g id="tw">
+   <rect x="12" y="12" width="616" height="284" rx="8" fill="#9c6a3c"/><rect x="26" y="26" width="588" height="256" rx="3" fill="url(#tb)"/>
+   <path d="M60 230Q220 190 380 236T600 200M50 90Q200 60 330 100" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="38" stroke-linecap="round"/>
+   <g>${SCHRIFT.map(([d,x],i)=>`<path class="kreide${i?'':' rot'}" d="${d}" transform="translate(${X0+x} ${Y0})"/>`).join('')}</g>
+   <text class="spruch" id="ts" x="320" y="236" clip-path="url(#tz)"${lang?' style="font-size:31px"':''}>${esc(abgang.spruch)}</text>
+   <path d="${flecken}" stroke="#1d4a3d" stroke-width="1.6" stroke-linecap="round"/>
+   <rect x="40" y="290" width="560" height="10" rx="3" fill="#7d5129"/><rect x="80" y="284" width="26" height="6" rx="3" fill="#fff"/><rect x="114" y="284" width="16" height="6" rx="3" fill="#ff7b74"/>
+   <g id="tschwamm"><rect x="500" y="268" width="56" height="22" rx="6" fill="#f0c04a"/><path d="M510 276h5M524 282h6M538 275h5M546 283h4" stroke="#c4922a" stroke-width="4" stroke-linecap="round"/></g>
+  </g>
+  <g id="thand"><path d="M34 30L420 330L370 420L6 66Z" fill="#6b4a35"/><path d="M34 30L64 54L34 92L6 66Z" fill="#f7f7f2"/>
+   <path d="M12 12Q22 0 36 10L56 30Q58 54 40 68Q22 74 12 58Q4 44 8 30Z" fill="#f0b98f"/><path d="M10 26Q22 20 30 28M9 38Q22 31 31 39M12 50Q23 43 32 50" fill="none" stroke="#c98a60" stroke-width="3" stroke-linecap="round"/>
+   <path id="tstueck" d="M0 0L18 20" stroke-width="10" stroke-linecap="round"/><path d="M8 24Q12 8 24 14" fill="none" stroke="#f0b98f" stroke-width="10" stroke-linecap="round"/></g>
+  <g id="tbank">
+   <path d="M232 480V398M408 480V398" stroke="#5f3b1f" stroke-width="12" stroke-linecap="round"/><rect x="214" y="388" width="212" height="24" rx="6" fill="#a8703c"/>
+   <g id="tfigur">
+    <path d="M-44 62Q-46-4 0-6Q46-4 44 62Z" fill="${abgang.pulli}"/><text x="0" y="29" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">${abgang.aufdruck}</text>
+    <g id="tbeine" fill="none" stroke-linecap="round"><path d="M-18 60Q-34 78-26 100M18 60Q38 74 34 98" stroke="#34508f" stroke-width="19"/><path d="M-28 106H-42M36 104H50" stroke="#33231a" stroke-width="13"/></g>
+    <g id="tauf" stroke="${abgang.pulli}" stroke-width="16" stroke-linecap="round" fill="none"><path d="M-36 12Q-66-10-62-50M36 12Q66-10 62-50"/><g fill="#f5c49c" stroke="none"><circle cx="-62" cy="-58" r="11"/><circle cx="62" cy="-58" r="11"/></g></g>
+    ${KOPF}
+    <g id="tschreck"><circle cx="-13" cy="-42" r="9" fill="#fff"/><circle cx="13" cy="-42" r="9" fill="#fff"/><circle cx="-13" cy="-42" r="3.5"/><circle cx="13" cy="-42" r="3.5"/><ellipse cy="-20" rx="8" ry="10" fill="#7c2430"/></g>
+    <g id="tbenommen" fill="none" stroke="#33231a" stroke-width="3" stroke-linecap="round"><path d="M-19-47L-8-37M-8-47L-19-37M8-47L19-37M19-47L8-37M-12-20Q-6-27 0-20T12-20"/></g>
+    <g id="tbeschaemt"><circle cx="-13" cy="-40" r="8" fill="#fff"/><circle cx="13" cy="-40" r="8" fill="#fff"/><circle cx="-10" cy="-37" r="3.5"/><circle cx="16" cy="-37" r="3.5"/><path d="M-23-50L-9-55M23-50L9-55M-9-19Q2-25 11-17" fill="none" stroke="#33231a" stroke-width="3" stroke-linecap="round"/><circle cx="-24" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/><circle cx="24" cy="-26" r="6" fill="#ef7c6a" opacity=".6"/></g>
+    <g id="thut">${abgang.hut}</g>
+   </g>
+   <path d="M198 496V466M442 496V466" stroke="#5f3b1f" stroke-width="14" stroke-linecap="round"/><path d="M206 430H434L452 450H188Z" fill="#c98a4d"/><rect x="188" y="450" width="264" height="28" rx="3" fill="#a8703c"/><path d="M200 464H300M330 460H430" stroke="#8f5b2d" stroke-width="2"/>
+   <g id="tarme"><path d="M282 424Q264 432 270 440M358 424Q376 432 370 440" stroke="${abgang.pulli}" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="273" cy="441" r="10" fill="#f5c49c"/><circle cx="367" cy="441" r="10" fill="#f5c49c"/></g>
+  </g>
+  <g id="tstaub"></g><g id="tsterne" fill="#f6b21a" stroke="#b87a08" stroke-width="1.5">${'<path d="M0-10L3-3L10-3L4 2L6 9L0 5L-6 9L-4 2L-10-3L-3-3Z"/>'.repeat(4)}</g></svg>`;
+  const $=id=>el.querySelector('#'+id), svg=el.firstElementChild;
+  const striche=[...svg.querySelectorAll('.kreide')].map((p,i)=>({p,x:SCHRIFT[i][1],l:p.getTotalLength()}));
+  // Schreibzeit nach Strichlänge verteilen, dazwischen kurz absetzen
+  const PAUSE=.06,summe=striche.reduce((s,k)=>s+k.l+25,0);let zeit=.3;
+  striche.forEach(k=>{k.von=zeit;k.dauer=(T_FALL-.15-.3-PAUSE*striche.length)*(k.l+25)/summe;zeit+=k.dauer+PAUSE;k.p.style.strokeDasharray=k.l+' '+(k.l+20)});
+  const punkt=(k,a)=>{const q=k.p.getPointAtLength(k.l*a);return[X0+k.x+q.x,Y0+q.y]};
+  const breite=Math.min(570,$('ts').getComputedTextLength()), links=320-breite/2;
+  const staub=Array.from({length:22},(_,i)=>{const s=i%2?1:-1,c=document.createElementNS(svg.namespaceURI,'circle');c.setAttribute('fill','#fffdf2');$('tstaub').append(c);return{c,s,v:50+Math.random()*150,h:20+Math.random()*75,r:8+Math.random()*16,d:.7+Math.random()*.7}});
+  const sterne=[...$('tsterne').children], zeige=(id,ja)=>$(id).setAttribute('display',ja?'inline':'none');
+  const HAND_AUS=[680,330];
+  function male(t){
+    let hand=HAND_AUS;
+    striche.forEach((k,i)=>{
+      const a=los((t-k.von)/k.dauer);k.p.style.strokeDashoffset=k.l*(1-a);k.p.style.visibility=a>0?'visible':'hidden';
+      const vor=i?punkt(striche[i-1],1):HAND_AUS, start=i?k.von-PAUSE:0;
+      if(t>=start&&t<k.von){const b=(t-start)/(k.von-start),z=punkt(k,0);hand=vor.map((v,j)=>v+(z[j]-v)*b)}
+      else if(t>=k.von)hand=punkt(k,a);
+    });
+    const ende=striche.at(-1),b=los((t-T_SPRUCH)/(T_WEG-T_SPRUCH));
+    if(t>ende.von+ende.dauer){
+      const ruhe=[590,215],z=punkt(ende,1),c=los((t-ende.von-ende.dauer)/.3);
+      hand=z.map((v,j)=>v+(ruhe[j]-v)*c);
+      if(t>T_SPRUCH-.25){const c2=los((t-T_SPRUCH+.25)/.25);hand=[ruhe[0]+(links-ruhe[0])*c2,ruhe[1]+(226-ruhe[1])*c2]}
+      if(b>0)hand=[links+breite*b,226+Math.sin(b*70)*9];
+      if(t>T_WEG){const c3=los((t-T_WEG)/.45);hand=[links+breite+(HAND_AUS[0]+40-links-breite)*c3,226+(HAND_AUS[1]-226)*c3]}
+    }
+    $('tzr').setAttribute('width',b>=1?580:Math.max(0,links-30+breite*b));
+    $('thand').setAttribute('transform',`translate(${hand[0]} ${hand[1]})`);zeige('thand',t<T_WEG+.45);
+    $('tstueck').setAttribute('stroke',t<striche[1].von-PAUSE?'#ff7b74':'#fff');
+    // Sturz, Aufprall, Wackeln
+    const n=t-T_LAND,unten=n>=0,f=los((t-T_FALL)/(T_LAND-T_FALL)),welle=unten?Math.exp(-n*3.2):0;
+    const y=-90+(400+90)*f*f-(unten?Math.abs(Math.sin(n*9))*16*Math.exp(-n*5):0), q=unten?.28*Math.exp(-n*9)*Math.cos(n*22):-.08;
+    $('tfigur').setAttribute('transform',`translate(320 ${y+(unten?62*q:0)}) rotate(${unten?Math.sin(n*13)*5*welle:-10+10*f}) scale(${1+q*.7} ${1-q})`);zeige('tfigur',t>=T_FALL);
+    $('tbank').setAttribute('transform',unten?`rotate(${Math.sin(n*17)*3.2*welle} 320 496)`:'');
+    $('tw').setAttribute('transform',unten?`translate(0 ${Math.sin(n*45)*5*Math.exp(-n*7)})`:'');
+    $('tschwamm').setAttribute('transform',unten&&n<.45?`translate(0 ${-150*n*(.45-n)*4}) rotate(${n/.45*-360} 528 279)`:'');
+    zeige('tauf',!unten);zeige('tbeine',!unten);zeige('tarme',unten);zeige('tschreck',!unten);zeige('tbenommen',unten&&n<1.5);zeige('tbeschaemt',n>=1.5);
+    const h=los((t-T_LAND+.05)/(T_HUT-T_LAND+.05)),m=t-T_HUT;
+    $('thut').setAttribute('transform',`translate(${4+(1-h)*30} ${-68-(1-h*h)*330}) rotate(${m>0?12+Math.sin(m*16)*14*Math.exp(-m*4):12+(1-h)*300})`);zeige('thut',t>T_LAND-.05);
+    staub.forEach(s=>{const a=n/s.d;if(a<=0||a>=1)return s.c.setAttribute('display','none');s.c.setAttribute('display','inline');const w=1-(1-a)**3;
+      s.c.setAttribute('cx',320+s.s*(80+s.v*w));s.c.setAttribute('cy',478-s.h*w);s.c.setAttribute('r',s.r*(.4+w));s.c.setAttribute('opacity',.75*(1-a))});
+    zeige('tsterne',unten&&n<1.5);sterne.forEach((s,i)=>{const w=n*5+i*Math.PI/2;s.setAttribute('transform',`translate(${320+Math.cos(w)*66} ${334+Math.sin(w)*14}) scale(${.8+Math.sin(w)*.25})`)});
+  }
+  spiele(svg,male,[...striche.map((k,i)=>[k.von,()=>TON.kreide(k.dauer,i%3===0)]),[T_FALL,()=>TON.pfeifen()],[T_LAND,()=>TON.plumps()],[T_LAND+.2,()=>TON.knarz()],[T_LAND+.5,()=>TON.knarz()],[T_HUT,()=>TON.plopp()],
+    ...Array.from({length:9},(_,i)=>[T_SPRUCH+i*(T_WEG-T_SPRUCH)/9,()=>TON.kreide(.07,i===4)])],T_ENDE);
+}
+// ---- Million gewonnen: Doktorhut und Geldregen ----
+function siegerbild(el,name){
+  const T_HUT=2.1,T_ENDE=9,z=(a,b)=>a+Math.random()*(b-a),BUNT=['#f6c744','#ef5767','#4fb8ff','#5fd38a','#fff'];
+  const buch=(x,y,b,f)=>`<rect x="${x}" y="${y}" width="${b}" height="20" rx="4" fill="${f}"/><path d="M${x+14} ${y}v20M${x+b-14} ${y}v20" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>`;
+  el.innerHTML=`<svg viewBox="0 0 640 520" role="img" aria-label="${esc(name)} bekommt den Doktorhut aufgesetzt, darüber steht 1.000.000 €. Konfetti und Geldscheine regnen herab.">
+  <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#f6c744"/><stop offset="1" stop-color="#d49a1d"/></linearGradient>
+   <linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff6cf" stop-opacity=".08"/></linearGradient></defs>
+  <rect width="640" height="520" fill="#7d1730"/>
+  <g id="sstrahlen" fill="#a32443">${Array.from({length:12},(_,i)=>`<path d="M0 0L-62-620H62Z" transform="rotate(${i*30})"/>`).join('')}</g>
+  <path d="M0 0H78Q64 240 84 440H0ZM640 0H562Q576 240 556 440H640Z" fill="#4c0c20"/><path d="M26 0Q20 240 30 440M52 0Q42 240 58 440M614 0Q620 240 610 440M588 0Q598 240 582 440" stroke="#6b1430" stroke-width="7" fill="none"/>
+  <rect y="436" width="640" height="84" fill="#b9793f"/><rect y="436" width="640" height="7" fill="#e0a765"/>
+  <path id="slicht" d="M290-10H350L436 446H204Z" fill="url(#sl)"/><ellipse cx="320" cy="444" rx="126" ry="15" fill="#fff6cf" opacity=".55"/>
+  <g id="sregen1"></g>
+  ${buch(226,420,188,'#2f6fd0')}${buch(242,400,158,'#2f9c6b')}${buch(234,380,172,'#e0632f')}
+  <g id="sfigur">
+   <g stroke="#34508f" stroke-width="19" stroke-linecap="round"><path d="M-16 58V88M16 58V88"/></g><path d="M-20 98H-30M20 98H30" stroke="#33231a" stroke-width="14" stroke-linecap="round"/>
+   <g id="sarmab" stroke-width="17" stroke-linecap="round" fill="none"><path d="M-36 12Q-54 30-46 52M36 12Q54 30 46 52" stroke="#e8553f"/><g fill="#f5c49c"><circle cx="-45" cy="58" r="10"/><circle cx="45" cy="58" r="10"/></g></g>
+   <g id="sarmauf"><path d="M-34 14L-66-42M34 14L66-42" stroke="#24243a" stroke-width="26" stroke-linecap="round"/><circle cx="-73" cy="-60" r="11" fill="#f5c49c"/><circle cx="73" cy="-60" r="11" fill="#f5c49c"/>
+    <g transform="translate(76 -66) rotate(24)"><rect x="-9" y="-34" width="18" height="68" rx="7" fill="#fffaf0"/><path d="M-9-24H9M-9 24H9" stroke="#d9cfb4" stroke-width="2"/><rect x="-10" y="-5" width="20" height="10" fill="#ef5767"/></g><circle cx="73" cy="-60" r="8" fill="#f5c49c"/></g>
+   <path id="spulli" d="M-40 66Q-46-4 0-6Q46-4 40 66Z" fill="#e8553f"/>
+   <g id="stalar"><path d="M-56 84Q-48-4 0-6Q48-4 56 84Z" fill="#24243a"/><path d="M-20-3L0 40L20-3" fill="#fff"/><path d="M-26 0L-9 82M26 0L9 82" stroke="#f6c744" stroke-width="9" stroke-linecap="round"/><path d="M0 10L-7 20L0 40L7 20Z" fill="#ef5767"/></g>
+   ${KOPF}
+   <g id="shoffen"><circle cx="-13" cy="-42" r="9" fill="#fff"/><circle cx="13" cy="-42" r="9" fill="#fff"/><circle cx="-13" cy="-46" r="4"/><circle cx="13" cy="-46" r="4"/><ellipse cy="-20" rx="5" ry="6" fill="#7c2430"/></g>
+   <g id="sjubel"><path d="M-21-40Q-13-51-5-40M5-40Q13-51 21-40" fill="none" stroke="#33231a" stroke-width="4" stroke-linecap="round"/><path d="M-16-29H16Q14-9 0-9Q-14-9-16-29Z" fill="#7c2430"/><path d="M-14-29H14L12-23H-12Z" fill="#fff"/><circle cx="-26" cy="-29" r="6" fill="#ef7c6a" opacity=".6"/><circle cx="26" cy="-29" r="6" fill="#ef7c6a" opacity=".6"/></g>
+  </g>
+  <g id="shut">${ABGANG[2].hut}</g>
+  <g id="spublikum">${Array.from({length:9},(_,i)=>`<g transform="translate(${i*76+16} 0)"><path d="M-32 530Q-30 494 0 494Q30 494 32 530Z" fill="#1d1430"/><circle cy="484" r="19" fill="#1d1430"/><g class="wurf">${ABGANG[2].hut}</g></g>`).join('')}</g>
+  <g id="sregen2"></g>
+  <g id="szahl" text-anchor="middle"><text id="sbetrag" font-size="78" font-weight="900" fill="url(#sg)" stroke="#3b0818" stroke-width="10" stroke-linejoin="round" paint-order="stroke"></text></g>
+  <g id="slob" text-anchor="middle"><text id="slobtext" font-size="27" font-weight="700" fill="#fff" stroke="#3b0818" stroke-width="7" stroke-linejoin="round" paint-order="stroke">Unverbesserlich, ${esc(name)}!</text></g></svg>`;
+  const $=id=>el.querySelector('#'+id),svg=el.firstElementChild,zeige=(id,ja)=>$(id).setAttribute('display',ja?'inline':'none'),setze=(id,w)=>$(id).setAttribute('transform',w);
+  const lobMass=Math.min(1,500/$('slobtext').getComputedTextLength());
+  const teile=Array.from({length:84},(_,i)=>{
+    const g=document.createElementNS(svg.namespaceURI,'g'),schein=i%4===0;
+    g.innerHTML=schein?'<rect x="-21" y="-11" width="42" height="22" rx="2" fill="#8fd6a4" stroke="#2f8a55" stroke-width="2"/><circle r="7" fill="#d9f5df"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#2f8a55">€</text>':`<rect x="-5" y="-4" width="10" height="8" fill="${BUNT[i%5]}"/>`;
+    $(i%3?'sregen1':'sregen2').append(g);
+    // jedes fünfte Teil bleibt auf der Bühne liegen
+    return{g,x:z(20,620),ab:T_HUT+z(0,3.6),v:schein?z(130,180):z(150,250),w:z(8,30),p:z(0,6),d:z(-160,160),boden:i%5?560:z(446,466)};
+  });
+  // Die erste Salve schießt links und rechts aus Konfettikanonen
+  const salve=Array.from({length:44},(_,i)=>{const g=document.createElementNS(svg.namespaceURI,'rect');g.setAttribute('width',9);g.setAttribute('height',7);g.setAttribute('fill',BUNT[i%5]);$('sregen2').append(g);return{g,s:i%2?1:-1,vx:z(60,300),vy:z(420,760),d:z(-500,500)}});
+  const wuerfe=[...svg.querySelectorAll('.wurf')].map((g,i)=>({g,ab:T_HUT+.45+(i*5%9)*.07,h:z(150,250),d:i%2?360:-360}));
+  function male(t){
+    const n=t-T_HUT,da=n>=0,k=los((t-.3)/(T_HUT-.3)),puls=da?1+.22*Math.exp(-n*4)*Math.cos(n*14):.86;
+    $('sbetrag').textContent=eur(da?1e6:Math.round(1e6*k**3/50)*50);setze('szahl',`translate(320 96) scale(${puls})`);
+    const l=los((n-.35)/.3);zeige('slob',l>0);setze('slob',`translate(320 142) scale(${lobMass*(l<1?2.2-1.2*l:1)})`);$('slob').setAttribute('opacity',l);
+    setze('sstrahlen',`translate(320 300) rotate(${t*7})`);$('sstrahlen').setAttribute('opacity',da?1:.35);
+    // Drei Freudensprünge, danach leichtes Wippen
+    const sprung=da&&n>.25&&n<3.4?Math.abs(Math.sin((n-.25)*3))*46:0,q=da?.2*Math.exp(-n*8)*Math.cos(n*20):0,wipp=n>3.4&&t<T_ENDE?Math.sin((n-3.4)*4)*2:0;
+    const fx=320,fy=276-sprung;
+    setze('sfigur',`translate(${fx} ${fy+100*q}) rotate(${wipp}) scale(${1+q*.6} ${1-q})`);
+    for(const id of['sarmauf','stalar','sjubel'])zeige(id,da);for(const id of['sarmab','spulli','shoffen'])zeige(id,!da);
+    // Der Hut schwebt im Lichtkegel herab und sitzt dann fest auf dem Kopf
+    const h=los((t-.3)/(T_HUT-.3)),weich=h*h*(3-2*h);
+    setze('shut',da?`translate(${fx} ${fy+100*q}) rotate(${wipp}) scale(${1+q*.6} ${1-q}) translate(0 -70)`:`translate(${fx+Math.sin(t*4)*34*(1-weich)} ${-40+246*weich}) rotate(${Math.sin(t*4+1)*16*(1-weich)})`);
+    $('slicht').setAttribute('opacity',da?.55:.35+.65*h);
+    teile.forEach(s=>{const a=t-s.ab;if(a<0)return s.g.setAttribute('display','none');
+      const y=-20+s.v*a,liegt=y>=s.boden,b=liegt?(s.boden+20)/s.v:a;s.g.setAttribute('display',liegt&&s.boden>520?'none':'inline');
+      s.g.setAttribute('transform',`translate(${s.x+Math.sin(b*2+s.p)*s.w} ${Math.min(y,s.boden)}) rotate(${s.d*b}) scale(1 ${liegt?.5:Math.cos(b*5+s.p)})`)});
+    salve.forEach(s=>{const y=440-s.vy*n+340*n*n;s.g.setAttribute('display',da&&y<530?'inline':'none');if(da)s.g.setAttribute('transform',`translate(${320-s.s*(300-s.vx*n*(1-.12*n))} ${y}) rotate(${s.d*n})`)});
+    wuerfe.forEach(s=>{const a=los((t-s.ab)/1.7);s.g.setAttribute('transform',`translate(0 ${466-s.h*4*a*(1-a)}) rotate(${s.d*a}) scale(.62)`)});
+  }
+  const C=523.25,E=659.25,G=783.99,C2=1046.5;
+  spiele(svg,male,[...Array.from({length:22},(_,i)=>[.3+(T_HUT-.35)*(i/22)**.7,()=>TON.tick(i/22)]),[1.2,()=>TON.glitzer()],
+    [T_HUT,()=>{TON.plopp();TON.akkord([C/2,C],.16)}],[T_HUT+.17,()=>TON.akkord([C/2,E],.16)],[T_HUT+.34,()=>TON.akkord([C/2,G],.16)],[T_HUT+.51,()=>TON.akkord([C/2,E,G,C2],.4)],[T_HUT+.95,()=>TON.akkord([G/2,G],.16)],[T_HUT+1.13,()=>TON.akkord([C/2,E,G,C2],1.3)],
+    ...Array.from({length:130},()=>{const v=z(0,1);return[T_HUT+.5+v*5,()=>TON.klatschen(.16*(1-v*.8))]})],T_ENDE);
+}
+// ---- Freiwillig aufgehört: Zeugnisausgabe, je nach Gewinn ----
+const GESICHT={
+  froh:'<path d="M-21-40Q-13-51-5-40M5-40Q13-51 21-40" fill="none" stroke="#33231a" stroke-width="4" stroke-linecap="round"/><path d="M-14-28H14Q12-11 0-11Q-12-11-14-28Z" fill="#7c2430"/>',
+  schreck:'<circle cx="-13" cy="-42" r="10" fill="#fff"/><circle cx="13" cy="-42" r="10" fill="#fff"/><circle cx="-13" cy="-42" r="3.5"/><circle cx="13" cy="-42" r="3.5"/><ellipse cy="-20" rx="7" ry="8" fill="#7c2430"/>',
+  schleich:'<circle cx="-13" cy="-42" r="9" fill="#fff"/><circle cx="13" cy="-42" r="9" fill="#fff"/><circle cx="-18" cy="-42" r="4"/><circle cx="8" cy="-42" r="4"/><path d="M-8-20Q0-24 8-20" fill="none" stroke="#33231a" stroke-width="3" stroke-linecap="round"/>',
+  mund:'<path d="M-12-27Q2-14 14-29" fill="none" stroke="#33231a" stroke-width="4" stroke-linecap="round"/>'
+};
+const BRILLE='<path d="M-34-47H34" stroke="#15151f" stroke-width="5"/><path d="M-29-49H-3Q-3-31-16-31Q-29-31-29-49ZM3-49H29Q29-31 16-31Q3-31 3-49Z" fill="#15151f"/><path d="M-24-45L-18-36M8-45L14-36" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>';
+// Glieder hängen an Schulter oder Hüfte und werden über rotate() bewegt
+const arm=(id,f)=>`<g id="${id}"><path d="M0 0V38" stroke="${f}" stroke-width="17" stroke-linecap="round"/><circle cy="48" r="10" fill="#f5c49c"/></g>`;
+const bein=(id,f='#34508f')=>`<g id="${id}"><path d="M0 0V32" stroke="${f}" stroke-width="18" stroke-linecap="round"/><path d="M0 40H12" stroke="#33231a" stroke-width="13" stroke-linecap="round"/></g>`;
+const rumpf=(f,druck='')=>`<path d="M-40 66Q-46-4 0-6Q46-4 40 66Z" fill="${f}"/><text y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">${druck}</text>`;
+const schule=(x,name='SCHULE')=>`<g transform="translate(${x} 0)"><path d="M-14 236L150 176L314 236Z" fill="#7d3f33"/><rect y="236" width="300" height="204" fill="#d98760"/><rect x="72" y="246" width="156" height="30" rx="4" fill="#fff6e0"/><text x="150" y="268" text-anchor="middle" font-size="20" font-weight="900" fill="#7d3f33">${name}</text>${[20,72,196,248].map(a=>`<rect x="${a}" y="294" width="34" height="46" fill="#bfe3f5" stroke="#fff6e0" stroke-width="5"/>`).join('')}<path d="M122 440V340Q150 312 178 340V440Z" fill="#6b4226"/><circle cx="169" cy="392" r="4" fill="#f6c744"/></g>`;
+const tor=`<path d="${Array.from({length:22},(_,i)=>i*30).filter(x=>x<372||x>498).map(x=>`M${x+6} 440V372`).join('')}M0 388H376M504 388H640M0 424H376M504 424H640" stroke="#3a4a5c" stroke-width="5"/>${[376,504].map(x=>`<rect x="${x-13}" y="342" width="26" height="98" fill="#b9ad97"/><rect x="${x-18}" y="334" width="36" height="11" fill="#9a8d76"/><circle cx="${x}" cy="324" r="11" fill="#9a8d76"/>`).join('')}`;
+const wolke=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-46 14Q-60-8-32-12Q-22-36 4-24Q30-34 36-10Q60-8 48 14Z" fill="#fff" opacity=".9"/>`;
+const baum=x=>`<path d="M${x} 440V370" stroke="#7b5230" stroke-width="14"/><circle cx="${x}" cy="336" r="44" fill="#4fa35f"/><circle cx="${x-20}" cy="352" r="28" fill="#5fb56f"/>`;
+const himmel=(oben,boden,wiese)=>`<rect width="640" height="520" fill="${oben}"/><rect y="440" width="640" height="80" fill="${boden}"/><rect y="440" width="640" height="8" fill="${wiese}"/>`;
+const sanft=x=>{x=los(x);return x*x*(3-2*x)};
+const bogen=(a,x0,y0,x1,y1,h)=>`translate(${x0+(x1-x0)*a} ${y0+(y1-y0)*a-4*h*a*(1-a)})`;
+// bis: höchster Gewinn, für den die Szene gilt. bild: SVG ab y=165, darüber hängt das Zeugnis. male(t, setze, zeige): Stand nach t Sekunden.
+const ABGAENGE=[
+ {bis:0,spruch:['Gekniffen!','Dabei war die Frage für Dummys.'],
+  bild:()=>`${himmel('#bfe3f5','#c9b48a','#8fbf6b')}${wolke(560,210)}${schule(20)}${tor}
+   <g id="xhm">${bein('xh1','#40505e')}${bein('xh2','#40505e')}<path d="M-46 78Q-48-4 0-6Q48-4 46 78Z" fill="#7d8b97"/><path d="M0-4V78" stroke="#5f6c77" stroke-width="3"/>
+    <g id="xbesen"><path d="M0 58V-46" stroke="#a8703c" stroke-width="7" stroke-linecap="round"/><path d="M-20 90L-9 56H9L20 90Z" fill="#e0b04c"/></g>${arm('xha','#7d8b97')}${arm('xhb','#7d8b97')}
+    <circle cy="-42" r="36" fill="#eab48a"/><path d="M-37-54Q-34-84 0-84Q34-84 37-54Z" fill="#40505e"/><path d="M8-54H52" stroke="#2c3843" stroke-width="7" stroke-linecap="round"/><circle cx="8" cy="-42" r="4"/><circle cx="26" cy="-42" r="4"/><path d="M0-22Q8-36 18-27Q28-36 36-22Q26-20 18-24Q10-20 0-22Z" fill="#6b6b6b"/><path id="xzorn" d="M0-54L12-48M34-54L24-48" stroke="#33231a" stroke-width="4" stroke-linecap="round"/></g>
+   <g id="xf"><rect x="-64" y="-2" width="42" height="58" rx="9" fill="#d6453d"/><rect x="-60" y="26" width="26" height="22" rx="4" fill="#f6c744"/>${bein('xb1')}${bein('xb2')}${rumpf('#e8553f')}${arm('xa1','#c9432f')}${arm('xa2','#c9432f')}${KOPF}<g id="xg1">${GESICHT.schleich}</g><g id="xg2">${GESICHT.schreck}</g></g>
+   <g id="xruf"><path d="M0-34V-6" stroke="#d6303f" stroke-width="13" stroke-linecap="round"/><circle cy="14" r="7" fill="#d6303f"/></g>`,
+  male(t,setze,zeige){
+    const T=3.6,x=70+450*los((t-.5)/(T-.5)),da=t>=T,n=t-T,g=da?0:Math.sin(t*9),hops=da?Math.max(0,Math.sin(Math.min(n*7,Math.PI)))*26:Math.abs(g)*7;
+    setze('xf',`translate(${x} ${336-hops}) rotate(${da?0:7})`);setze('xb1',`translate(-15 60) rotate(${g*32})`);setze('xb2',`translate(15 60) rotate(${-g*32})`);
+    setze('xa1',`translate(-34 16) rotate(${da?145:-62+g*8})`);setze('xa2',`translate(34 16) rotate(${da?-145:-62-g*8})`);zeige('xg1',!da);zeige('xg2',da);
+    // Der Hausmeister fegt nach links und fährt dann herum
+    setze('xhm',`translate(290 336) scale(${da?1:-1} 1)`);setze('xh1','translate(-15 60)');setze('xh2','translate(15 60)');zeige('xzorn',da);
+    const f=da?0:Math.sin(t*5);setze('xbesen',da?`translate(-52 -14) rotate(-18)`:`translate(${50+f*10} 12) rotate(${f*14})`);
+    setze('xha',da?'translate(-38 14) rotate(118)':`translate(-32 16) rotate(${-52+f*6})`);setze('xhb',da?`translate(38 14) rotate(${-118+Math.sin(Math.min(n,2)*16)*14})`:`translate(34 16) rotate(${-28+f*8})`);
+    zeige('xruf',da);setze('xruf',`translate(290 222) scale(${da?1+.6*Math.exp(-n*5)*Math.cos(n*18):1})`);
+  },
+  toene:()=>[...Array.from({length:9},(_,i)=>[.6+i*.35,()=>TON.geraeusch('lowpass',500,.7,.1,.05)]),...Array.from({length:3},(_,i)=>[.4+i*1.25,()=>TON.geraeusch('highpass',3000,.5,.07,.3)]),[3.6,()=>TON.ton('square',330,880,.09,.18)],[3.85,()=>TON.ton('sawtooth',190,120,.1,.35)],[4.25,()=>TON.ton('sawtooth',170,95,.1,.45)]]},
+ {bis:500,spruch:['Kleingeld!','Reicht für eine Runde Pausenbrote.'],
+  bild:()=>`${himmel('#ffe2a3','#d8bd8a','#a9c46a')}<g id="xsonne">${Array.from({length:12},(_,i)=>`<path d="M0-52V-70" transform="rotate(${i*30})" stroke="#ff9d2e" stroke-width="8" stroke-linecap="round"/>`).join('')}<circle r="42" fill="#ffb938"/></g>${tor}
+   <rect x="350" y="236" width="230" height="204" fill="#3f8fc4"/><rect x="368" y="272" width="194" height="96" fill="#1f4f73"/>
+   ${[[396,'#5fb56f'],[430,'#ff9d2e'],[526,'#ef5767']].map(([x,f])=>`<path d="M${x-11} 366V322Q${x-11} 312 ${x-5} 306V292H${x+5}V306Q${x+11} 312 ${x+11} 322V366Z" fill="${f}"/><rect x="${x-11}" y="328" width="22" height="18" fill="#fff" opacity=".8"/>`).join('')}<circle cx="478" cy="344" r="17" fill="none" stroke="#b06a2c" stroke-width="8"/><path d="M466 356L490 332M490 356L466 332" stroke="#b06a2c" stroke-width="6"/>
+   <rect x="336" y="366" width="258" height="16" rx="3" fill="#c98a4d"/>${Array.from({length:8},(_,i)=>`<path d="M${334+i*33} 232h33v32a16.5 16.5 0 0 1-33 0Z" fill="${i%2?'#fff':'#e24b4b'}"/>`).join('')}
+   <rect x="372" y="188" width="186" height="38" rx="6" fill="#fff6e0"/><text x="465" y="215" text-anchor="middle" font-size="23" font-weight="900" fill="#7d3f33">SCHULKIOSK</text>
+   <g id="xf">${bein('xb1')}${bein('xb2')}${rumpf('#e8553f')}${arm('xa1','#c9432f')}${KOPF}<g id="xg1">${GESICHT.schleich.replace('cx="-18"','cx="-9"').replace('cx="8"','cx="17"')}</g><g id="xg2">${GESICHT.froh}</g><path id="xschweiss" d="M-30-66Q-40-50-31-47Q-22-50-30-66Z" fill="#59b7ea"/>
+    <g id="xa2"><path d="M0 0V38" stroke="#c9432f" stroke-width="17" stroke-linecap="round"/><g id="xbrot" transform="translate(0 66)"><path d="M-27 6Q-30-16 0-17Q30-16 27 6Z" fill="#c98a4d"/><path d="M-30 6Q-20 14-10 6Q0 14 10 6Q20 14 30 6" stroke="#5fb56f" stroke-width="6" fill="none"/><path d="M-27 12H27V17Q0 23-27 17Z" fill="#f2c14e"/><path d="M-27 18H27Q24 30 0 30Q-24 30-27 18Z" fill="#c98a4d"/></g><circle cy="48" r="10" fill="#f5c49c"/></g></g>
+   ${Array.from({length:6},(_,i)=>`<g id="xm${i}"><ellipse rx="13" ry="5" fill="#f6c744" stroke="#a87812" stroke-width="2"/></g>`).join('')}`,
+  male(t,setze,zeige){
+    const da=t>=3.7,n=t-3.7,huepf=da?Math.abs(Math.sin(n*6))*20*Math.exp(-n*1.2):0;
+    setze('xsonne',`translate(74 226) rotate(${t*14}) scale(${1+.05*Math.sin(t*4)})`);
+    setze('xf',`translate(228 ${336-huepf})`);setze('xb1','translate(-15 60)');setze('xb2','translate(15 60)');setze('xa1',`translate(-36 14) rotate(${da?140:14})`);
+    const wurf=t>.7&&t<3.3?Math.max(0,Math.sin((t-.7)/.42*Math.PI*2)):0;
+    setze('xa2',`translate(36 14) rotate(${da?-150:-72-wurf*28})`);zeige('xbrot',da);zeige('xg1',!da);zeige('xg2',da);
+    setze('xschweiss',`translate(0 ${(t*22)%26})`);
+    for(let i=0;i<6;i++){const a=los((t-.75-i*.42)/.4);setze('xm'+i,a<1?bogen(a,290,350,372,360-i*7,46)+` scale(1 ${Math.max(.25,Math.abs(Math.cos(a*9)))*2})`:`translate(372 ${360-i*7})`);zeige('xm'+i,a>0&&!da)}
+  },
+  toene:()=>[...Array.from({length:6},(_,i)=>[1.15+i*.42,()=>{TON.ton('sine',1900+i*90,1900+i*90,.13,.18);TON.ton('sine',2850+i*90,2850+i*90,.06,.12)}]),[3.7,()=>TON.plopp()],[3.85,()=>TON.akkord([523.25,659.25,783.99],.35)]]},
+ {bis:4000,spruch:['Solides Halbwissen,','solide Rücklagen.'],
+  bild:()=>`${himmel('#bfe3f5','#9aa0a8','#8fbf6b')}<g id="xfern">${wolke(120,200)}${wolke(420,184,.8)}${wolke(700,210)}${wolke(930,190,.9)}<path d="M-20 440Q120 300 300 410Q460 290 640 400Q800 300 980 410L1200 440Z" fill="#a9d28a"/></g><rect y="440" width="640" height="8" fill="#8fbf6b"/>
+   <g id="xnah">${schule(20)}${Array.from({length:9},(_,i)=>baum(430+i*215)).join('')}</g><g id="xstr">${Array.from({length:26},(_,i)=>`<path d="M${i*90} 494h44" stroke="#fff" stroke-width="6"/>`).join('')}</g>
+   <g id="xrad"><g fill="none" stroke="#2c3843" stroke-width="6"><g id="xr1"><circle r="38"/><path d="M-38 0H38M0-38V38" stroke-width="2"/></g><g id="xr2"><circle r="38"/><path d="M-38 0H38M0-38V38" stroke-width="2"/></g></g>
+    <path d="M-68 0L-34-62H42L0 0H-68M-34-62L0 0M42-62L68 0M42-62L36-84H56" fill="none" stroke="#2f6fd0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-50-72H-20" stroke="#33231a" stroke-width="10" stroke-linecap="round"/>
+    <path id="xhint" stroke="#2a4177" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g id="xkurb"><path d="M0-17V17M-9-17H9M-9 17H9" stroke="#2c3843" stroke-width="6"/></g><path id="xvorn" stroke="#34508f" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(-22 -140) rotate(10)">${rumpf('#2f9c6b')}${KOPF}<path d="M-38-48Q-38-86 0-86Q38-86 38-48Z" fill="#f6c744"/><path d="M-14-84V-50M14-84V-50" stroke="#d49a1d" stroke-width="6"/>${GESICHT.froh}</g>
+    <path d="M10-122L46-88" stroke="#24805a" stroke-width="16" stroke-linecap="round"/><circle cx="50" cy="-85" r="10" fill="#f5c49c"/>
+    <g id="xwink"><path d="M0 0L-34-36" stroke="#24805a" stroke-width="16" stroke-linecap="round"/><g id="xblatt"><rect x="-46" y="-32" width="46" height="60" rx="3" fill="#fffaf0" stroke="#cbbf9f" stroke-width="2"/><path d="M-38-4H-8M-38 6H-8M-38 16H-18" stroke="#b9b09a" stroke-width="3"/><text x="-23" y="-12" text-anchor="middle" font-size="14" font-weight="900" fill="#d6303f">2+</text></g><circle cx="-40" cy="-42" r="10" fill="#f5c49c"/></g></g>`,
+  male(t,setze){
+    const s=1500*sanft((t-.3)/6),w=s/38*57.3,k=s/75,h=Math.sin(s/40)*2;
+    setze('xfern',`translate(${-s*.22} 0)`);setze('xnah',`translate(${-s} 0)`);setze('xstr',`translate(${-s} 0)`);
+    setze('xrad',`translate(320 ${446+h})`);setze('xr1',`translate(-68 0) rotate(${w})`);setze('xr2',`translate(68 0) rotate(${w})`);setze('xkurb',`rotate(${k*57.3})`);
+    // Knie aus der Pedalstellung: Hüfte fest, Fuß läuft im Kreis
+    for(const[id,v]of[['xvorn',0],['xhint',Math.PI]]){const x=-Math.sin(k+v)*17,y=Math.cos(k+v)*17;setze(id,'',`M-30-78L${(x-30)/2+24} ${(y-78)/2-8}L${x} ${y-4}h12`)}
+    setze('xwink',`translate(-48 -116) rotate(${Math.sin(t*6)*9})`);setze('xblatt',`translate(-34 -56) skewY(${Math.sin(t*15)*7*los(s/200)})`);
+  },
+  toene:()=>[.4,.62,2.9,3.12].map(v=>[v,()=>{TON.ton('sine',2300,2300,.12,.3);TON.ton('sine',3100,3100,.06,.25)}]).concat(Array.from({length:22},(_,i)=>[.9+i*.22,()=>TON.geraeusch('bandpass',2600,3,.05,.03)]))},
+ {bis:64000,spruch:['Echter Kenner!','Jetzt erst mal Urlaub.'],
+  bild:()=>`${himmel('#aee0f7','#c9b48a','#8fbf6b')}${wolke(590,200,.8)}${schule(20,'QUIZSCHULE')}${tor}
+   <path d="M560 446V250" stroke="#8a5a34" stroke-width="12"/>${[['Bali',256,'#e8553f',1],['Sydney',296,'#2f9c8f',1],['Mamas Sofa',336,'#6a4fb3',-1]].map(([n,y,f,r])=>r>0?`<path d="M498 ${y}H610L626 ${y+15}L610 ${y+30}H498Z" fill="${f}"/><text x="556" y="${y+21}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${n}</text>`:`<path d="M624 ${y}H500L484 ${y+15}L500 ${y+30}H624Z" fill="${f}"/><text x="560" y="${y+21}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${n}</text>`).join('')}
+   <g transform="translate(438 372)"><rect x="-32" y="-28" width="64" height="100" rx="16" fill="#e0632f"/><rect x="-38" y="-44" width="76" height="22" rx="11" fill="#3f7fe0"/><rect x="-22" y="24" width="44" height="32" rx="6" fill="#b94c20"/><path d="M-32 4H32" stroke="#b94c20" stroke-width="5"/></g>
+   <g id="xf">${bein('xb1')}${bein('xb2')}${arm('xa1','#24806f')}${arm('xa2','#24806f')}${rumpf('#2f9c8f','YES!')}${KOPF}${GESICHT.froh}</g>
+   ${Array.from({length:9},(_,i)=>`<g id="xh${i}"><path d="M-2 0L-24-9V20L0 26L24 20V-9L2 0Z" fill="${['#3f7fe0','#ef5767','#f6c744','#5fb56f'][i%4]}"/><path d="M0 2L-20-6V15L0 21L20 15V-6Z" fill="#fff"/><path d="M0 2V21M-15 2L-5 6M-15 8L-5 12M15 2L5 6M15 8L5 12" stroke="#9fb0c4" stroke-width="2"/></g>`).join('')}`,
+  male(t,setze,zeige){
+    const T=1,n=t-T,da=n>=0,sprung=da&&t<4.6?Math.abs(Math.sin(n*3.5))*48:0,duck=da?0:los((t-.4)/.5)*16;
+    const auf=da?148+Math.sin(t*14)*8*(t<4.6?1:0):26;
+    setze('xf',`translate(290 ${336-sprung+duck})`);const b=da?sprung*.7:0;setze('xb1',`translate(-15 ${60-duck}) rotate(${b})`);setze('xb2',`translate(15 ${60-duck}) rotate(${-b})`);
+    setze('xa1',`translate(-36 14) rotate(${auf})`);setze('xa2',`translate(36 14) rotate(${-auf})`);
+    // Heft 8 landet zum Schluss als Dach auf dem Kopf, die anderen am Boden
+    for(let i=0;i<9;i++){const kopf=i===8,ab=T+(kopf?1.7:i*.07),d=kopf?2:1.6+i%4*.25,a=los((t-ab)/d),z=kopf?290:[90,170,235,345,395,480,130,520][i];
+      setze('xh'+i,bogen(a,290+(z-290)*.12,kopf?300:290,z,kopf?250:458+i%3*14,kopf?75:52+i%3*8)+` rotate(${(1-a)*(i%2?620:-620)+(a>=1&&!kopf?i*11-40:0)})`+(kopf?` scale(1.5 ${1.5-3*sanft(a*4-3)})`:''));zeige('xh'+i,a>0)}
+  },
+  toene:()=>[[1,()=>TON.pfeifen()],...Array.from({length:9},(_,i)=>[1.1+i*.08,()=>TON.geraeusch('highpass',2200,.6,.16,.07)]),[1.3,()=>TON.akkord([392,493.88,587.33],.18)],[1.55,()=>TON.akkord([523.25,659.25,783.99],.5)],...Array.from({length:8},(_,i)=>[2.6+i*.09,()=>TON.geraeusch('lowpass',900,.7,.2,.06)]),[4.7,()=>TON.plumps()]]},
+ {bis:250000,spruch:['Alles besser gewusst,','und trotzdem beliebt.'],
+  bild:()=>`${himmel('#ffd9b0','#6d7480','#c9b48a')}<g id="xfern">${wolke(110,196)}${wolke(520,206,.8)}${wolke(840,190)}<path d="M-20 440L120 330L230 400L380 300L560 410L720 320L900 400L1100 310L1300 440Z" fill="#d9a7a0"/></g><rect y="440" width="640" height="8" fill="#c9b48a"/>
+   <g id="xnah"><path d="M20 250L190 176L360 250Z" fill="#efe6d2" stroke="#c9bda0" stroke-width="5"/><rect x="30" y="250" width="320" height="32" fill="#efe6d2"/><text x="190" y="274" text-anchor="middle" font-size="22" font-weight="900" fill="#6b5b3c">QUIZPALAST</text><rect x="44" y="282" width="292" height="134" fill="#a8987a"/><path d="M168 416V326H212V416Z" fill="#5f3b1f"/>${[60,126,254,320].map(x=>`<rect x="${x-13}" y="282" width="26" height="134" fill="#fbf5e6"/><path d="M${x-4} 288V410M${x+5} 288V410" stroke="#d8ccb0" stroke-width="3"/>`).join('')}<path d="M24 416H356V428H368V440H12V428H24Z" fill="#dccfb2"/>${Array.from({length:10},(_,i)=>`<path d="M${480+i*230} 440Q${490+i*230} 380 ${478+i*230} 316" stroke="#8a5a34" stroke-width="12" fill="none"/><path transform="translate(${478+i*230} 316)" d="M0 0Q-34-30-58 4Q-28-12 0 0Q-16-44-44-40Q-10-34 0 0Q20-46 46-36Q14-30 0 0Q34-26 56 8Q28-10 0 0" fill="#3f9b5c"/>`).join('')}</g>
+   <g id="xstr">${Array.from({length:34},(_,i)=>`<path d="M${i*90} 500h44" stroke="#fff" stroke-width="6"/>`).join('')}</g>
+   ${Array.from({length:8},(_,i)=>`<g id="xs${i}"><rect x="-19" y="-10" width="38" height="20" rx="2" fill="#8fd6a4" stroke="#2f8a55" stroke-width="2"/><circle r="6" fill="#d9f5df"/></g>`).join('')}
+   <g id="xauto"><g id="xdosen"><path d="M-160-8Q-190 26-214 24M-160-8Q-200 12-250 22" stroke="#555" stroke-width="2" fill="none"/><rect x="-232" y="14" width="22" height="15" rx="3" fill="#c5ccd4"/><rect x="-268" y="13" width="22" height="15" rx="3" fill="#ef5767"/></g>
+    <g transform="translate(-14 -88)"><path id="xschal" stroke="#f6c744" stroke-width="15" fill="none" stroke-linecap="round"/>${rumpf('#6a4fb3')}${KOPF}${GESICHT.mund}<path d="M-24 0H24" stroke="#f6c744" stroke-width="15" stroke-linecap="round"/><g id="xbrille">${BRILLE}</g></g>
+    <path d="M66-52L42-100" stroke="#33404c" stroke-width="7" stroke-linecap="round"/><path d="M62-52L42-96L52-96L74-52Z" fill="#cfeaf7" opacity=".7"/><path d="M34-56L20-74" stroke="#222" stroke-width="7" stroke-linecap="round"/><path d="M4-62L20-74" stroke="#4e3990" stroke-width="15" stroke-linecap="round"/><circle cx="22" cy="-75" r="10" fill="#f5c49c"/>
+    <path d="M-162 0Q-172-46-138-54H66Q140-52 160-26Q168-12 162 4H-160Z" fill="#e03a3e"/><path d="M-138-54H66" stroke="#ff8a80" stroke-width="5"/><path d="M-62-52V0H48V-52" fill="none" stroke="#a82329" stroke-width="3"/><rect x="-54" y="-40" width="94" height="28" rx="4" fill="#fffaf0"/><text x="-7" y="-20" text-anchor="middle" font-size="16" font-weight="900" fill="#33231a">Weiß alles</text><circle cx="148" cy="-24" r="9" fill="#fff3bd"/>
+    ${['xr1','xr2'].map(i=>`<g id="${i}"><circle r="30" fill="#22252b"/><circle r="17" fill="#d5dbe2"/><path d="M-16 0H16M0-16V16" stroke="#8b949e" stroke-width="4"/></g>`).join('')}</g>`,
+  male(t,setze,zeige){
+    const f=los((t-.5)/.6),s=2100*sanft((t-1.4)/5.4),v=los(s/300)*los((6.9-t)/1.2),ruck=t<1.4||v>0?Math.sin(t*50)*1.4:0;
+    setze('xfern',`translate(${-s*.2} 0)`);setze('xnah',`translate(${-s} 0)`);setze('xstr',`translate(${-s} 0)`);
+    setze('xauto',`translate(350 ${456+ruck}) rotate(${t>1.4&&t<2.4?-5*Math.sin((t-1.4)*Math.PI):0})`);setze('xr1',`translate(-100 0) rotate(${s*1.9})`);setze('xr2',`translate(100 0) rotate(${s*1.9})`);
+    setze('xbrille',`translate(0 ${-190*(1-f*f)})`);zeige('xbrille',t>.5);setze('xdosen',`translate(0 ${-Math.abs(Math.sin(t*17))*7*v})`);
+    const y=20-20*v+Math.sin(t*13)*9*v;setze('xschal','',`M-22 0Q-54 ${-8+y} -76 ${10+y}T${-122+22*(1-v)} ${26*(1-v)+y*1.3}`);
+    for(let i=0;i<8;i++){const a=((t-1.8-i*.33)/2.4);zeige('xs'+i,a>0&&a<1);setze('xs'+i,`translate(${210-250*a} ${392-90*Math.sin(a*3+i*.4)-i%3*16}) rotate(${a*400+i*50}) scale(1 ${Math.cos(a*12+i)})`)}
+  },
+  toene:()=>[[1.05,()=>TON.plopp()],[1.35,()=>TON.ton('sawtooth',70,190,.14,.7)],[2.05,()=>TON.ton('sawtooth',110,240,.12,.7)],[2.8,()=>TON.ton('sawtooth',150,260,.09,1.4)],...[3.4,3.62].map(v=>[v,()=>TON.akkord([440,554.37],.16)]),...Array.from({length:18},(_,i)=>[1.9+i*.23,()=>TON.ton('square',1500+i%3*400,1400,.018,.03)])]},
+ {bis:Infinity,spruch:['Meine Memoiren?','Lasse ich schreiben.'],
+  bild:()=>`<rect width="640" height="520" fill="#8fdcf2"/><circle cx="560" cy="216" r="34" fill="#ffd34d"/>${wolke(330,190,.7)}<rect y="330" width="640" height="80" fill="#2fa7c9"/><g id="xwell" stroke="#d5f4fb" stroke-width="4" fill="none" stroke-linecap="round">${[346,366,386].map((y,k)=>`<path d="M${-60+k*26} ${y}${'q18-9 36 0t36 0'.repeat(11)}"/>`).join('')}</g><path d="M0 408Q160 386 340 404T640 396V520H0Z" fill="#f4dba0"/>
+   ${[[96,1],[520,-1]].map(([x,r])=>`<g transform="translate(${x} 0) scale(${r} 1)"><path d="M-22 456Q-2 340 14 218" stroke="#a5713f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M14 218Q-40 168-84 222Q-40 200 14 218Q-22 150-62 160Q-14 172 14 218Q36 152 82 168Q36 180 14 218Q70 176 104 232Q62 204 14 218" fill="#2f9c5a"/><circle cx="8" cy="230" r="10" fill="#7b5230"/><circle cx="24" cy="232" r="10" fill="#8a5a34"/></g>`).join('')}
+   <g id="xmatte"><path d="M106 268L190 330M510 268L440 330" stroke="#e9dcbb" stroke-width="5"/>
+    <g transform="translate(276 322) rotate(-62)">${rumpf('#fff')}<path d="M-14 0L-10 60M14 0L10 60" stroke="#ef5767" stroke-width="8"/><g transform="translate(-14 60) rotate(-22)"><path d="M0 0V60" stroke="#f5c49c" stroke-width="17" stroke-linecap="round"/><path d="M0 6V10" stroke="#3f7fe0" stroke-width="24" stroke-linecap="round"/></g><g transform="translate(14 60) rotate(-14)"><path d="M0 0V64" stroke="#f5c49c" stroke-width="17" stroke-linecap="round"/><path d="M0 6V10" stroke="#3f7fe0" stroke-width="24" stroke-linecap="round"/></g>
+     ${KOPF}${GESICHT.mund}${BRILLE}<g transform="translate(0 -70)">${ABGANG[2].hut}</g></g>
+    <path d="M190 330Q318 470 440 330Q318 398 190 330Z" fill="#ef7c3f"/><path d="M212 349Q318 442 420 349M240 366Q318 424 394 366" stroke="#ffd9a0" stroke-width="5" fill="none"/>
+    <g id="xdrink"><path d="M0 44L10 6" stroke="#f5c49c" stroke-width="15" stroke-linecap="round"/><path d="M-6-34H30L24 6H0Z" fill="#ffb938"/><path d="M-6-34H30L28-22H-4Z" fill="#fff" opacity=".6"/><path d="M14-22L26-58" stroke="#ef5767" stroke-width="4"/><path d="M-22-36Q-6-62 12-40Z" fill="#6a4fb3"/><circle cx="10" cy="6" r="10" fill="#f5c49c"/></g></g>
+   ${Array.from({length:5},(_,i)=>`<g id="xp${i}"><rect x="-13" y="-17" width="26" height="34" fill="#fff" stroke="#cbd3da" stroke-width="2"/><path d="M-8-9H8M-8-2H8M-8 5H8M-8 11H2" stroke="#9fb0c4" stroke-width="2"/></g>`).join('')}
+   <g id="xkrabbe"><path d="M-34 14L-50 26M-28 20L-40 34M34 14L50 26M28 20L40 34" stroke="#c23b2e" stroke-width="6" stroke-linecap="round"/><ellipse rx="40" ry="26" fill="#e8553f"/><path d="M-13-22V-38M13-22V-38" stroke="#c23b2e" stroke-width="5"/><circle cx="-13" cy="-42" r="9" fill="#fff"/><circle cx="13" cy="-42" r="9" fill="#fff"/><circle cx="-13" cy="-39" r="4"/><circle cx="13" cy="-39" r="4"/><path d="M-9-6Q0 0 9-6" stroke="#7c2430" stroke-width="3" fill="none"/>
+    <path d="M-34 6H34V36H-34Z" fill="#59636e"/><path d="M-38 36H38V42H-38Z" fill="#3c444c"/><text y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Memoiren</text>
+    ${['xz1','xz2'].map(i=>`<g id="${i}"><path d="M0 0V-12" stroke="#c23b2e" stroke-width="7"/><path d="M-13-14Q-16-34 0-36L-2-22L8-34Q18-22 8-12Q-2-4-13-14Z" fill="#e8553f"/></g>`).join('')}</g>`,
+  male(t,setze,zeige){
+    setze('xwell',`translate(${Math.sin(t*1.1)*18} ${Math.sin(t*1.7)*3})`);setze('xmatte',`rotate(${Math.sin(t*1.75)*3.4} 312 210)`);
+    const schluck=sanft((t-2.4)/.5)*(1-sanft((t-3.9)/.5));setze('xdrink',`translate(${372-70*schluck} ${318-14*schluck}) rotate(${-24*schluck})`);
+    setze('xkrabbe',`translate(500 ${452+Math.sin(t*12)*1.5})`);setze('xz1',`translate(-43 ${4+Math.max(0,Math.sin(t*19))*-11}) rotate(18)`);setze('xz2',`translate(43 ${4+Math.max(0,-Math.sin(t*19))*-11}) rotate(-18)`);
+    for(let i=0;i<5;i++){const a=los((t-.7-i*1.05)/1.1);zeige('xp'+i,a>0);setze('xp'+i,bogen(a,500,430,592+i%2*7,492-i*6,44)+` rotate(${a*360+(i%2?7:-6)})`)}
+  },
+  toene:()=>[...Array.from({length:46},(_,i)=>[.3+i*.13,()=>TON.geraeusch('bandpass',1900+i%4*350,4,.13,.025)]),...Array.from({length:5},(_,i)=>[1.7+i*1.05,()=>TON.ton('sine',2100,2100,.07,.3)]),...[.1,.6,2.6,3.1,5.1,5.6].map(v=>[v,()=>TON.geraeusch('lowpass',650,.5,.12,.65)]),...[2.95,3.15,3.35].map(v=>[v,()=>TON.geraeusch('bandpass',500,6,.4,.1)])]}
+];
+function abgangbild(el,gewinn){
+  const a=ABGAENGE.find(a=>gewinn<=a.bis),T_ENDE=7;
+  el.innerHTML=`<svg viewBox="0 0 640 520" role="img" aria-label="Abgangszeugnis über ${eur(gewinn)}: ${esc(a.spruch.join(' '))}">${a.bild()}
+   <g id="xzeugnis" text-anchor="middle"><path d="M58-60H582V148Q540 158 496 148T408 148T320 148T232 148T144 148T58 148Z" fill="#fffaf0" stroke="#cbbf9f" stroke-width="3"/>
+    <text x="320" y="34" font-size="23" font-weight="900" fill="#a8791a">Abgangszeugnis: ${eur(gewinn)}</text><text class="spruch zeile" x="320" y="82">${esc(a.spruch[0])}</text><text class="spruch zeile" x="320" y="124" style="font-size:33px">${esc(a.spruch[1])}</text></g></svg>`;
+  const svg=el.firstElementChild,$=id=>el.querySelector('#'+id);
+  const setze=(id,w,d)=>d?$(id).setAttribute('d',d):$(id).setAttribute('transform',w),zeige=(id,ja)=>$(id).setAttribute('display',ja?'inline':'none');
+  spiele(svg,t=>{
+    a.male(t,setze,zeige);const f=los(t/.35);
+    setze('xzeugnis',`translate(0 ${-170*(1-f*f)-(f===1?Math.abs(Math.sin((t-.35)*11))*16*Math.exp(-(t-.35)*5):0)})`);
+  },[[.35,()=>TON.geraeusch('lowpass',1200,.7,.3,.12)],...a.toene()],T_ENDE);
+}
+// ---- Ewige Bestenliste ----
+// Gemeinsame Online-Liste: URL und anon key von Supabase eintragen. Leer = Liste nur auf diesem Gerät.
+const SUPABASE={url:'https://qvppictlmadyqsjkotgb.supabase.co',key:'sb_publishable_-9JRAXzHFajyGoTYDpSU7w_OOTJUKfS'};
+const LS_KEY='besserwisser-bestenliste';
+const BOARD={
+  lokal:false, // true, wenn die Online-Liste nicht erreichbar ist
+  online:()=>!!(SUPABASE.url&&SUPABASE.key),
+  hdr:()=>Object.assign({apikey:SUPABASE.key,'Content-Type':'application/json'},SUPABASE.key.startsWith('eyJ')?{Authorization:'Bearer '+SUPABASE.key}:{}),
+  async add(name,gewinn){
+    const e={name:String(name).slice(0,30),gewinn,datum:new Date().toISOString()};
+    if(BOARD.online()){
+      try{const r=await fetch(SUPABASE.url+'/rest/v1/besserwisser_bestenliste',{method:'POST',headers:{...BOARD.hdr(),Prefer:'return=minimal'},body:JSON.stringify(e)});if(r.ok)return}catch(x){}
+    }
+    try{const a=JSON.parse(localStorage.getItem(LS_KEY)||'[]');a.push(e);localStorage.setItem(LS_KEY,JSON.stringify(a))}catch(x){}
+  },
+  async top(n=3){
+    if(BOARD.online()){
+      try{const r=await fetch(SUPABASE.url+'/rest/v1/besserwisser_bestenliste?select=name,gewinn,datum&order=gewinn.desc,datum.asc&limit='+n,{headers:BOARD.hdr()});if(r.ok){BOARD.lokal=false;return await r.json()}}catch(x){}
+    }
+    BOARD.lokal=true;
+    try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]').sort((a,b)=>b.gewinn-a.gewinn||a.datum.localeCompare(b.datum)).slice(0,n)}catch(x){return[]}
+  }
+};
+const ZAEHL=art=>{if(!BOARD.online())return Promise.resolve();try{return fetch(SUPABASE.url+'/rest/v1/besserwisser_besuche',{method:'POST',headers:{...BOARD.hdr(),Prefer:'return=minimal'},body:JSON.stringify({art}),keepalive:true}).catch(()=>{})}catch(x){return Promise.resolve()}};
+async function zaehleBesuch(){ZAEHL('aufruf');try{const t=new Date().toLocaleDateString('sv');if(localStorage.getItem('besserwisser-besuch')!==t){localStorage.setItem('besserwisser-besuch',t);await ZAEHL('besucher')}}catch(x){}zeigeBesucher()}
+let BESUCHER=null;
+async function zeigeBesucher(){if(!BOARD.online())return;try{const r=await fetch(SUPABASE.url+'/rest/v1/rpc/besserwisser_besucher_gesamt',{method:'POST',headers:BOARD.hdr(),body:'{}'});if(!r.ok)return;const n=+(await r.json());if(n>0){BESUCHER=n;setzeBesucher()}}catch(x){}}
+function setzeBesucher(){const e=document.getElementById('besucher');if(e&&BESUCHER)e.textContent=BESUCHER.toLocaleString('de-DE')+' Besucher seit Start'}
+// offen: die Frage, vor der jemand aufgehört hat. Sie wird am Ende aufgelöst.
+function fertig(t,szene,offen){
+  {const p=P();if(!p.saved){p.saved=true;BOARD.add(p.name,p.gewinn||0)}}
+  S.phase='over'; S.msg=t; save(); lock=true;
+  const last=S.cur===S.players.length-1;
+  const nochmal=S.players.length===1&&P().gewinn<LEITER.at(-1); // allein gespielt und nicht die Million gewonnen
+  const nx=`${nochmal?'<button class="p" id="nv">Neuer Versuch?</button>':''}<button class="${nochmal?'t':'p'}" id="nx">${last?'Zum Endstand':'Nächster Spieler'}</button>`;
+  app.innerHTML=szene?`<div class="card tafel"><div id="tafel"></div><p class="q">${esc(t)}</p>${offen?`<div class="offen"><b>Hättest du’s gewusst?</b><p>${esc(offen.frage)}</p><p class="loesung">${B[offen.richtig]}: ${esc(offen.antworten[offen.richtig])}</p></div>`:''}<div class="tools">${nx}<button class="t" id="ton"></button></div></div>`
+    :`<div class="card"><p class="q">${esc(t)}</p>${nx}</div>`;
+  if(szene){
+    tonKnopf(document.getElementById('ton'));
+    szene(document.getElementById('tafel'));
+    app.scrollIntoView({block:'nearest'});
+  }
+  const b=document.getElementById('nx'),nv=document.getElementById('nv');(nv||b).focus({preventScroll:true});
+  if(nv)nv.onclick=()=>{TON.stumm();neuerVersuch()};
+  b.onclick=()=>{TON.stumm();if(last)S.phase='end';else{S.cur++;S.phase='intro';S.hidden=[]}render()};
+}
+function ende(){
+  const r=S.players.slice().sort((a,b)=>b.gewinn-a.gewinn);
+  app.innerHTML=`<div class="card"><p class="q">Endstand</p><table>${r.map(p=>`<tr><td>${esc(p.name)}</td><td>${eur(p.gewinn)}</td></tr>`).join('')}</table>
+  <h2 style="margin-top:24px"><span class="btitel">Ewige Bestenliste</span> · Top 3</h2><table id="top"><tr><td>Wird geladen …</td><td></td></tr></table>
+  <button class="p" id="new">Neues Spiel</button></div>`;
+  document.getElementById('new').onclick=setup;
+  ladeTop();
+}
+addEventListener('keydown',e=>{
+  if(!S||S.phase!=='play'||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
+  const k=e.key.toUpperCase();
+  if(B.includes(k)&&k.length===1)antwort(B.indexOf(k));else if(k==='J')joker();else if(k==='T')telefon();else if(k==='S')stopp();
+});
+function start(){
+  FR=FRAGEN_DATEN.fragen; setup(); zaehleBesuch();
+}
+start();
+}
+</script>
+</body>
+</html>
