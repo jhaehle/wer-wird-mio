@@ -18,7 +18,7 @@ Alles steckt in `index.html` und läuft ohne Server, auch offline.
 
 Eigenständiges Spiel im Ordner `besserwisser/`, erreichbar unter https://jhaehle.github.io/wer-wird-mio/besserwisser/.
 
-- 540 Fragen zu Film & Serien, Sport, Prominenten, Zeitgeschehen und Geschichte, 60 % Deutschland, 40 % international
-- Fragen 1–8 Dummy (160), 9–12 Kenner (230), 13–15 Besserwisser (150)
-- Wiederholungssperre pro Gerät: 20 Spiele ohne doppelte Frage
+- 740 Fragen zu Film & Serien, Sport, Prominenten, Zeitgeschehen und Geschichte, 60 % Deutschland, 40 % international
+- Fragen 1–8 Dummy (360), 9–12 Kenner (230), 13–15 Besserwisser (150)
+- Wiederholungssperre pro Gerät: 45 Spiele ohne doppelte Frage
 - Eigene Bestenliste und eigener Besucherzähler, dafür einmal `besserwisser/supabase_setup.sql` in Supabase ausführen. Bis dahin zeigt das Spiel eine Bestenliste nur für das jeweilige Gerät.
